@@ -28,6 +28,8 @@ function checkRules(dir, rubric, page) {
   return notes;
 }
 
+// Permission rules write absolute paths as //c/Users/... on Windows and //home/... elsewhere.
+const readRule = `/${path.join(ROOT, 'skills').replace(/\\/g, '/').replace(/^([A-Za-z]):/, (m, d) => `/${d.toLowerCase()}`)}/**`;
 const cases = [
   ...fs.readdirSync(path.join(fx, 'rules')).filter((f) => f.endsWith('.txt')).map((f) => ({
     name: `rules-${path.basename(f, '.txt')}`, skill: 'hackathon-rules',
@@ -52,10 +54,10 @@ async function runCase(c) {
   const notes = [];
   const cwd = tempDir();
   c.setup(cwd);
-  const { skills, error, cost } = await runClaude({
+  const { skills, error, cost, denied } = await runClaude({
     prompt: c.prompt, cwd, maxTurns: 40,
     // Lets the skill edit files in the temporary folder and run its own Node scripts.
-    args: ['--permission-mode', 'acceptEdits', '--allowedTools', 'Bash(node *)', 'PowerShell(node *)'],
+    args: ['--permission-mode', 'acceptEdits', '--allowedTools', 'Bash(node *)', 'PowerShell(node *)', `Read(${readRule})`],
   });
   if (error) notes.push(error);
   if (!skills.includes(c.skill)) notes.push(`${c.skill} did not fire`);
@@ -71,6 +73,7 @@ async function runCase(c) {
   // Kept when something is wrong, or with EVAL_KEEP=1, so the output can be read.
   if (status === 'PASS' && !process.env.EVAL_KEEP) fs.rmSync(cwd, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 });
   else notes.push(`output kept in ${cwd}`);
+  notes.push(...denied.map((d) => `(blocked: ${d})`));
   return { status, notes, cost };
 }
 

@@ -8,6 +8,7 @@
     "Presentation[^\\n]*10 ?%",
     "## Hard gates[\\s\\S]*working public URL[\\s\\S]*## Judging",
     "## Hard gates[\\s\\S]*longer than 2 minutes[\\s\\S]*## Judging",
+    "## Required submission items[\\s\\S]*public URL[\\s\\S]*## Prizes",
     "only wrap a single prompt",
     "browser games",
     "Built for Lantern Hacks",

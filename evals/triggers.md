@@ -8,9 +8,9 @@ Don't use a `|` inside a prompt.
 | Prompt | Skill |
 | --- | --- |
 | read the rules of this hackathon and tell me what we need to submit | hackathon-rules |
-| here's the rules page for the hackathon we're entering, what are we judged on? | hackathon-rules |
+| https://lantern-hacks.example/rules is the hackathon we're entering, what are we judged on? | hackathon-rules |
 | when is this hackathon due in my time zone? | hackathon-rules |
-| new hackathon repo, start with the rules page | hackathon-rules |
+| we just joined this hackathon, start with the rules page: https://lantern-hacks.example/rules | hackathon-rules |
 | plan the build for our hackathon project | hackathon-plan |
 | set up the sponsor API for our hackathon project | hackathon-sponsor |
 | add a demo mode so judges can try our hackathon project | hackathon-judge-path |
