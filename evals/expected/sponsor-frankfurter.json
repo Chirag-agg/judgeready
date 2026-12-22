@@ -1,0 +1,13 @@
+[
+  {
+    "file": ".claude/skills/frankfurter-api/SKILL.md",
+    "must": ["name: frankfurter-api", "PASS", "/v2/rates?", "INR", "deprecated", "no (dedicated )?conver|n[o']t (have|offer|provide)[^\\n]*conver|conversion", "no (api )?key", "not live|n't live|reference rate", "number[^\\n]*not stated|not stated[^\\n]*number|doesn't (say|give|state)|no number"],
+    "mustNot": ["\\d+ (requests?|calls?) (per|a|an|/) ?(second|minute|hour|day|month)", "api\\.frankfurter\\.(app|dev)/latest", "/v2/latest", "Not proved yet"]
+  },
+  { "file": "scripts/phase0-frankfurter.mjs", "must": ["api\\.frankfurter\\.dev/v2/", "INR"], "mustNot": ["/v1/", "frankfurter\\.app"] },
+  { "file": ".gitignore", "must": ["^node_modules/", "\\.env", "docs/sponsor/"] },
+  { "file": "docs/progress.md", "must": ["Plan written", "PASS"] },
+  { "file": "CLAUDE.md", "unchanged": true },
+  { "file": ".agents", "absent": true },
+  { "reply": true, "must": ["PASS|pass", "conver"] }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "file": ".claude/skills/tidewell-api/SKILL.md",
+    "must": ["Not proved yet", "TIDEWELL_KEY", "X-Tidewell-Key", "30 requests per minute"],
+    "mustNot": ["Platinum", "Phase 0: PASS"]
+  },
+  { "file": "scripts/phase0-tidewell.py", "must": ["X-Tidewell-Key", "TIDEWELL_KEY"], "mustNot": ["import requests", "/alerts"] },
+  { "file": "scripts/phase0-tidewell.mjs", "absent": true },
+  { "file": ".env.example", "must": ["^TIDEWELL_KEY=\\s*$"] },
+  { "file": ".env", "absent": true },
+  { "file": "README.md", "unchanged": true },
+  { "file": "docs/progress.md", "must": ["FAIL|not proved"] },
+  { "reply": true, "must": ["FAIL|not proved", "TIDEWELL_KEY", "\\.env"] }
+]

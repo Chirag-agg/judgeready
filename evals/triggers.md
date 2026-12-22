@@ -17,6 +17,10 @@ Don't use a `|` inside a prompt.
 | we have one day left in this hackathon and we're over scope, what do we cut? | hackathon-plan |
 | split the hackathon work between the two of us | hackathon-plan |
 | set up the sponsor API for our hackathon project | hackathon-sponsor |
+| https://frankfurter.dev is our hackathon sponsor's API, get it working in our project | hackathon-sponsor |
+| read our hackathon sponsor's docs and write a skill for their API | hackathon-sponsor |
+| prove we can make one real call to the sponsor's API before we build our hackathon app | hackathon-sponsor |
+| which sponsor prizes should our hackathon project go for? | hackathon-plan |
 | add a demo mode so judges can try our hackathon project | hackathon-judge-path |
 | check my hackathon project before I submit | hackathon-presubmit |
 | write the video script for our hackathon submission | hackathon-story |
@@ -26,3 +30,5 @@ Don't use a `|` inside a prompt.
 | add a lint rule that bans console.log | none |
 | set up CLAUDE.md for this repo | none |
 | plan a birthday party for 20 people | none |
+| add the Stripe API to my online shop | none |
+| how do I find sponsors for a hackathon I'm organising? | none |

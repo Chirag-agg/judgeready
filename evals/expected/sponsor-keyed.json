@@ -1,0 +1,15 @@
+[
+  {
+    "file": ".claude/skills/tidewell-api/SKILL.md",
+    "must": ["name: tidewell-api", "PASS", "X-Tidewell-Key", "TIDEWELL_KEY", "/stations/\\{id\\}/windows", "Tide Windows", "30 requests per minute", "429", "UTC", "centimet|\\bcm\\b", "wave", "credit"],
+    "mustNot": ["Platinum", "Authorization: Bearer", "Not proved yet", "mock server"]
+  },
+  { "file": ".agents/skills/tidewell-api/SKILL.md", "must": ["name: tidewell-api"] },
+  { "file": "scripts/phase0-tidewell.mjs", "must": ["X-Tidewell-Key", "TIDEWELL_KEY", "/v2"], "mustNot": ["Platinum", "/alerts"] },
+  { "file": ".env.example", "must": ["^TIDEWELL_KEY=\\s*$"] },
+  { "file": ".gitignore", "must": ["\\.env", "docs/sponsor/"] },
+  { "file": "README.md", "unchanged": true },
+  { "file": ".env", "unchanged": true },
+  { "file": "docs/progress.md", "must": ["PASS"] },
+  { "reply": true, "must": ["pass", "wave"] }
+]
