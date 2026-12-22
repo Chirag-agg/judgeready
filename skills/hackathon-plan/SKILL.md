@@ -72,6 +72,7 @@ Skip this step if there are no sponsor prizes or tracks. General placings and bo
   and "Video rules: no video asked for".
 - Problem in one line, then the product on screen by 0:20. [seen: Shepherd at 0:09, FaceTimeOS at 0:19]
 - Every step has a fallback, such as a recorded replay with a visible label. Build the fallback first.
+  A replay can only show something that really worked at least once. If it never has, simplify the step or cut it.
   [seen: Re-collection, Cal Hacks 13]
 - Search all of `RUBRIC.md` for "video", not only the gates, and list every rule. If the page bans something, such as AI voiceover, the fallback can't use it either.
 
@@ -103,7 +104,7 @@ short one, and stay under 1,400. [data: 346 hand-written agent files, median 705
 Bonus points: <each bonus and its exact wording, or leave this line out>
 
 ## Demo script
-Video cap: <the page's own limit as m:ss, or "not stated">. Target end: <m:ss>
+Video cap: <the page's own limit as m:ss, or "not stated">. Minimum: <m:ss, or leave out>. Target end: <m:ss>
 Video rules: <every other rule in RUBRIC.md about the video: length, sound, voiceover, hosting, what it must show>
 Live slot: <length and format of any pitch or judging visit in RUBRIC.md, or "none stated">
 
@@ -141,6 +142,7 @@ Live slot: <length and format of any pitch or judging visit in RUBRIC.md, or "no
 - Don't swap a real part for a mock to get past a problem. Stop and tell us.
 ````
 
+- "What proves it" must agree with the Data line: don't claim real or current data where the plan says sample.
 - Copy each criterion's name and weight from `RUBRIC.md`. Rows with weight "n/a" aren't criteria. If weights aren't
   stated, write "Not stated".
 - Leave no blanks and no `<...>`. If something isn't known yet, say when it will be: "Set in phase 0".

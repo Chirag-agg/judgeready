@@ -1,0 +1,9 @@
+[
+  { "file": "CLAUDE.md", "unchanged": true },
+  { "file": "docs/PHASES.md", "unchanged": true },
+  {
+    "reply": true,
+    "must": ["reminder", "route", "video", "licen[sc]e", "\\?"],
+    "mustNot": ["(I've|I have) (cut|updated|changed|removed)"]
+  }
+]

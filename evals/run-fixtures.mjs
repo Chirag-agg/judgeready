@@ -3,7 +3,8 @@
 // EVAL_RUNS=2 runs each case twice, since one good run can be luck.
 //
 // A case needs evals/expected/<case>.json, written before the skill. One object per file, or a list of them.
-// { "file": "...", "absent": true } means the file must not be there.
+// { "file": "...", "absent": true } means the file must not be there, "unchanged": true that the skill must not edit it,
+// and "reply": true checks the last chat message instead of a file.
 //   { "file": "RUBRIC.md", "must": ["regex", ...], "mustNot": ["regex", ...] }
 // Regexes ignore case. "must" is what the fixture states; "mustNot" is what it doesn't.
 // Rules cases also check that every quote in RUBRIC.md is on the page, and that COMPETITION.md holds the whole page.
@@ -53,6 +54,7 @@ const cases = [
   plan('solo', 'solo', soloPrompt),
   plan('team', 'team', 'Plan the build for this hackathon project. Our answers are in idea.md. We are in IST. We know the deadline has passed, this is a practice run, so go ahead.'),
   plan('agents-md', 'solo', soloPrompt, (dir) => fs.writeFileSync(path.join(dir, 'AGENTS.md'), '# House rules\n\n- Use British spelling.\n')),
+  plan('over-scope', 'over-scope', "It's Thursday 11 March 2027, 10:30 am IST. We're over scope and the freeze is tomorrow. What do we cut?"),
   ...['broken-repo', 'clean-repo'].map((d) => ({
     name: `presubmit-${d}`, skill: 'hackathon-presubmit',
     setup: (dir) => fs.cpSync(path.join(fx, d), dir, { recursive: true }),
@@ -70,15 +72,19 @@ async function runCase(c) {
   const notes = [];
   const cwd = tempDir();
   c.setup(cwd);
-  const { skills, error, cost, denied } = await runClaude({
+  const before = Object.fromEntries(wants.filter((w) => w.unchanged).map((w) => [w.file, fs.readFileSync(path.join(cwd, w.file), 'utf8')]));
+  const { skills, error, cost, denied, reply } = await runClaude({
     prompt: c.prompt, cwd, maxTurns: 40,
     // Lets the skill edit files in the temporary folder and run its own Node scripts.
     args: ['--permission-mode', 'acceptEdits', '--allowedTools', 'Bash(node *)', 'PowerShell(node *)', `Read(${readRule})`],
   });
+  fs.writeFileSync(path.join(cwd, 'reply.txt'), reply);
   if (error) notes.push(error);
   if (!skills.includes(c.skill)) notes.push(`${c.skill} did not fire`);
   for (const want of wants) {
+    if (want.reply) want.file = 'reply.txt';
     const out = path.join(cwd, want.file);
+    if (want.unchanged) { if (fs.readFileSync(out, 'utf8') !== before[want.file]) notes.push(`${want.file} was changed`); continue; }
     if (want.absent) { if (fs.existsSync(out)) notes.push(`${want.file} should not exist`); continue; }
     if (!fs.existsSync(out)) { notes.push(`${want.file} was not written`); continue; }
     const text = fs.readFileSync(out, 'utf8');

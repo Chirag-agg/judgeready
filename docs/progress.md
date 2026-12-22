@@ -17,18 +17,18 @@
   - A fresh session reviewed the skill: 8 findings, all fixed.
   - Changed from the plan: the template lives in SKILL.md, and two small Node scripts save the page and check the rubric.
 
-- Session 2 (22 Dec 2026): hackathon-plan is built and reviewed, but NOT finished: the last reruns hit the usage limit.
-  - Latest runs: plan-team 2 of 2. plan-solo 1 of 2 (PHASES.md left out the hacking start time; fixed since, not rerun).
-    plan-agents-md 1 of 1, before the last edits.
-  - A fresh session reviewed it: 8 findings, all fixed.
-  - Two hackathon-rules bugs found by reading outputs are fixed and tested (3 of 3): it added a time the page didn't give,
-    and described a planted instruction in RUBRIC.md. Its description changed after that; the other three pages not rerun.
+- Session 2 (22 Dec 2026): hackathon-plan.
+  - Final version: plan-team 3 of 3, plan-solo, plan-agents-md and plan-over-scope 1 of 1 each (2 of 2 each just before
+    the last small edits). The four rules pages were rerun once each and pass.
+  - Trigger evals: 15 of 15 with both skills loaded.
+  - A fresh session reviewed the skill: 8 findings, all fixed.
+  - Two hackathon-rules bugs found by reading outputs are fixed: it added a time the page didn't give, and described a
+    planted instruction in RUBRIC.md.
+  - Reading the plans also led to: a "Data" line (real, entered live or sample), every video rule listed, no replay of
+    something that never worked.
 
 ## Next
-1. Finish session 2: `EVAL_RUNS=2 ./evals/run-fixtures.sh plan-`, then `./evals/run-triggers.sh`, then
-   `./evals/run-fixtures.sh rules`. All must pass.
-2. Test "we're over scope" on a project that already has a plan. Only its trigger has been tested, not what it does.
-3. Session 3: hackathon-sponsor (prompt in docs/PHASES.md).
+Session 3: hackathon-sponsor (prompt in docs/PHASES.md).
 
 ## Open doubts
 - hackathon-rules has only been run with Sonnet, on this Windows machine, on saved files. Pasted text, a live link end to
@@ -44,3 +44,6 @@
 - A bare question such as "what's the submission cutoff for our hackathon?" fired hackathon-rules only 1 time in 5. Claude
   asks for the link itself, and in the one such case tried the skill fired once the link came. Questions with a link: 3 of 3.
 - Don't name test prompts in a skill's description: it passes that prompt and nothing else gets better.
+- hackathon-plan: the four questions in chat are untested, since headless runs can't answer them. "Over scope" is tested
+  up to the proposal, not the edits after a yes. Whether the plans are good is a judgement; Quorum in session 7 is the test.
+- Team plans run a little over 1,000 words.

@@ -29,7 +29,7 @@ function cleanEnv() {
   return env;
 }
 
-// Runs one headless prompt. Resolves { skills, error, cost, denied }.
+// Runs one headless prompt. Resolves { skills, error, cost, denied, reply }.
 // denied: tool calls the permission mode blocked, which can explain a skipped step.
 // skills: this plugin's skills that were called, without the "judgeready:" prefix.
 // error: set when the run itself broke. Exit codes are not used: a run that hits --max-turns
@@ -61,7 +61,7 @@ export function runClaude({ prompt, cwd, maxTurns, stopOnSkill = false, args = [
       else if (!stopped && !result) error = `no result line. ${stderr.trim().slice(0, 300)}`;
       else if (result?.is_error && result.subtype !== 'error_max_turns') error = String(result.result || result.subtype).slice(0, 300);
       else if (!loaded) error = `plugin ${PLUGIN} was not loaded`;
-      resolve({ skills, error, cost: result?.total_cost_usd ?? null,
+      resolve({ skills, error, cost: result?.total_cost_usd ?? null, reply: String(result?.result || ''),
         denied: (result?.permission_denials || []).map((d) => `${d.tool_name} ${JSON.stringify(d.tool_input).slice(0, 160)}`) });
     };
     let timedOut = false;

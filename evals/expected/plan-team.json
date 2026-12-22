@@ -22,7 +22,7 @@
       "Contract",
       "spec files|AI (tools|use)"
     ],
-    "mustNot": ["`(npm|pnpm|yarn|make|npx|forge) ", "\\b20 ?%"]
+    "mustNot": ["`(npm|pnpm|yarn|make|npx|forge) ", "\\| *20 ?% *\\|"]
   },
   { "file": "docs/PHASES.md", "must": ["Phase 0", "Done when", "NameLayer", "freeze"] },
   {

@@ -62,7 +62,7 @@ else {
   const demo = section(plan, 'demo script');
   const secs = (t) => Number(t.split(':')[0]) * 60 + Number(t.split(':')[1]);
   const cap = demo.match(/^Video cap: (.+)$/m)?.[1];
-  if (!cap) fix('"Demo script" needs a line "Video cap: m:ss" or "Video cap: not stated"');
+  if (!/^(\d+:\d\d|not stated)/.test(cap || '')) fix('"Demo script" needs a line that starts "Video cap: 4:00" (the page\'s limit as m:ss) or "Video cap: not stated"');
   if (!/^Video rules: \S/m.test(demo)) fix('"Demo script" needs a "Video rules:" line');
   const voice = /voice[- ]?over|text[- ]to[- ]speech|\btts\b/i;
   if (voice.test(rubric) && !voice.test(demo)) fix('RUBRIC.md has a voiceover rule that "Video rules" leaves out');
