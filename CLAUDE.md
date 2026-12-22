@@ -66,3 +66,5 @@ A skill is done only when all of these pass, and the session ends with an eviden
 - Personal Claude Code settings can send `claude -p` to another endpoint or model. The eval scripts ignore user settings and use the CLI's own Claude login; override with EVAL_MODEL or EVAL_KEEP_ENV=1.
 - Don't judge a headless run by its exit code: hitting --max-turns exits 1 even when the skill fired, and an API failure still reports subtype "success" (check is_error).
 - Devpost returns 403 to scripts. Save its pages by hand from a browser.
+- Put anything a skill can't work without in SKILL.md itself. Reading templates/ or references/ can be blocked by permissions, and Claude then invents its own layout.
+- Quotes catch invented facts, not forgotten ones. Test for both.

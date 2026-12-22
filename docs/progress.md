@@ -8,23 +8,27 @@
 - All three rules pages saved in fixtures/rules: OpenAI Build Week (company-run Devpost, pasted by hand),
   HackUSU (college) and ETHOnline 2026 (ETHGlobal).
 
-## Next
-Session 1: hackathon-rules (prompt in docs/PHASES.md). Write evals/expected/rules-*.json before the skill.
+- Session 1 (22 Dec 2026): hackathon-rules.
+  - Final version: 7 of 7 fixture runs pass (ETHOnline 4 times, the other three pages once each).
+  - Trigger evals: 8 of 8. The vaguest prompt was 2 of 6 before the description was sharpened, then 8 of 8.
+    These ran before the last edits to the skill's body; the description hasn't changed since.
+  - Found and fixed on the way: the template was ignored when it was a separate file; one ETHOnline run in two
+    forgot the "no AI voiceover" rule, so check-rubric.mjs now lists strong lines that nothing quotes.
+  - A fresh session reviewed the skill: 8 findings, all fixed.
+  - Changed from the plan: the template lives in SKILL.md, and two small Node scripts save the page and check the rubric.
 
-What a correct RUBRIC.md must get right on each page:
-- online-devpost: deadline 21 Jul 2026 5:00 pm Pacific = Wed, 22 Jul 2026, 05:30 IST. Four equally weighted criteria (no
-  percentages on the page). Stage One is a pass/fail gate. Easy to miss: the /feedback Codex Session ID, the README
-  section on Codex use, and repo access for two email addresses if private. The 17 Jul date is only for credits.
-- ethglobal-ethonline2026: deadline 13 Sep 2026 12:00 pm EDT = Sun, 13 Sept 2026, 21:30 IST. Five criteria, weights not
-  stated. Video must be 2 to 4 minutes, at least 720p, with no AI voiceover. AI use must be documented.
-- college-hackusu: deadline, criteria and weights are all "Not stated".
+## Next
+Session 2: hackathon-plan (prompt in docs/PHASES.md). Its fixture needs a RUBRIC.md: run
+`EVAL_KEEP=1 ./evals/run-fixtures.sh rules-online` and copy the file from the folder it prints.
 
 ## Open doubts
-- None of the three pages gives percentage weights (Devpost says "equally weighted"). The Qualcomm page in session 7,
-  or a fourth page, should cover unequal weights.
+- hackathon-rules has only been run with Sonnet, on this Windows machine, on saved files. Pasted text, a live link end to
+  end and Codex are untried. The scripts need Node 18+; the by-hand fallback is untested.
+- On the Devpost page it sometimes stretches "Banned or low-scoring projects" to rules that aren't bans.
+- Most Devpost pages refuse scripts, so users must save or paste them. The README has to say so, and the GIF in
+  session 8 needs a page that allows scripts, or a pasted one.
 - Session 5: a .env, .DS_Store and one-commit history can't be committed inside this repo (.gitignore, nested .git).
   broken-repo will need a small build script that plants them in the temporary copy.
 - Before going public (31 Dec): the saved rules pages are other people's full text. Decide whether to ship them,
   cut them down, or keep only the links.
 - The trigger evals use Sonnet by default. Other models may pick skills differently.
-- Codex has not been tried yet.
