@@ -36,7 +36,10 @@
     by the agent each time. The no-key fixture is a Python-only project, to test that choice too.
 
 ## Next
-Finish session 3. The CLI's Claude login expired, so the evals couldn't run. After `claude auth login`:
+Session 4: hackathon-judge-path. Plan written in docs/plans/, waiting for approval.
+
+Still open from session 3, skipped by the user on 22 Dec 2026. The skill isn't done until these pass, and the README must not
+say it's tested. The CLI's Claude login expired, so the evals couldn't run. After `claude auth login`:
 1. `./evals/run-triggers.sh` (all rows, since a new skill can steal prompts from the others)
 2. `EVAL_RUNS=2 EVAL_KEEP=1 ./evals/run-fixtures.sh sponsor`, then read each output line by line
 3. Rerun the plan and rules fixtures once: run-fixtures.mjs and lib.mjs changed
