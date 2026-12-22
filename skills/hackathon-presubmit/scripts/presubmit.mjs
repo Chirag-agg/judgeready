@@ -34,6 +34,10 @@ const known = new RegExp(KNOWN.join('|'));
 const named = /\b\w*(?:api_?key|secret|token|passwo?r?d|private_?key|access_?key|[a-z0-9]_key)\w*["']?\s*[:=]\s*(["'`]?)([A-Za-z0-9_+/=.~-]{12,})\1/gi;
 const inUrl = /[a-z][a-z0-9+.-]*:\/\/[^\s:/@"']+:([^\s@/"']{4,})@/gi;
 const placeholder = /your|example|change-?me|placeholder|dummy|xxxx|goes-?here|insert|replace|<|\.\.\./i;
+// Things that only look like keys: wallet and token addresses, database links to this computer, and hashes under a name that isn't a private key.
+const harmless = (value, line) => /^0x[0-9a-f]{40}$/i.test(value) || /@(localhost|127\.0\.0\.1|0\.0\.0\.0|db|postgres|mysql|redis|mongo)[:/]/i.test(line)
+  || (/^(0x)?[0-9a-f]{64}$/i.test(value) && !/(private|priv|secret|signer|deployer|wallet)\w*["']?\s*[:=]|_key["']?\s*[:=]/i.test(line));
+const TEST = /(^|\/)(tests?|__tests__|fixtures?|testdata|vectors?|mocks?|examples?)\/|\.(test|spec)\.\w+$|vectors?\.\w+$|_test\.\w+$/i;
 const LOCK = /(^|\/)(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|poetry\.lock|uv\.lock|Cargo\.lock|Gemfile\.lock|composer\.lock|bun\.lockb?|go\.sum)$/;
 function keysIn(file) {
   if (LOCK.test(file)) return [];
@@ -43,10 +47,10 @@ function keysIn(file) {
     const k = line.match(known);
     if (k && !placeholder.test(k[0])) return out.push({ file, line: i + 1, value: k[0] });
     if (line.length > 5000) return; // built files: known formats only
-    for (const [, value] of line.matchAll(inUrl)) if (!placeholder.test(value) && !/^(\$|\{|%|pass(word)?$|postgres$|root$|user$)/i.test(value)) return out.push({ file, line: i + 1, value });
+    for (const [, value] of line.matchAll(inUrl)) if (!placeholder.test(value) && !harmless(value, line) && !/^(\$|\{|%|pass(word)?$|postgres$|root$|user$)/i.test(value)) return out.push({ file, line: i + 1, value });
     for (const [, quote, value] of line.matchAll(named)) {
       if (!quote && !settings) continue; // without quotes it's code, not a value
-      if (!/\d/.test(value) || !/[a-z]/i.test(value) || placeholder.test(value)) continue;
+      if (!/\d/.test(value) || !/[a-z]/i.test(value) || placeholder.test(value) || harmless(value, line)) continue;
       out.push({ file, line: i + 1, value });
       break;
     }
@@ -66,9 +70,13 @@ async function run() {
   const ok = (m) => lines.push(`OK     ${m}`);
 
   if (!isGit) look("this isn't a git project, so tracked files and history weren't checked");
-  for (const k of keys) {
-    if (envFile.test(k.file) && isGit && !tracked.includes(k.file)) continue;
-    found(`what looks like a key at ${k.file}:${k.line}`);
+  const byFile = new Map();
+  for (const k of keys) if (!(envFile.test(k.file) && isGit && !tracked.includes(k.file))) byFile.set(k.file, [...(byFile.get(k.file) || []), k]);
+  for (const [file, list] of byFile) {
+    const at = `${file}:${list.slice(0, 5).map((k) => k.line).join(', ')}${list.length > 5 ? ` and ${list.length - 5} more lines` : ''}`;
+    // Test files often hold made-up or published values, but a known key format is never fine.
+    if (TEST.test(file) && !list.some((k) => known.test(k.value))) look(`test files hold what look like keys, at ${at}. Fine if they're made up or published test values`);
+    else found(`what looks like a key at ${at}`);
   }
   if (!keys.length) ok(`no keys found in ${files.length} files, by name and known format. An oddly named key can still slip through`);
   for (const f of tooBig) look(`${f} is too big to search for keys`);
@@ -83,7 +91,7 @@ async function run() {
     if (!tracked.some((f) => envFile.test(f)) && !gone.length) ok('no .env in git or its history');
   }
 
-  const licence = files.find((f) => /^(LICEN[CS]E|COPYING)(\.\w+)?$/i.test(f));
+  const licence = files.find((f) => /^(LICEN[CS]E|COPYING)([-._][\w.-]+)?$/i.test(f));
   if (licence) ok(`licence: ${licence}, "${readText(licence).split('\n').find((l) => l.trim())?.trim()}"`);
   else found('no LICENSE file');
   // Ask git, so nested .gitignore files and patterns such as *.env count.
@@ -91,14 +99,16 @@ async function run() {
   const open = isGit ? apps.filter((d) => spawnSync('git', ['check-ignore', '-q', '--no-index', path.posix.join(d, '.env')]).status !== 0) : [];
   // The root only matters when the app lives there.
   const bare = open.filter((d) => d !== '.' || apps.length === 1 || files.some((f) => /^(package\.json|requirements\.txt|pyproject\.toml|\.env[^/]*)$/.test(f)));
-  if (bare.length) found(`git doesn't ignore .env in: ${bare.map((d) => (d === '.' ? 'the project folder' : d)).join(', ')}`);
+  const usesEnv = files.some((f) => /(^|\/)\.env/.test(f)) || files.some((f) => /\.(m?[jt]sx?|py|rb|go|rs|php)$/.test(f) && /process\.env|import\.meta\.env|os\.environ|getenv|dotenv|env::var/.test(readText(f)));
+  if (bare.length && !usesEnv) ok('nothing here reads a .env');
+  else if (bare.length) found(`git doesn't ignore .env in: ${bare.map((d) => (d === '.' ? 'the project folder' : d)).join(', ')}`);
   else if (isGit) ok('git ignores .env');
 
   const readmeName = files.find((f) => /^readme(\.\w+)?$/i.test(f));
   const readme = readText(readmeName || '');
   if (!readme) found('no README');
   else {
-    if (/^#+ .*(setup|install|quick ?start|getting started|run|usage)/im.test(readme)) ok('the README has setup steps');
+    if (/^#+ .*(setup|install|quick ?start|getting started|run|usage|use|develop|build)\b/im.test(readme)) ok('the README has setup steps');
     else found('the README has no setup section');
     await links(readmeName, readme, { found, look, ok });
   }
@@ -125,16 +135,29 @@ async function links(name, text, { found, look, ok }) {
   const urls = [...new Set((prose.match(/https?:\/\/[^\s<>"'`)\]]+/g) || []).map((u) => u.replace(/[.,;:!?*]+$/, '')))].filter((u) => !/\/\/(localhost|127\.|0\.0\.0\.0)/.test(u));
   const local = [...new Set([...prose.matchAll(/\]\((?!https?:|#|mailto:)([^)\s]+)/g)].map((m) => m[1].split(/[?#]/)[0]).filter(Boolean))];
   for (const f of local) if (!fs.existsSync(decodeURIComponent(f))) found(`${at(`](${f}`)} links to ${f}, which doesn't exist`);
+  const drawn = new Map(), roots = new Map();
+  const sameShell = async (u, body) => {
+    if (u.pathname === '/' || !/<script/i.test(body)) return null;
+    if (!roots.has(u.origin)) roots.set(u.origin, fetch(u.origin, { signal: AbortSignal.timeout(20000) }).then(async (r) => (r.ok ? r.text() : ''), () => ''));
+    const scripts = (h) => [...h.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)/gi)].map((m) => m[1]).sort().join();
+    const root = await roots.get(u.origin);
+    return root && scripts(root) && scripts(root) === scripts(body) ? u.origin : null;
+  };
   const open = async (u) => {
     const id = u.match(/^https?:\/\/(?:www\.|m\.)?(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]+)/)?.[1];
     const video = Boolean(id);
     // YouTube answers 200 even for a video that doesn't exist, so ask its public lookup instead.
-    const res = await fetch(video ? `https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(`https://www.youtube.com/watch?v=${id}`)}` : u, { signal: AbortSignal.timeout(20000), headers: { 'user-agent': 'Mozilla/5.0 (link check)' } });
+    const res = await fetch(video ? `https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(`https://www.youtube.com/watch?v=${id}`)}` : u, { signal: AbortSignal.timeout(20000), headers: { 'user-agent': 'Mozilla/5.0 (link check)', accept: 'text/html,*/*' } });
     if (video) {
       if (res.ok) return look(`video ${u} opens. Its title is "${(await res.json()).title}". Check that it's yours, and its length`);
       return found(`${at(u)} video ${u} is missing or private (${res.status})`);
     }
-    if (res.status === 404 || res.status === 410) return found(`${at(u)} dead link: ${u} (${res.status})`);
+    if (res.status === 404 || res.status === 410) {
+      // Some sites answer 404 to every page but the first and let JavaScript draw it. Then a script can't tell.
+      const shell = await sameShell(new URL(u), await res.text());
+      if (shell) return drawn.set(shell, [...(drawn.get(shell) || []), u]);
+      return found(`${at(u)} dead link: ${u} (${res.status})`);
+    }
     if (!res.ok) return look(`${at(u)} ${u} answered ${res.status} to a script. Open it by hand`);
     if (/(accounts\.google|login|signin|sign-in|\/auth\b)/i.test(res.url) && res.url !== u) return look(`${at(u)} ${u} leads to a sign-in page. Judges may not be able to open it`);
     if (/(drive\.google|docs\.google|loom\.com|vimeo\.com|dropbox\.com)/i.test(u)) return look(`${at(u)} ${u} answers, but may still be private. Open it in a private window`);
@@ -145,6 +168,7 @@ async function links(name, text, { found, look, ok }) {
     if (code === 'ENOTFOUND') found(`${at(u)} dead link: ${u} (no such site)`);
     else look(`${at(u)} ${u} could not be checked (${code}). Open it by hand`);
   })));
+  for (const [site, list] of drawn) look(`${list.length} links to ${site} can't be checked by a script, because the site answers 404 and draws its pages with JavaScript. Open one or two by hand, such as ${list[0]}`);
   if (!urls.length) look('the README has no web links');
 }
 

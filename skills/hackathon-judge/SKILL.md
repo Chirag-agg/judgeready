@@ -16,7 +16,7 @@ Writes `JUDGE.md`, and changes nothing else. `scripts/` and `references/` below 
 node <skill folder>/scripts/packet.mjs [live link]
 ```
 
-It makes a temporary folder with only the README, its pictures, `RUBRIC.md`, and what the live page says. Give the link if the user
+It makes a temporary folder with only the README, its pictures, `RUBRIC.md`, and the live page's text and a picture of it. Give the link if the user
 told you one. Otherwise it looks in the README. Check that the `Live link:` it prints is the app itself, and run it again with the right
 link if it isn't. On `STOP`, tell the user what's missing.
 
@@ -56,7 +56,8 @@ In under 10 lines:
 - The scores, and the weighted score if there are weights.
 - The top 3 fixes, as the judge gave them. Then, marked as yours, which are quick, and where the judge missed something
   that exists. That means it's too hard to find, not that the judge is wrong.
-- What the judge couldn't try. The judge reads the live page's text and can't click, so an app drawn by JavaScript may look empty to it.
+- What the judge couldn't try. The judge sees one picture and the text of the live page, and can't click or watch the
+  video. Without Chrome or Edge on this computer there's no picture, and an app drawn by JavaScript looks empty to it.
 - One judge's scores move from run to run. Use the fixes, not the number.
 
 Offer to make the fixes, and wait for a yes. `JUDGE.md` doesn't belong in the public repo, so tell the user not to commit it.

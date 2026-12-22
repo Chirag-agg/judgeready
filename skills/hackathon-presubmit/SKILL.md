@@ -48,6 +48,9 @@ Go through the README sentence by sentence, then the text the app shows on scree
 | A speed, accuracy, user count or saving | A file, test or log that measured it, with the same number |
 | "Uses <service>" | A real call to it that the app makes |
 
+- **A slogan isn't a feature claim.** "Prove any API" or "the fastest way to..." is Should fix at most, with a more exact wording. Must fix is
+  for something a judge would try or look for and not find, or a number or status that isn't true.
+- If one file says a thing and another admits it isn't so (a limits section, a task list, a manifest), quote both places. Judges read both.
 - Not claims: things under "Next" or "Planned", and data that the page itself labels as sample or replay.
 - Something shown as live that isn't is always Must fix. [seen: one winner has a public "hard coded project" comment]
 - If two places give different numbers for the same thing, say so. [seen: one winner had under 100 ms in the README and under 50 ms in the write-up]
