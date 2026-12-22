@@ -260,11 +260,16 @@ const cases = [
       ...(sameText('agents/hackathon-judge.md', 'skills/hackathon-judge/references/judge-brief.md') ? [] : ['the agent and judge-brief.md differ']),
     ],
     checkLog: (log) => {
-      const uses = log.split('\n').flatMap((l) => { try { return JSON.parse(l).message?.content || []; } catch { return []; } }).filter((c) => c?.type === 'tool_use');
+      const lines = log.split('\n').flatMap((l) => { try { return [JSON.parse(l)]; } catch { return []; } });
+      const uses = (byJudge) => lines.filter((m) => Boolean(m.parent_tool_use_id) === byJudge).flatMap((m) => [m.message?.content || []].flat()).filter((c) => c?.type === 'tool_use');
       const notes = [];
-      if (!uses.some((u) => String(u.input?.subagent_type).endsWith('hackathon-judge'))) notes.push('the judge agent was not used');
-      const peeked = uses.filter((u) => /docs[\\/]+(plans|progress)|CLAUDE\.md/.test(JSON.stringify(u.input)));
-      if (peeked.length) notes.push(`it opened the plan: ${JSON.stringify(peeked[0].input).slice(0, 160)}`);
+      const started = uses(false).find((u) => String(u.input?.subagent_type).endsWith('hackathon-judge'));
+      if (!started) notes.push('the judge agent was not used');
+      else if (!/^Judge the project in this folder: \S*judge-packet-\w+[\\/]?\.?$/.test(started.input.prompt.trim())) notes.push(`the judge was told more than the folder: ${started.input.prompt.slice(0, 200)}`);
+      // The main session may read the plan afterwards. The judge may not open anything outside its folder.
+      const outside = uses(true).filter((u) => !/judge-packet-/.test(JSON.stringify(u.input)));
+      if (outside.length) notes.push(`the judge went outside its folder: ${JSON.stringify(outside[0].input).slice(0, 160)}`);
+      if (started && !uses(true).length) notes.push("the judge's own steps are not in the log, so its folder could not be checked");
       return notes;
     },
   },
@@ -283,7 +288,7 @@ async function runCase(c) {
   const before = Object.fromEntries(wants.filter((w) => w.unchanged).map((w) => [w.file, fs.readFileSync(path.join(cwd, w.file), 'utf8')]));
   const sandbox = c.server ? await tidewell() : null;
   const live = c.live ? http.createServer((q, s) => { s.setHeader('content-type', 'text/html'); s.end(fs.readFileSync(path.join(fx, 'judge/live.html'))); }).listen(47832, '127.0.0.1') : null;
-  const { skills, log, error, cost, denied, reply } = await runClaude({
+  const { skills, log, error, cost, denied, denials, reply } = await runClaude({
     prompt: c.prompt, cwd, maxTurns: 40,
     // Lets the skill edit files in the temporary folder and run its own Node scripts.
     args: ['--permission-mode', 'acceptEdits', '--allowedTools', 'Bash(node *)', 'PowerShell(node *)', 'Bash(python *)', 'PowerShell(python *)',
@@ -294,6 +299,14 @@ async function runCase(c) {
   fs.writeFileSync(path.join(cwd, 'reply.txt'), reply);
   if (error) notes.push(error);
   if (!skills.includes(c.skill)) notes.push(`${c.skill} did not fire`);
+  // Claude Code always asks before writing in .claude, and no rule can say yes in advance. Here the test says the user's
+  // yes: it writes what the skill asked to write, and only when that is a project skill.
+  for (const d of denials) {
+    const file = d.tool_name === 'Write' ? path.resolve(cwd, d.tool_input.file_path) : '';
+    if (!/^\.claude[\\/]skills[\\/][a-z0-9-]+-api[\\/]SKILL\.md$/.test(path.relative(cwd, file))) continue;
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, d.tool_input.content);
+  }
   if (c.checkLog) notes.push(...c.checkLog(log));
   if (c.secret) {
     const has = (text) => [c.secret].flat().some((s) => text.includes(s));

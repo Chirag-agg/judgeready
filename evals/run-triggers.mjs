@@ -13,8 +13,9 @@ const rows = fs.readFileSync(path.join(ROOT, 'evals/triggers.md'), 'utf8').split
   .filter((r) => `${r.prompt} ${r.skill}`.toLowerCase().includes(only));
 if (!rows.length) { console.error('No matching rows in evals/triggers.md'); process.exit(2); }
 
+// Prompts don't affect each other, so a few run at once. EVAL_JOBS=1 runs them one by one.
 const results = [];
-for (const { prompt, skill } of rows) {
+async function runRow({ prompt, skill }) {
   let status, note;
   if (skill !== 'none' && !isBuilt(skill)) {
     status = 'SKIP'; note = 'not built yet';
@@ -30,4 +31,6 @@ for (const { prompt, skill } of rows) {
   results.push(status);
   console.log(`${status.padEnd(5)}  want ${skill.padEnd(21)}  ${note}  <- "${prompt}"`);
 }
+const queue = [...rows];
+await Promise.all(Array.from({ length: Number(process.env.EVAL_JOBS || 5) }, async () => { while (queue.length) await runRow(queue.shift()); }));
 report(results);

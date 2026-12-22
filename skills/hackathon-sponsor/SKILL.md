@@ -85,6 +85,9 @@ node scripts/phase0-<sponsor>.mjs
 Write `.claude/skills/<sponsor>-api/SKILL.md` with these headings in this order. If the project has an `AGENTS.md`, or you are
 running in Codex, write the same file to `.agents/skills/<sponsor>-api/SKILL.md` too. Keep it under 120 lines.
 
+Claude Code asks the user before anything is written in `.claude`. If the answer is no, or nobody can answer, don't get round it with a
+command or a script. Say in the report that the skill isn't in place yet and what to approve, and don't call the setup finished.
+
 ````markdown
 ---
 name: <sponsor>-api

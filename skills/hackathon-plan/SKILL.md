@@ -1,6 +1,6 @@
 ---
 name: hackathon-plan
-description: Plans a hackathon build from its rules and an idea. Use when the user wants to plan a hackathon project, set up its CLAUDE.md or AGENTS.md, split the work across a team, or cut scope before the deadline. Not for reading the rules page, and not for projects that aren't for a hackathon.
+description: Plans a hackathon build from its rules and an idea. Use when the user wants to plan a hackathon project, set up its CLAUDE.md or AGENTS.md, choose which prizes or tracks to aim for, split the work across a team, or cut scope before the deadline. Not for reading the rules page, and not for projects that aren't for a hackathon.
 ---
 
 # Plan a hackathon build

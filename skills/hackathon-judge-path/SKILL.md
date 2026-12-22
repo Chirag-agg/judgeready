@@ -1,6 +1,6 @@
 ---
 name: hackathon-judge-path
-description: Makes a hackathon project easy for judges to try, with a demo mode that replays real recorded answers, labelled sample data and a Judge Quick Start in the README. Use when judges need to run, test or open a hackathon project, or a demo must survive a failing API or bad wifi. Not for the video or write-up, and not for the final check before submitting.
+description: Makes a hackathon project easy for judges to try, with a demo mode that replays real recorded answers, labelled sample data and a Judge Quick Start in the README. Use when judges need to run, test or open a hackathon project, including without a key or an account, or when a demo must survive a failing API or bad wifi. Not for the video or write-up, and not for the final check before submitting.
 ---
 
 # Give judges a path that works

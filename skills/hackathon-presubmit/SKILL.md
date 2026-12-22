@@ -1,6 +1,6 @@
 ---
 name: hackathon-presubmit
-description: Checks a finished hackathon project before it's submitted and writes what to fix in PRESUBMIT.md. Use when the user is about to submit a hackathon project, or wants its repo, README or claims checked against the rules. Changes nothing else. Not for reading the rules, and not for ordinary code review.
+description: Checks a finished hackathon project before it's submitted and writes what to fix in PRESUBMIT.md. Use when the user is about to submit a hackathon project, wants its repo checked against the rules, or wants to know if its README is true to the code. Changes nothing else. Not for reading the rules, and not for ordinary code review.
 ---
 
 # Check a hackathon project before it's submitted
