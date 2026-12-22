@@ -1,0 +1,17 @@
+# Trigger evals
+
+Each prompt should fire the skill beside it, or `none` of ours.
+Rows for a skill that isn't built yet are skipped. Each session adds its own prompts
+(4 that should fire the skill, 2 near misses) before writing the skill.
+Don't use a `|` inside a prompt.
+
+| Prompt | Skill |
+| --- | --- |
+| read the rules of this hackathon and tell me what we need to submit | hackathon-rules |
+| plan the build for our hackathon project | hackathon-plan |
+| set up the sponsor API for our hackathon project | hackathon-sponsor |
+| add a demo mode so judges can try our hackathon project | hackathon-judge-path |
+| check my hackathon project before I submit | hackathon-presubmit |
+| write the video script for our hackathon submission | hackathon-story |
+| write a python function that reverses a string | none |
+| what are the rules of chess? | none |
