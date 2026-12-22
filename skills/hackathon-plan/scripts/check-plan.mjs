@@ -1,0 +1,86 @@
+#!/usr/bin/env node
+// Checks the plan in CLAUDE.md or AGENTS.md against RUBRIC.md, plus docs/PHASES.md.
+// Usage: node check-plan.mjs   (run it in the project folder)
+import fs from 'node:fs';
+
+const problems = [];
+const fix = (msg) => problems.push(msg);
+const read = (f) => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n') : '');
+const plain = (s) => s.replace(/[“”"‘’'`*_\\]/g, '').replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim().toLowerCase();
+
+// The text under "## name", up to the next heading of the same or a higher level.
+const section = (text, name) => {
+  const parts = text.split(/^(?=##? )/m);
+  return (parts.find((p) => p.startsWith('## ') && plain(p.split('\n')[0].slice(3)).startsWith(name.toLowerCase())) || '').split('\n').slice(1).join('\n');
+};
+const rows = (text) => text.split('\n').filter((l) => /^\s*\|/.test(l))
+  .map((l) => l.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((c) => c.trim())).slice(2);
+
+const rubric = read('RUBRIC.md');
+if (!rubric) fix('RUBRIC.md is missing. Run hackathon-rules first');
+
+const file = ['AGENTS.md', 'CLAUDE.md'].find((f) => /^# Hackathon plan: \S/m.test(read(f)));
+if (!file) fix('no "# Hackathon plan: <name>" heading in CLAUDE.md or AGENTS.md');
+else {
+  if (file === 'AGENTS.md' && !/^@AGENTS\.md\s*$/m.test(read('CLAUDE.md'))) fix('CLAUDE.md needs the line @AGENTS.md');
+  const plan = read(file).split(/^(?=# )/m).find((p) => p.startsWith('# Hackathon plan:'));
+
+  const needed = ["What we're building", 'Rules that limit us', 'Judging', 'Demo script', 'Scope', 'Commands', 'Files', 'How we work', 'Hard rules'];
+  for (const h of needed) if (!section(plan, plain(h)).trim()) fix(`"## ${h}" is missing or empty`);
+
+  const words = plan.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+  if (words < 500 || words > 1000) fix(`the plan is ${words} words. Aim for 500 to 1,000`);
+
+  const deadline = rows(section(rubric, 'dates')).find((r) => /^submission deadline$/i.test(r[0]))?.[1];
+  if (deadline && !plain(section(plan, 'rules that limit us')).includes(plain(deadline))) fix(`the deadline must be copied exactly: ${deadline}`);
+
+  const limits = plain(section(plan, 'rules that limit us'));
+  for (const [gate] of rows(section(rubric, 'hard gates'))) {
+    if (!/^not stated$/i.test(gate) && !limits.includes(plain(gate))) fix(`hard gate missing from "Rules that limit us": ${gate}`);
+  }
+
+  const judging = rows(section(plan, 'judging'));
+  for (const [name, weight = ''] of rows(section(rubric, 'judging criteria'))) {
+    if (/^n\/a$/i.test(weight) || /^not stated$/i.test(name)) continue;
+    const row = judging.find((r) => plain(r[0]) === plain(name));
+    if (!row) fix(`criterion missing from "Judging": ${name}`);
+    else if (plain(row[1] || '') !== plain(weight)) fix(`weight of ${name} should be ${weight}, not ${row[1]}`);
+  }
+
+  const demo = section(plan, 'demo script');
+  const secs = (t) => Number(t.split(':')[0]) * 60 + Number(t.split(':')[1]);
+  const cap = demo.match(/^Video cap: (.+)$/m)?.[1];
+  if (!cap) fix('"Demo script" needs a line "Video cap: m:ss" or "Video cap: not stated"');
+  const times = rows(demo).flatMap((r) => r[0].match(/\d+:\d\d/g) || []).map(secs);
+  if (!times.length) fix('the demo script needs times such as 0:20 in its first column');
+  const limit = cap?.match(/\d+:\d\d/)?.[0];
+  if (limit && times.some((t) => t > secs(limit))) fix(`the demo script runs past the ${limit} cap`);
+
+  const scope = section(plan, 'scope');
+  for (const k of ['P0', 'P1', 'Out of scope']) if (!new RegExp(`^\\s*[-*] \\**${k}\\b`, 'm').test(scope)) fix(`"Scope" needs a "- ${k}:" line`);
+}
+
+const phases = read('docs/PHASES.md');
+if (!phases) fix('docs/PHASES.md is missing');
+else {
+  const parts = phases.split(/^(?=## )/m).filter((p) => /^## Phase \d/i.test(p));
+  if (!/^## Phase 0/i.test(parts[0] || '')) fix('docs/PHASES.md must start with "## Phase 0"');
+  for (const p of parts) {
+    const title = p.split('\n')[0].slice(3);
+    if (!/done when/i.test(p)) fix(`${title} has no "Done when:"`);
+    if (!/\bby\b\W*:/i.test(p)) fix(`${title} has no "By:" time`);
+  }
+  if (!/freeze/i.test(phases)) fix('docs/PHASES.md has no code freeze');
+}
+if (!read('docs/progress.md')) fix('docs/progress.md is missing');
+
+for (const f of ['CLAUDE.md', 'AGENTS.md', 'docs/PHASES.md', 'docs/BOUNTIES.md', 'docs/progress.md']) {
+  read(f).split('\n').forEach((l, i) => {
+    const blank = l.match(/<(?!!--|https?:|\/?(br|details|summary)\b)[^<>\n]+>|\bTODO\b|\bTBD\b|lorem ipsum/i);
+    if (blank) fix(`${f}:${i + 1} has a blank left in it: ${blank[0]}`);
+  });
+}
+
+problems.forEach((p) => console.log(`FIX  ${p}`));
+console.log(`${file || 'no plan'} checked, ${problems.length} problems`);
+process.exitCode = problems.length ? 1 : 0;
