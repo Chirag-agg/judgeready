@@ -66,7 +66,7 @@
   - rules 4 of 4 and plan 3 of 3 others, rerun with the changed test code.
   - presubmit found all nine planted problems in every run that was read, but once put the config.js key and the single commit under
     Should fix. The skill now says both are Must fix; the next two runs did that.
-  - Two fresh sessions reviewed the five skills: 20 findings, all fixed, and nearly all reproduced before and after by hand.
+  - Two fresh sessions reviewed the five skills: 20 findings, all fixed. Most of their examples were run against the fixed scripts; none were run before the fix.
 
 ## Next
 Session 7: a full run on a real project (prompt in docs/PHASES.md). It needs from the user: the Quorum repo, the Qualcomm rules
