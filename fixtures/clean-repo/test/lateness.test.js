@@ -7,6 +7,12 @@ test('counts a bus as late after 3 minutes', () => {
   assert.deepEqual(r, { route: '1', buses: 2, late: 1, share: 50 });
 });
 
+test('counts across midnight', () => {
+  const late = (due, came) => lateness([{ route: '1', due, came }])[0].late;
+  assert.equal(late('23:58', '00:05'), 1);
+  assert.equal(late('00:01', '23:59'), 0);
+});
+
 test('puts the worst route first', () => {
   const out = lateness([{ route: 'a', due: '08:00', came: '08:00' }, { route: 'b', due: '08:00', came: '08:30' }]);
   assert.equal(out[0].route, 'b');

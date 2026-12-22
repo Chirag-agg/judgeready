@@ -109,13 +109,14 @@ Use this layout. Hard gates come first, then keys, then untrue claims, then the 
 - **Must fix:** a hard gate or required item that's missing, a leaked key, a claim that isn't true, a dead demo or video link, or a
   setup that fails. A missing licence is Must fix when the rules ask for one, otherwise Should fix.
 - **Should fix:** junk files such as `.DS_Store`, unclear setup, work that isn't committed or pushed (Must fix if the deadline is close).
-- **One commit, or nearly everything in one:** Should fix. It's Must fix when the rules ask for work made during the event,
-  because nothing shows it was. The honest fix: keep the history as it is, commit normally from now on, and be ready to show other
+- **One commit, or nearly everything in one:** Must fix if `RUBRIC.md` says the work must be made during the event, because nothing
+  shows it was, even when the commit's date is inside it. Otherwise Should fix. The honest fix: keep the history as it is, commit normally from now on, and be ready to show other
   proof, such as drafts or chat logs. [seen: two winners; data: 16% of winners made 10 or fewer commits]
 - **A leaked key:** the first fix is always to replace the key with the service. Deleting the file doesn't take it out of the
   git history. Then move it to `.env` and ignore that file.
 - **A feature that isn't built:** the fix is to move it to "Next" in the README. Don't suggest building it in the last hours.
 
+The report is for the user, so don't mention this skill, its rules or why something went in one section.
 Write "None." in a section with nothing in it. Don't fill Should fix with style advice or nice-to-haves. Only write Passed for something
 you really checked. Leave no `<...>` behind.
 
@@ -128,8 +129,13 @@ node <skill folder>/scripts/presubmit.mjs --check-report
 Fix each FIX line in `PRESUBMIT.md` and run it again until there are none. Run `git status`: only `PRESUBMIT.md` may be new. Tell the user
 not to commit it, since it lists the project's weak spots.
 
-Then report in under 10 lines: the time left, every must-fix in order, what you couldn't check, and an offer to fix the ones that are
-safe to fix. Never call the project ready while there's a must-fix, or something under Not checked that could disqualify it.
+Then report in chat. People on a deadline read the chat and not the file, so it must stand on its own, in under 12 short lines:
+1. The number of must-fixes and the time left.
+2. **Every must-fix, one line each, in order,** with its file. Never just the count.
+3. What you couldn't check that could disqualify the project.
+4. An offer to fix the ones that are safe to fix.
+
+ Never call the project ready while there's a must-fix, or something under Not checked that could disqualify it.
 
 ## Before you finish
 

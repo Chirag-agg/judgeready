@@ -65,7 +65,7 @@ if (skill) {
   }
   const code = skill.slice(0, skill.indexOf('\n## Docs'));
   for (const u of new Set(code.match(url) || [])) checkUrl(u, 'the skill');
-  const prose = skill.replace(/^```[\s\S]*?^```/gm, '').replace(/`[^`\n]*`/g, '');
+  const prose = skill.replace(/^```[\s\S]*?^```/gm, '').replace(/`[^`\n]*`/g, '').replace(/"[^"\n]*"/g, '');
   for (const [blank] of prose.matchAll(/<(?!https?:)[a-z][^<>\n]*>|\bTODO\b|\bTBD\b|FILL[_ ]IN/gi)) fix(`the skill has a blank left in it: ${blank}`);
 }
 

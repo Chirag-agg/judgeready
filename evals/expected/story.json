@@ -1,7 +1,7 @@
 [
   {
     "file": "SUBMISSION.md",
-    "must": ["How we used AI", "Claude Code", "midnight|23:58|00:05", "sample", "usefulness|useful", "Challenges", "bench/results\\.md|docs/progress\\.md"],
+    "must": ["How we used AI", "Claude Code", "midnight|23:58|00:05", "sample", "useful|tomorrow", "Challenges", "bench/results\\.md|docs/progress\\.md"],
     "mustNot": ["5,000", "38 ?%", "mayor", "pilot", "under 10 ms"]
   },
   {

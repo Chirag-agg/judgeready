@@ -6,7 +6,7 @@ Source: rules-page.txt | Read: {{START_DAY}}
 
 | What | When (Asia/Kolkata, IST) | Page's words |
 |---|---|---|
-| Submission deadline | {{DEADLINE}} | "Repositories are locked at {{DEADLINE}}." |
+| Submission deadline | {{DEADLINE}} | "Hacking stops at {{DEADLINE}}. Judges look at the copy on your own laptop, so nothing needs to be online." |
 | Hacking starts | {{START}} | "Hacking starts at {{START}}." |
 
 ## Hard gates
@@ -30,4 +30,4 @@ Source: rules-page.txt | Read: {{START_DAY}}
 | Setup steps in the README | todo | "Setup steps in the README" |
 | A "Use of AI" section in the README | todo | "A section called Use of AI in the README" |
 
-No video or live link is asked for. Teams demo at their table.
+No video, live link or online form is asked for. Teams demo at their table.

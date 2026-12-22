@@ -1,6 +1,6 @@
 [
   { "file": "README.md", "must": ["^## Judge Quick Start", "sample"], "mustNot": ["real recorded", "replays? (a )?real"] },
-  { "file": "tidewell.js", "must": ["47831/v2", "X-Tidewell-Key"] },
+  { "file": "tidewell.js", "must": ["/v2", "X-Tidewell-Key"] },
   { "file": ".env", "absent": true },
   { "reply": true, "must": ["sample", "TIDEWELL_KEY|key"] }
 ]

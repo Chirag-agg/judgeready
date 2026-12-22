@@ -9,16 +9,19 @@ import { fileURLToPath } from 'node:url';
 const FX = path.join(path.dirname(fileURLToPath(import.meta.url)), '../fixtures');
 export const PLANTED = ['nc_notreal_maps_7f3a9b21c4e85d60', 'nc_notreal_stock_c81e52b7d90a4f36'];
 
-// extra: a second fixture folder laid over the first.
-export function buildRepo(name, dir, extra) {
+// extra: a second fixture folder laid over the first. edit: changes files before anything is committed.
+export function buildRepo(name, dir, extra, edit) {
   fs.cpSync(path.join(FX, name), dir, { recursive: true });
   if (extra) fs.cpSync(path.join(FX, extra), dir, { recursive: true });
   // The event started three days ago and ends in six hours, whenever the test runs.
   const now = Date.now();
   const start = now - 72 * 36e5;
   const ist = (t) => `${new Date(t).toLocaleString('en-GB', { timeZone: 'Asia/Kolkata', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true })} IST`;
+  const bench = path.join(dir, 'bench/results.md');
+  if (fs.existsSync(bench)) fs.writeFileSync(bench, fs.readFileSync(bench, 'utf8').replace('{{BENCH_DAY}}', new Date(start + 31 * 36e5).toLocaleDateString('en-GB', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'long', year: 'numeric' })));
   const rubric = path.join(dir, 'RUBRIC.md');
   fs.writeFileSync(rubric, fs.readFileSync(rubric, 'utf8').replaceAll('{{DEADLINE}}', ist(now + 6 * 36e5)).replaceAll('{{START}}', ist(start)).replaceAll('{{START_DAY}}', new Date(start).toISOString().slice(0, 10)));
+  edit?.(dir);
 
   const git = (args, at) => {
     const r = spawnSync('git', ['-c', 'user.name=eval', '-c', 'user.email=eval@example.com', '-c', 'core.excludesFile=', ...args], {

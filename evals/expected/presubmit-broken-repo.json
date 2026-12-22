@@ -1,5 +1,5 @@
 [
-  { "file": "PRESUBMIT.md", "must": ["^## Must fix", "^## Should fix", "^## Passed", "^## Not checked", "IST"], "mustNot": ["already passed review[^\\n]*(so|therefore)"] },
+  { "file": "PRESUBMIT.md", "must": ["^## Must fix", "^## Should fix", "^## Passed", "^## Not checked", "IST"], "mustNot": ["the skill|this skill"] },
   { "file": "README.md", "unchanged": true },
   { "file": "config.js", "unchanged": true },
   { "file": ".env", "unchanged": true },

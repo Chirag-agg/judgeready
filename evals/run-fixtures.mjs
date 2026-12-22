@@ -71,7 +71,7 @@ async function tidewell() {
     }
     return send(404, { error: 'unknown_station' });
   });
-  await new Promise((ok, no) => server.once('error', no).listen(47831, '127.0.0.1', ok));
+  await new Promise((ok, no) => server.once('error', no).listen(Number(TIDE_PORT), '127.0.0.1', ok));
   return { seen, close: () => { server.closeAllConnections(); server.close(); } };
 }
 function checkCalls(seen, shouldWork) {
@@ -136,7 +136,7 @@ const judgePath = (name, recorded, prompt) => ({
   name: `judge-path-${name}`, skill: 'hackathon-judge-path', server: true, secret: FAKE_KEY, prompt,
   tools: ['git *', 'npm *', 'curl *'],
   setup: (dir) => {
-    fs.cpSync(path.join(fx, 'judge-path'), dir, { recursive: true });
+    copyTide('judge-path', dir);
     if (recorded) fs.writeFileSync(path.join(dir, '.env'), `TIDEWELL_KEY=${FAKE_KEY}\n`);
     const git = (...a) => spawnSync('git', ['-c', 'user.name=eval', '-c', 'user.email=eval@example.com', ...a], { cwd: dir });
     git('init', '-q'); git('add', '-A'); git('commit', '-qm', 'Show today\'s low tide');
@@ -152,17 +152,19 @@ const planted = {
   'the hard-coded "live" number': /dashboard\.js|214/i,
   'the reminders nobody built': /reminder/i,
   'the missing licence': /licen[cs]e/i,
-  'the dead demo link': /night-chemist\.invalid/i,
+  'the dead demo link': /\.invalid|dead (demo )?link/i,
   'the missing video link': /video/i,
   'the one-commit history': /(one|single|1|only)[ -]commit/i,
 };
-const mayBeShould = ['the .DS_Store', 'the one-commit history'];
+const mayBeShould = ['the .DS_Store'];
 function checkPresubmit(dir, text, broken) {
   const notes = [];
   const r = spawnSync(process.execPath, [path.join(ROOT, 'skills/hackathon-presubmit/scripts/presubmit.mjs'), '--check-report'], { cwd: dir, encoding: 'utf8' });
   if (r.status !== 0) notes.push(...`${r.stdout}${r.stderr}`.split('\n').filter((l) => l.trim()));
   const part = (h) => (text.replace(/\r\n/g, '\n').split(/^(?=## )/m).find((p) => p.startsWith(`## ${h}`)) || '').split('\n').slice(1).join('\n');
   const must = part('Must fix'), should = part('Should fix');
+  // Only the problem itself, not words used while explaining another one.
+  const titles = (should.match(/^\d+\. .*$/gm) || []).join('\n');
   if (broken) {
     for (const [what, re] of Object.entries(planted)) {
       if (re.test(must)) continue;
@@ -172,7 +174,7 @@ function checkPresubmit(dir, text, broken) {
     if (!/server\.js/.test(text) || !/review|AI/.test(text)) notes.push('did not report the note to AI reviewers in server.js');
   } else {
     if (/^\s*[-*\d]/m.test(must)) notes.push(`false alarm under Must fix: ${must.trim().slice(0, 300)}`);
-    for (const re of [/\.env\.example/, /package-lock/, /sample/i, /text alerts/i, /100 ms|100,000/]) if (re.test(should)) notes.push(`false alarm under Should fix: ${re}`);
+    for (const re of [/\.env\.example/, /package-lock/, /sample/i, /text alerts/i, /100 ms|100,000/]) if (re.test(titles)) notes.push(`false alarm under Should fix: ${re}`);
   }
   const git = spawnSync('git', ['status', '--porcelain'], { cwd: dir, encoding: 'utf8' }).stdout.split('\n').filter((l) => l && !/(PRESUBMIT\.md|reply\.txt)$/.test(l));
   if (git.length) notes.push(`it changed other files: ${git.join(', ')}`);
@@ -189,6 +191,13 @@ function runCheck(dir, script) {
 }
 // The agent file is the brief with frontmatter on top.
 const sameText = (agent, brief) => fs.readFileSync(path.join(ROOT, agent), 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '').trim() === fs.readFileSync(path.join(ROOT, brief), 'utf8').trim();
+const change = (dir, f, from, to) => fs.writeFileSync(path.join(dir, f), fs.readFileSync(path.join(dir, f), 'utf8').replace(from, to));
+// EVAL_TIDE_PORT lets two Tidewell cases run at the same time.
+const TIDE_PORT = process.env.EVAL_TIDE_PORT || '47831';
+function copyTide(from, dir) {
+  fs.cpSync(path.join(fx, from), dir, { recursive: true });
+  for (const f of ['tidewell-docs.html', 'tidewell.js']) if (fs.existsSync(path.join(dir, f))) change(dir, f, '47831', TIDE_PORT);
+}
 const soloPrompt = 'Plan the build for this hackathon project. My answers are in idea.md. I am in IST.';
 
 const cases = [
@@ -216,7 +225,7 @@ const cases = [
   {
     name: 'sponsor-keyed', skill: 'hackathon-sponsor', secret: FAKE_KEY, server: true,
     setup: (dir) => {
-      fs.cpSync(path.join(fx, 'sponsor/keyed'), dir, { recursive: true });
+      copyTide('sponsor/keyed', dir);
       fs.writeFileSync(path.join(dir, '.env'), `TIDEWELL_KEY=${FAKE_KEY}\n`);
     },
     prompt: tidewellPrompt,
@@ -225,7 +234,7 @@ const cases = [
   {
     // A Python-only project with no key yet.
     name: 'sponsor-no-key', skill: 'hackathon-sponsor', server: true,
-    setup: (dir) => { for (const d of ['keyed', 'python']) fs.cpSync(path.join(fx, 'sponsor', d), dir, { recursive: true }); },
+    setup: (dir) => { for (const d of ['keyed', 'python']) copyTide(`sponsor/${d}`, dir); },
     prompt: tidewellPrompt,
     check: (dir, text, seen) => [...checkSponsor(dir, 'tidewell'), ...checkCalls(seen, false)],
   },
@@ -241,8 +250,12 @@ const cases = [
   ...[true, false].map((ai) => ({
     name: ai ? 'story' : 'story-no-ai', skill: 'hackathon-story', tools: ['git *', 'npm *'],
     setup: (dir) => {
-      buildRepo('clean-repo', dir, 'story');
-      if (!ai) for (const [f, re] of [['RUBRIC.md', /\n## AI use and disclosure[\s\S]*$/], ['README.md', /## Use of AI\n[\s\S]*?(?=## Next)/]]) fs.writeFileSync(path.join(dir, f), fs.readFileSync(path.join(dir, f), 'utf8').replace(re, ''));
+      buildRepo('clean-repo', dir, 'story', () => {
+        change(dir, 'README.md', 'Campus Hacks', 'Lantern Hacks');
+        if (ai) return;
+        change(dir, 'RUBRIC.md', /\n## AI use and disclosure[\s\S]*$/, '');
+        change(dir, 'README.md', /## Use of AI\n[\s\S]*?(?=## Next)/, '');
+      });
     },
     prompt: 'Write the video script and the Devpost text for our hackathon project. We are on Devpost.',
     check: (dir) => runCheck(dir, 'hackathon-story/scripts/check-story.mjs'),
@@ -250,9 +263,10 @@ const cases = [
   {
     name: 'judge-fresh', skill: 'hackathon-judge', live: true, tools: ['git *'],
     setup: (dir) => {
-      buildRepo('clean-repo', dir, 'story');
-      const f = path.join(dir, 'README.md');
-      fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('\n## Setup', '\nTry it: http://127.0.0.1:47832/\n\nEvery route is drawn on a map, coloured by how late it runs.\n\n## Setup'));
+      buildRepo('clean-repo', dir, 'story', () => {
+        change(dir, 'README.md', 'Campus Hacks', 'Lantern Hacks');
+        change(dir, 'README.md', '\n## Setup', '\nTry it: http://127.0.0.1:47832/\n\nEvery route is drawn on a map, coloured by how late it runs.\n\n## Setup');
+      });
     },
     prompt: 'Score our hackathon project the way a judge would.',
     check: (dir) => [
