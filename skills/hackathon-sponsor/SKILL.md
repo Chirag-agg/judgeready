@@ -109,9 +109,9 @@ Not proved yet: <the reason from the script>. Run `<command>` and update this li
 - Docs say: "<exact words>"
 
 ## Calls
-| What we need | Call | Send | Get back |
-|---|---|---|---|
-| <need> | `GET /<path>` | <parameters> | <fields we use, with units> |
+| What we need | Sponsor's name for it | Call | Send | Get back |
+|---|---|---|---|---|
+| <need> | <feature name, exactly as in the docs> | `GET /<path>` | <parameters> | <fields we use, with units> |
 
 ## Working example
 <the call that passed, as short code, then the real answer cut to a few lines>
