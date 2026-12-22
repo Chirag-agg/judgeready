@@ -9,7 +9,7 @@ Go through the whole page once for each group. Rules sit in odd places: FAQs, pr
 ## Hard gates
 - Words such as "will not be judged", "disqualified", "rejected", "pass/fail", "will fail", "won't qualify".
 - Some events review only entries with a live URL, a video and the sponsor's API. [seen: Gemini 3 Vibe Code]
-- Minimum as well as maximum video length, resolution, commit history, being there in person.
+- Minimum as well as maximum video length, resolution, commit history, being there in person. [inferred]
 
 ## Judging criteria
 - Exact names and weights. Weights differ a lot between events. [seen: Kaggle Gemma, Impact 40, Video 30, Technical 30]

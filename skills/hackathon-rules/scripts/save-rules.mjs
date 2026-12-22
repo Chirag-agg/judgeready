@@ -40,7 +40,9 @@ if (isUrl) {
   if (text.split(/\s+/).length < 100) stop(`the page has almost no text, so it probably loads with JavaScript. ${byHand}`);
 } else {
   if (!fs.existsSync(input)) stop(`no file called ${input}`);
-  text = fs.readFileSync(input, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').trim();
+  const raw = fs.readFileSync(input, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').trim();
+  if (raw.startsWith('%PDF') || raw.includes('\0')) stop(`${input} is not a text file. Ask the user to copy its text into rules-page.txt.`);
+  text = /\.html?$/i.test(input) || /^<(!doctype|html)/i.test(raw) ? htmlToText(raw) : raw;
   if (!text) stop(`${input} is empty`);
 }
 
@@ -51,9 +53,11 @@ const doc = `# Competition rules, word for word\n\nSource: ${source || input}\nR
 let out = 'COMPETITION.md';
 if (fs.existsSync(out)) {
   const old = fs.readFileSync(out, 'utf8').replace(/\r\n/g, '\n').split(mark).slice(1).join(mark).trim();
-  if (old === text) { console.log('COMPETITION.md already has this exact text. Nothing changed.'); process.exit(0); }
-  out = 'COMPETITION.new.md';
+  out = old === text ? null : 'COMPETITION.new.md';
 }
-fs.writeFileSync(out, doc);
-console.log(`Saved ${text.split(/\s+/).length} words to ${out}.`);
-if (out !== 'COMPETITION.md') console.log('COMPETITION.md already exists with different text. Compare the two and tell the user what changed.');
+if (!out) console.log('COMPETITION.md already has this exact text. Nothing changed.');
+else {
+  fs.writeFileSync(out, doc);
+  console.log(`Saved ${text.split(/\s+/).length} words to ${out}.`);
+}
+if (out === 'COMPETITION.new.md') console.log('COMPETITION.md already exists with different text. Compare the two and tell the user what changed.');
