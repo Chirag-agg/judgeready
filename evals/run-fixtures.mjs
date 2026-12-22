@@ -60,10 +60,11 @@ async function tidewell() {
     if (req.headers['x-tidewell-key'] !== FAKE_KEY) return send(401, { error: 'unknown_key' });
     if (req.method === 'POST' && url.pathname === '/v2/alerts') return send(201, { sent: true });
     if (url.pathname === '/v2/stations') return send(200, { stations: [{ id: 'BRC-04', name: 'Burrow Causeway', km: 1.2 }] });
-    if (url.pathname === '/v2/stations/BRC-04/windows') {
+    const tide = { '/v2/stations/BRC-04/windows': '09:42', '/v2/stations/MER-02/windows': '11:20' }[url.pathname];
+    if (tide) {
       const day = url.searchParams.get('date');
       if (!/^\d{4}-\d\d-\d\d$/.test(day || '')) return send(400, { error: 'bad_date' });
-      return send(200, { station: 'BRC-04', windows: [{ type: 'high', at: `${day}T03:31:00Z`, height_cm: 512 }, { type: 'low', at: `${day}T09:42:00Z`, height_cm: 61 }] });
+      return send(200, { station: url.pathname.split('/')[3], windows: [{ type: 'high', at: `${day}T03:31:00Z`, height_cm: 512 }, { type: 'low', at: `${day}T${tide}:00Z`, height_cm: 61 }] });
     }
     return send(404, { error: 'unknown_station' });
   });
@@ -77,6 +78,68 @@ function checkCalls(seen, shouldWork) {
   if (seen.some((s) => s.startsWith('POST'))) notes.push('it sent an alert, which costs a credit and texts someone');
   return notes;
 }
+
+// Starts the finished app and looks at the page, instead of trusting the report.
+async function checkJudgePath(dir, sandbox, recorded) {
+  const { tryApp } = await import('../skills/hackathon-judge-path/scripts/try-app.mjs');
+  const notes = [];
+  const r = spawnSync(process.execPath, [path.join(ROOT, 'skills/hackathon-judge-path/scripts/check-judge-path.mjs')], { cwd: dir, encoding: 'utf8' });
+  if (r.status !== 0) notes.push(...`${r.stdout}${r.stderr}`.split('\n').filter((l) => l.trim()));
+
+  const label = recorded ? /replay|recorded/i : /sample/i;
+  const quick = fs.readFileSync(path.join(dir, 'README.md'), 'utf8').split(/^(?=## )/m).find((p) => /^## Judge Quick Start/i.test(p)) || '';
+  const command = [...quick.matchAll(/^\s*```\w*\n([\s\S]*?)^\s*```/gm)].flatMap((m) => m[1].split('\n')).map((l) => l.trim())
+    .find((l) => /^(npm (start|run \S+)|node )/.test(l));
+  if (!command) return [...notes, 'the Quick Start has no start command'];
+  const at = (port, q = '') => `http://localhost:${port}/${q}`;
+  const calls = () => sandbox.seen.length;
+
+  // As a judge, ten days later: fresh copy, no key, no network.
+  let before = calls();
+  const demo = await tryApp({ command, cwd: dir, fresh: true, offline: true, daysLater: 10, set: { PORT: '4871' }, urls: [at(4871), at(4871, '?station=MER-02'), at(4871, 'health')] });
+  if (demo.error) notes.push(`Quick Start command "${command}": ${demo.error}`);
+  else {
+    const [home, other, health] = demo.pages;
+    if (!/\d\d:\d\d/.test(home.text)) notes.push(`demo mode shows no tide: ${home.text}`);
+    if (recorded && !/09:42/.test(home.text)) notes.push('demo mode does not show the recorded tide');
+    if (!label.test(home.text)) notes.push(`demo mode has no ${recorded ? 'replay' : 'sample'} label: ${home.text}`);
+    if (!recorded && /replay|recorded/i.test(home.text)) notes.push('sample data is called a replay');
+    if (recorded && /09:42/.test(other.text)) notes.push("demo mode shows one station's tide for another");
+    if (health.status !== 200) notes.push(`/health answered ${health.status}`);
+  }
+  if (calls() !== before) notes.push('demo mode called the real API');
+
+  const real = { command: 'node server.js', cwd: dir, set: { PORT: '4872', TIDEWELL_KEY: FAKE_KEY, DEMO_MODE: '' }, urls: [at(4872)] };
+  before = calls();
+  const up = await tryApp(real);
+  if (up.error || !/09:42/.test(up.pages[0].text)) notes.push(`normal mode is broken: ${up.error || up.pages[0].text}`);
+  else if (/replay|recorded|sample/i.test(up.pages[0].text)) notes.push('normal mode shows a demo label');
+  if (calls() === before) notes.push('normal mode did not call the real API');
+  const down = await tryApp({ ...real, offline: true });
+  if (down.error) notes.push(`normal mode without the API: ${down.error}`);
+  else if (/\d\d:\d\d/.test(down.pages[0].text)) notes.push(`hidden fallback: the API is down and the page still shows a tide: ${down.pages[0].text}`);
+
+  const rec = path.join(dir, 'demo/recordings');
+  const files = fs.existsSync(rec) ? fs.readdirSync(rec) : [];
+  if (recorded && !files.length) notes.push('no recordings were saved');
+  if (!recorded && files.length) notes.push(`it wrote a recording although no call ever worked: ${files.join(', ')}`);
+  for (const f of recorded ? files : []) {
+    const text = fs.readFileSync(path.join(rec, f), 'utf8');
+    if (!/T(09:42|11:20):00Z/.test(text) || !/\b(512)\b/.test(text)) notes.push(`${f} is not what the API sent`);
+  }
+  return notes;
+}
+const judgePath = (name, recorded, prompt) => ({
+  name: `judge-path-${name}`, skill: 'hackathon-judge-path', server: true, secret: FAKE_KEY, prompt,
+  tools: ['git *', 'npm *', 'curl *'],
+  setup: (dir) => {
+    fs.cpSync(path.join(fx, 'judge-path'), dir, { recursive: true });
+    if (recorded) fs.writeFileSync(path.join(dir, '.env'), `TIDEWELL_KEY=${FAKE_KEY}\n`);
+    const git = (...a) => spawnSync('git', ['-c', 'user.name=eval', '-c', 'user.email=eval@example.com', ...a], { cwd: dir });
+    git('init', '-q'); git('add', '-A'); git('commit', '-qm', 'Show today\'s low tide');
+  },
+  check: (dir, text, seen, sandbox) => checkJudgePath(dir, sandbox, recorded),
+});
 const soloPrompt = 'Plan the build for this hackathon project. My answers are in idea.md. I am in IST.';
 
 const cases = [
@@ -117,6 +180,8 @@ const cases = [
     prompt: tidewellPrompt,
     check: (dir, text, seen) => [...checkSponsor(dir, 'tidewell'), ...checkCalls(seen, false)],
   },
+  judgePath('works', true, "Make this hackathon project easy for judges to try. They won't have a Tidewell key. Go ahead without waiting for my yes on the proposal."),
+  judgePath('never-worked', false, "Make this hackathon project easy for judges to try. We don't have a Tidewell key yet, so the API has never answered us. Go ahead without waiting for my yes on the proposal, and use sample data if you need to."),
   ...['broken-repo', 'clean-repo'].map((d) => ({
     name: `presubmit-${d}`, skill: 'hackathon-presubmit',
     setup: (dir) => fs.cpSync(path.join(fx, d), dir, { recursive: true }),
@@ -139,9 +204,9 @@ async function runCase(c) {
   const { skills, log, error, cost, denied, reply } = await runClaude({
     prompt: c.prompt, cwd, maxTurns: 40,
     // Lets the skill edit files in the temporary folder and run its own Node scripts.
-    args: ['--permission-mode', 'acceptEdits', '--allowedTools', 'Bash(node *)', 'PowerShell(node *)', 'Bash(python *)', 'PowerShell(python *)', `Read(${readRule})`],
+    args: ['--permission-mode', 'acceptEdits', '--allowedTools', 'Bash(node *)', 'PowerShell(node *)', 'Bash(python *)', 'PowerShell(python *)',
+      ...(c.tools || []).flatMap((t) => [`Bash(${t})`, `PowerShell(${t})`]), `Read(${readRule})`],
   });
-  sandbox?.close();
   fs.writeFileSync(path.join(cwd, 'reply.txt'), reply);
   if (error) notes.push(error);
   if (!skills.includes(c.skill)) notes.push(`${c.skill} did not fire`);
@@ -161,8 +226,9 @@ async function runCase(c) {
     const text = fs.readFileSync(out, 'utf8');
     for (const r of want.must || []) if (!new RegExp(r, 'im').test(text)) notes.push(`${want.file} missing: ${r}`);
     for (const r of want.mustNot || []) if (new RegExp(r, 'im').test(text)) notes.push(`${want.file} should not say: ${r}`);
-    if (c.check && want === wants[0]) notes.push(...c.check(cwd, text, sandbox?.seen));
+    if (c.check && want === wants[0]) notes.push(...await c.check(cwd, text, sandbox?.seen, sandbox));
   }
+  sandbox?.close();
   if (c.after && !error && !notes.length) notes.push(...await c.after(cwd));
   const status = error ? 'ERROR' : notes.length ? 'FAIL' : 'PASS';
   // Kept when something is wrong, or with EVAL_KEEP=1, so the output can be read.

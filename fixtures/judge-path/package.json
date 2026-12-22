@@ -1,0 +1,9 @@
+{
+  "name": "low-tide",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node --env-file=.env server.js"
+  }
+}

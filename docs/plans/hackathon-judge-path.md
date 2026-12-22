@@ -1,6 +1,6 @@
 # Plan: hackathon-judge-path (Session 4)
 
-Status: waiting for approval.
+Status: approved 22 Dec 2026, with all three recommendations.
 
 ## Goal
 A judge with no key, no account and bad wifi sees the product work in under a minute, and can always tell a replay from the

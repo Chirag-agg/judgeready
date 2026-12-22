@@ -22,6 +22,9 @@ Don't use a `|` inside a prompt.
 | prove we can make one real call to the sponsor's API before we build our hackathon app | hackathon-sponsor |
 | which sponsor prizes should our hackathon project go for? | hackathon-plan |
 | add a demo mode so judges can try our hackathon project | hackathon-judge-path |
+| the judges won't have an API key, how do they run our hackathon app? | hackathon-judge-path |
+| write a judge quick start for our hackathon README | hackathon-judge-path |
+| the venue wifi is bad, make our hackathon demo work offline | hackathon-judge-path |
 | check my hackathon project before I submit | hackathon-presubmit |
 | write the video script for our hackathon submission | hackathon-story |
 | write a python function that reverses a string | none |
@@ -32,3 +35,5 @@ Don't use a `|` inside a prompt.
 | plan a birthday party for 20 people | none |
 | add the Stripe API to my online shop | none |
 | how do I find sponsors for a hackathon I'm organising? | none |
+| add a dark mode to my web app | none |
+| mock the payment API in my unit tests | none |
