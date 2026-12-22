@@ -43,6 +43,9 @@
   - Added to the plan: try-app.mjs starts the app as a judge would (fresh copy, no key, network blocked, 10 days later).
 
 ## Next
+Session 5: hackathon-presubmit. Plan written in docs/plans/, waiting for approval.
+
+### Pending until the CLI is signed in (the user chose to plan session 5 first)
 Model tests for sessions 3 and 4, skipped by the user on 22 Dec 2026. Neither skill is done until these pass, and the README
 must not say they're tested. The CLI's Claude login expired, so the evals couldn't run. After `claude auth login`:
 1. `./evals/run-triggers.sh` (all rows, since a new skill can steal prompts from the others)
@@ -50,7 +53,6 @@ must not say they're tested. The CLI's Claude login expired, so the evals couldn
 3. Rerun the plan and rules fixtures once: run-fixtures.mjs and lib.mjs changed
 4. Fresh-session review of both skills, fixes, reruns
 
-Then session 5: hackathon-presubmit (prompt in docs/PHASES.md).
 
 ## Open doubts
 - hackathon-rules has only been run with Sonnet, on this Windows machine, on saved files. Pasted text, a live link end to
