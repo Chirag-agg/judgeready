@@ -1,6 +1,6 @@
 # Plan: hackathon-presubmit (Session 5)
 
-Status: waiting for approval.
+Status: approved 22 Dec 2026, with all three recommendations.
 
 ## Goal
 One last check, a few hours before the deadline, that finds what would cost points or get the project disqualified. It writes

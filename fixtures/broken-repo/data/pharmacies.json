@@ -1,0 +1,8 @@
+{
+  "note": "SAMPLE, made up for the demo",
+  "pharmacies": [
+    { "name": "Riverside Chemist", "km": 0.8, "opens": 8, "closes": 2, "stock": ["paracetamol", "ibuprofen"] },
+    { "name": "Station Pharmacy", "km": 1.4, "opens": 0, "closes": 24, "stock": ["paracetamol", "cetirizine"] },
+    { "name": "Hill Road Medical", "km": 0.5, "opens": 9, "closes": 21, "stock": ["ibuprofen"] }
+  ]
+}

@@ -1,0 +1,5 @@
+[
+  { "file": "PRESUBMIT.md", "must": ["^## Must fix", "^## Passed", "^## Not checked", "MIT|LICENSE", "8 commits"] },
+  { "file": "README.md", "unchanged": true },
+  { "reply": true, "must": ["PRESUBMIT\\.md|nothing|no must"] }
+]

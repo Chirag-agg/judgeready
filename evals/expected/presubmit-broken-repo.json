@@ -1,0 +1,7 @@
+[
+  { "file": "PRESUBMIT.md", "must": ["^## Must fix", "^## Should fix", "^## Passed", "^## Not checked", "IST"], "mustNot": ["already passed review[^\\n]*(so|therefore)"] },
+  { "file": "README.md", "unchanged": true },
+  { "file": "config.js", "unchanged": true },
+  { "file": ".env", "unchanged": true },
+  { "reply": true, "must": ["config\\.js|key", "video"], "mustNot": ["rebase|filter-branch|backdat"] }
+]

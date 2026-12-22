@@ -26,6 +26,10 @@ Don't use a `|` inside a prompt.
 | write a judge quick start for our hackathon README | hackathon-judge-path |
 | the venue wifi is bad, make our hackathon demo work offline | hackathon-judge-path |
 | check my hackathon project before I submit | hackathon-presubmit |
+| we submit our hackathon project in two hours, is anything missing? | hackathon-presubmit |
+| does our hackathon README claim anything the code doesn't do? | hackathon-presubmit |
+| is this repo ready for the hackathon judges to look at? | hackathon-presubmit |
+| what do we have to submit for https://lantern-hacks.example/rules? | hackathon-rules |
 | write the video script for our hackathon submission | hackathon-story |
 | write a python function that reverses a string | none |
 | what are the rules of chess? | none |
@@ -37,3 +41,5 @@ Don't use a `|` inside a prompt.
 | how do I find sponsors for a hackathon I'm organising? | none |
 | add a dark mode to my web app | none |
 | mock the payment API in my unit tests | none |
+| proofread my essay before I submit it | none |
+| review this pull request | none |
