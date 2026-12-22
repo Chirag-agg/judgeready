@@ -29,6 +29,7 @@ Every rule in a skill comes from research/ (3,205 winning repos from 202 hackath
   (5) a README feature with no code behind it, (6) no LICENSE, (7) a dead demo link in the README,
   (8) a RUBRIC.md required item missing (the video link), (9) a one-commit history.
 - fixtures/clean-repo/: presubmit must flag nothing serious.
+- evals/build-repos.mjs makes the real test copies of both: it adds the .env, the .DS_Store and the commit history, which can't live in this repo.
 
 ## How to write a skill
 - Folder name = frontmatter `name` = starts with `hackathon-`. Codex lists skills by name only, so the name must say the task.
@@ -71,3 +72,5 @@ A skill is done only when all of these pass, and the session ends with an eviden
 - If every eval says "OAuth session expired", the CLI's own login has run out. Run `claude auth login`; being signed in to the desktop app isn't enough.
 - Hide a key before cutting text short, not after: a cut can leave half a key that no longer matches.
 - A demo recording looked up by today's date works today and fails on judging day. Test demo modes with the date moved forward.
+- try-app.mjs and offline.mjs exist in both hackathon-judge-path and hackathon-presubmit, because people can install one skill alone. Change both; the presubmit eval fails if they differ.
+- YouTube answers 200 for a video that doesn't exist. Ask its oembed address instead.

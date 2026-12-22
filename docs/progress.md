@@ -42,16 +42,24 @@
     fallback, no label, label always on, needs .env, invented recording, leaked key, Mac/Linux-only command).
   - Added to the plan: try-app.mjs starts the app as a judge would (fresh copy, no key, network blocked, 10 days later).
 
-## Next
-Session 5: hackathon-presubmit. Plan written in docs/plans/, waiting for approval.
+- Session 5 (22 Dec 2026): hackathon-presubmit, built but NOT finished. No model has run it yet.
+  - Done: plan, trigger prompts, broken-repo and clean-repo with evals/build-repos.mjs, expected answers, SKILL.md, presubmit.mjs.
+  - Validation passes. On broken-repo the script alone finds 6 of the 9 planted problems. The other three (the hard-coded
+    number, the unbuilt feature, the missing video link) are judgement, so only a model run can prove them.
+    On clean-repo it finds nothing wrong.
+  - The evals ran in full with a stand-in for `claude`: 2 good reports pass, 21 of 21 broken ones fail for the right reason.
+  - Changed from the plan: the skill, not the script, compares commit dates with the event's dates.
 
-### Pending until the CLI is signed in (the user chose to plan session 5 first)
-Model tests for sessions 3 and 4, skipped by the user on 22 Dec 2026. Neither skill is done until these pass, and the README
+## Next
+Session 6: hackathon-story and the judge agent (prompt in docs/PHASES.md). Better first: the pending model tests below.
+
+### Pending until the CLI is signed in (the user chose to build session 5 first)
+Model tests for sessions 3, 4 and 5, skipped by the user on 22 Dec 2026. None of the three skills is done until these pass, and the README
 must not say they're tested. The CLI's Claude login expired, so the evals couldn't run. After `claude auth login`:
 1. `./evals/run-triggers.sh` (all rows, since a new skill can steal prompts from the others)
-2. `EVAL_RUNS=2 EVAL_KEEP=1 ./evals/run-fixtures.sh sponsor`, the same for `judge`, then read each output line by line
+2. `EVAL_RUNS=2 EVAL_KEEP=1 ./evals/run-fixtures.sh sponsor`, the same for `judge` and `presubmit`, then read each output line by line
 3. Rerun the plan and rules fixtures once: run-fixtures.mjs and lib.mjs changed
-4. Fresh-session review of both skills, fixes, reruns
+4. Fresh-session review of the three skills, fixes, reruns
 
 
 ## Open doubts
@@ -60,8 +68,6 @@ must not say they're tested. The CLI's Claude login expired, so the evals couldn
 - On the Devpost page it sometimes stretches "Banned or low-scoring projects" to rules that aren't bans.
 - Most Devpost pages refuse scripts, so users must save or paste them. The README has to say so, and the GIF in
   session 8 needs a page that allows scripts, or a pasted one.
-- Session 5: a .env, .DS_Store and one-commit history can't be committed inside this repo (.gitignore, nested .git).
-  broken-repo will need a small build script that plants them in the temporary copy.
 - Before going public (31 Dec): the saved rules pages are other people's full text. Decide whether to ship them,
   cut them down, or keep only the links.
 - The trigger evals use Sonnet by default. Other models may pick skills differently.
@@ -72,3 +78,4 @@ must not say they're tested. The CLI's Claude login expired, so the evals couldn
   up to the proposal, not the edits after a yes. Whether the plans are good is a judgement; Quorum in session 7 is the test.
 - Team plans run a little over 1,000 words.
 - hackathon-judge-path: only a small Node web app is covered. Logins, streams, phone apps and other languages are untested.
+- hackathon-presubmit: the key search uses names and known formats, so an oddly named key can slip through.
