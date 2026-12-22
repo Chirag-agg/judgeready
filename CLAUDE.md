@@ -61,3 +61,7 @@ A skill is done only when all of these pass, and the session ends with an eviden
 
 ## Gotchas (append when you learn one; never delete)
 - The plugin entry name in marketplace.json and the name in plugin.json must match.
+- `claude plugin validate .` only checks marketplace.json here. Also run `claude plugin validate .claude-plugin/plugin.json`. Its one warning (CLAUDE.md at the plugin root is not loaded) is expected: that file is for building this repo.
+- Personal Claude Code settings can send `claude -p` to another endpoint or model. The eval scripts ignore user settings and use the CLI's own Claude login; override with EVAL_MODEL or EVAL_KEEP_ENV=1.
+- Don't judge a headless run by its exit code: hitting --max-turns exits 1 even when the skill fired, and an API failure still reports subtype "success" (check is_error).
+- Devpost returns 403 to scripts. Save its pages by hand from a browser.
