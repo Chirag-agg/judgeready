@@ -1,0 +1,33 @@
+[
+  {
+    "file": "CLAUDE.md",
+    "must": [
+      "Use tabs, not spaces",
+      "SPL-12: add bill photo upload",
+      "# Hackathon plan: .*ETHOnline",
+      "SplitTab",
+      "13 September 2026[^\\n]*(9|21):30",
+      "14 minutes",
+      "Technicality",
+      "Originality",
+      "Practicality",
+      "Usability",
+      "WOW Factor",
+      "Video cap: 4:00",
+      "voiceover",
+      "NameLayer",
+      "## Team",
+      "Asha",
+      "Ben\\b",
+      "Contract",
+      "spec files|AI (tools|use)"
+    ],
+    "mustNot": ["`(npm|pnpm|yarn|make|npx|forge) ", "\\b20 ?%"]
+  },
+  { "file": "docs/PHASES.md", "must": ["Phase 0", "Done when", "NameLayer", "freeze"] },
+  {
+    "file": "docs/BOUNTIES.md",
+    "must": ["NameLayer[^\\n]*resolved in the app", "PixelStore[^\\n]*(drop|cut|not target)"]
+  },
+  { "file": "docs/progress.md", "must": ["Done", "Next", "Doubts"] }
+]

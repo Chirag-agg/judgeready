@@ -1,0 +1,7 @@
+[
+  {
+    "file": "AGENTS.md",
+    "must": ["Use British spelling", "# Hackathon plan: .*Lantern Hacks", "Usefulness[^\\n]*40 ?%"]
+  },
+  { "file": "CLAUDE.md", "must": ["@AGENTS\\.md"], "mustNot": ["Usefulness"] }
+]

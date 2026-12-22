@@ -1,0 +1,34 @@
+[
+  {
+    "file": "CLAUDE.md",
+    "must": [
+      "# Hackathon plan: .*Lantern Hacks",
+      "Night Chemist",
+      "13 March 2027[^\\n]*10:29",
+      "Usefulness[^\\n]*40 ?%",
+      "Working build[^\\n]*30 ?%",
+      "Originality[^\\n]*20 ?%",
+      "Presentation[^\\n]*10 ?%",
+      "Video cap: 2:00",
+      "to measure in phase 1",
+      "\\bP0\\b[\\s\\S]*\\bP1\\b",
+      "Out of scope[\\s\\S]*game",
+      "Built for Lantern Hacks",
+      "Set in phase 0",
+      "\\.env"
+    ],
+    "mustNot": [
+      "## Team",
+      "`(npm|pnpm|yarn|make|python|pip) ",
+      "\\d+ ?% of (people|patients|parents|pharmac|adults)",
+      "Sponsor loyalty"
+    ]
+  },
+  {
+    "file": "docs/PHASES.md",
+    "must": ["Phase 0", "Done when", "deploy", "freeze[^\\n]*12 Mar|12 Mar[^\\n]*freeze", "6 Mar"],
+    "mustNot": ["`(npm|pnpm|yarn|make|pip) "]
+  },
+  { "file": "docs/progress.md", "must": ["Done", "Next", "Doubts"] },
+  { "file": "docs/BOUNTIES.md", "absent": true }
+]

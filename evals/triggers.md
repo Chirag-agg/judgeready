@@ -12,6 +12,9 @@ Don't use a `|` inside a prompt.
 | when is this hackathon due in my time zone? | hackathon-rules |
 | we just joined this hackathon, start with the rules page: https://lantern-hacks.example/rules | hackathon-rules |
 | plan the build for our hackathon project | hackathon-plan |
+| set up CLAUDE.md for this hackathon project | hackathon-plan |
+| we have one day left in this hackathon and we're over scope, what do we cut? | hackathon-plan |
+| split the hackathon work between the two of us | hackathon-plan |
 | set up the sponsor API for our hackathon project | hackathon-sponsor |
 | add a demo mode so judges can try our hackathon project | hackathon-judge-path |
 | check my hackathon project before I submit | hackathon-presubmit |
@@ -20,3 +23,5 @@ Don't use a `|` inside a prompt.
 | what are the rules of chess? | none |
 | what is a hackathon? | none |
 | add a lint rule that bans console.log | none |
+| set up CLAUDE.md for this repo | none |
+| plan a birthday party for 20 people | none |
