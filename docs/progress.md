@@ -27,8 +27,20 @@
   - Reading the plans also led to: a "Data" line (real, entered live or sample), every video rule listed, no replay of
     something that never worked.
 
+- Session 3 (22 Dec 2026): hackathon-sponsor, built but NOT finished. No model has run it yet.
+  - Done: plan, trigger prompts, three fixtures, expected answers, SKILL.md, save-docs, start-phase0 and check-sponsor.
+  - Tested by hand: validation passes. The phase 0 script passes against the real Frankfurter API. Node and Python versions
+    give the right reason for a missing key, a refused key, a rate limit, a redirect, a wrong answer and a server that's
+    down, and never print the key. check-sponsor accepts a good output and catches 10 broken ones.
+  - Changed from the plan: start-phase0.mjs writes the phase 0 script, so the key handling is tested code and not rewritten
+    by the agent each time. The no-key fixture is a Python-only project, to test that choice too.
+
 ## Next
-Session 3: hackathon-sponsor (prompt in docs/PHASES.md).
+Finish session 3. The CLI's Claude login expired, so the evals couldn't run. After `claude auth login`:
+1. `./evals/run-triggers.sh` (all rows, since a new skill can steal prompts from the others)
+2. `EVAL_RUNS=2 EVAL_KEEP=1 ./evals/run-fixtures.sh sponsor`, then read each output line by line
+3. Rerun the plan and rules fixtures once: run-fixtures.mjs and lib.mjs changed
+4. Fresh-session review, fixes, reruns
 
 ## Open doubts
 - hackathon-rules has only been run with Sonnet, on this Windows machine, on saved files. Pasted text, a live link end to

@@ -68,3 +68,5 @@ A skill is done only when all of these pass, and the session ends with an eviden
 - Devpost returns 403 to scripts. Save its pages by hand from a browser.
 - Put anything a skill can't work without in SKILL.md itself. Reading templates/ or references/ can be blocked by permissions, and Claude then invents its own layout.
 - Quotes catch invented facts, not forgotten ones. Test for both.
+- If every eval says "OAuth session expired", the CLI's own login has run out. Run `claude auth login`; being signed in to the desktop app isn't enough.
+- Hide a key before cutting text short, not after: a cut can leave half a key that no longer matches.
