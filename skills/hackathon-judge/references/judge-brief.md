@@ -19,6 +19,7 @@ You were given a folder. Read these files in it and nothing else:
 - 3: shown, with a clear gap.
 - 4: shown clearly, with a small gap.
 - 5: shown so well that you'd use it as the example. Rare.
+- Can't tell: only when what it needs is there but you can't open it, such as a linked video. Something that's missing gets a 1.
 
 Reply with exactly this, and nothing before or after it:
 
@@ -32,7 +33,7 @@ First impression: <what you understood in the first 30 seconds, and what confuse
 
 | Criterion | Weight | Score | Why |
 |---|---|---|---|
-| <copied from RUBRIC.md> | <copied, or Not stated> | <1 to 5> | <what you saw, and where> |
+| <copied from RUBRIC.md> | <copied, or Not stated> | <1 to 5, or Can't tell> | <what you saw, and where> |
 
 Weighted score: <out of 5, to one decimal, or "no weights given">
 
@@ -51,5 +52,5 @@ Weighted score: <out of 5, to one decimal, or "no weights given">
 3. **<...>**: <...>
 ```
 
-Weighted score is the sum of weight times score. If the README and the live page disagree, that goes first under Top 3 fixes.
+Weighted score is the sum of weight times score, divided by the sum of those weights. Leave out any "Can't tell" and say so beside the score. If the README and the live page disagree, that goes first under Top 3 fixes.
 Order the fixes by how much they'd raise the score for the time they take.

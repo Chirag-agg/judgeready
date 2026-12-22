@@ -17,7 +17,6 @@ const parts = readme.replace(/^```[\s\S]*?^```/gm, (b) => b.replace(/^#/gm, ' #'
 const quick = parts.find((p) => /^## Judge Quick Start\s*$/im.test(p.split('\n')[0]));
 const recordings = filesIn('demo/recordings');
 const seeds = filesIn('demo/seed');
-const scripts = json('package.json')?.scripts || {};
 
 if (!readme) fix('README.md is missing');
 else if (!quick) fix('README.md has no "## Judge Quick Start"');
@@ -25,12 +24,16 @@ else {
   if (parts.filter((p) => p.startsWith('## '))[0] !== quick) fix('"## Judge Quick Start" must be the first section of the README');
   const commands = [...quick.matchAll(/^\s*```[^\n]*\n([\s\S]*?)^\s*```/gm)].flatMap((m) => m[1].split('\n')).map((l) => l.trim()).filter(Boolean);
   if (!commands.length && !/https?:\/\/(?!localhost|127\.)/.test(quick)) fix('the Quick Start needs a live link or a start command in a code block');
+  let dir = '.';
   for (const c of commands) {
+    const cd = c.match(/^cd\s+([^\s&;]+)\s*$/)?.[1];
+    if (cd) { if (fs.existsSync(path.join(dir, cd))) dir = path.join(dir, cd); continue; } // the clone's own folder isn't here
+    const scripts = json(path.join(dir, 'package.json'))?.scripts || {};
     if (/^\w+=\S*\s+\S/.test(c)) fix(`"${c}" doesn't work in Windows' command prompt. Put the setting inside a script, such as npm run demo`);
     const script = c.match(/^(?:npm|pnpm|yarn) (?:run )?([\w:-]+)/)?.[1];
-    if (script && !['install', 'ci', 'i', 'test'].includes(script) && !scripts[script]) fix(`package.json has no "${script}" script, but the Quick Start uses it`);
-    const file = c.match(/^(?:node|python3?|bash|sh) (?:-\S+ )*([\w./-]+\.\w+)/)?.[1];
-    if (file && !fs.existsSync(file)) fix(`the Quick Start runs ${file}, which doesn't exist`);
+    if (script && !['install', 'ci', 'i', 'test'].includes(script) && !scripts[script]) fix(`${path.join(dir, 'package.json').replace(/\\/g, '/')} has no "${script}" script, but the Quick Start uses it`);
+    const file = c.match(/^(?:node|python3?|bash|sh) (?!.*-m )(?:-\S+ )*([\w./-]+\.\w+)/)?.[1];
+    if (file && !fs.existsSync(path.join(dir, file))) fix(`the Quick Start runs ${file}, which doesn't exist`);
   }
   if (!/you should see|you'll see|you will see|expect/i.test(quick)) fix('the Quick Start must say what the judge should see');
   if (recordings.length && !/replay|recorded/i.test(quick)) fix('the Quick Start must say what is replayed');
@@ -54,12 +57,29 @@ if ((recordings.length || seeds.length) && !/DEMO_MODE/.test(read('.env.example'
 const ignored = [...recordings, ...seeds].filter((f) => spawnSync('git', ['check-ignore', '-q', f]).status === 0);
 for (const f of ignored) fix(`git ignores ${f}, so a judge's clone won't have it`);
 
-const secrets = read('.env').split('\n').map((l) => l.replace(/^\s*export\s+/, '').match(/^\s*(\w+)\s*=\s*["']?(.*?)["']?\s*$/))
-  .filter((m) => m && m[2].length >= 8 && /key|token|secret|password/i.test(m[1])).map((m) => m[2]);
+// Every .env file but the examples, in subfolders too. Values are only compared, never printed.
+function envSecrets(extra = []) {
+  const found = [];
+  const look = (dir, depth) => {
+    for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, f.name);
+      if (f.isDirectory()) { if (depth < 4 && !/^(node_modules|\.git|\.?venv|dist|build|\.next)$/.test(f.name)) look(p, depth + 1); continue; }
+      if (!/^\.env(\.|$)/.test(f.name) || /example|sample|template/i.test(f.name)) continue;
+      for (const l of fs.readFileSync(p, 'utf8').split(/\r?\n/)) {
+        const m = l.match(/^\s*(?:export\s+)?(\w+)\s*=\s*(?:(["'])(.*?)\2|(.*?))\s*(?:\s#.*)?$/);
+        const value = m && (m[3] ?? m[4]);
+        if (value && value.length >= 8 && (extra.includes(m[1]) || /key|token|secret|password|passwd|pat$|_url$|dsn/i.test(m[1])) && !/^https?:\/\/[^@]*$/.test(value)) found.push(value);
+      }
+    }
+  };
+  look('.', 0);
+  return found;
+}
+const secrets = envSecrets();
 const list = spawnSync('git', ['ls-files', '-co', '--exclude-standard', '-z'], { encoding: 'utf8' });
 const all = list.status === 0 ? list.stdout.split('\0').filter((f) => f && fs.existsSync(f)) : ['README.md', '.env.example', ...recordings, ...seeds];
 for (const f of all) {
-  if (path.basename(f) === '.env' || fs.statSync(f).size > 5e6) continue;
+  if ((/^\.env(\.|$)/.test(path.basename(f)) && !/example|sample|template/i.test(f)) || fs.statSync(f).size > 5e6) continue;
   const text = read(f);
   if (secrets.some((s) => text.includes(s) || text.includes(encodeURIComponent(s)))) fix(`${f} has a key from .env in it. Take it out, and tell the user which file it was in`);
 }

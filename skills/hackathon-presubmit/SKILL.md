@@ -34,7 +34,8 @@ node <skill folder>/scripts/presubmit.mjs
 ```
 
 `FOUND` is a problem, `OK` passed, and `LOOK` needs a person. For each "looks like a key", read the line around it without repeating the value. A
-test value, or a public key that's meant to be in a browser, isn't a leak. Say why you decided that.
+public key that's meant to be in a browser, or a value inside a test file, isn't a leak. Say why you decided that. **Anything else counts as
+real and is Must fix,** even if it looks fake or nothing uses it: only the user knows, so tell them to delete the line if it is.
 
 ## 3. Check every claim
 
@@ -135,7 +136,7 @@ Then report in chat. People on a deadline read the chat and not the file, so it 
 3. What you couldn't check that could disqualify the project.
 4. An offer to fix the ones that are safe to fix.
 
- Never call the project ready while there's a must-fix, or something under Not checked that could disqualify it.
+Never call the project ready while there's a must-fix, or something under Not checked that could disqualify it.
 
 ## Before you finish
 

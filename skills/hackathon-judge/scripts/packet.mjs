@@ -28,9 +28,11 @@ for (const p of new Set(pictures)) {
   fs.copyFileSync(from, to);
 }
 
-// The live link: the one given, or the first one on a README line that says live, demo or try.
-const url = process.argv[2] || text.split('\n').filter((l) => /\b(live|demo|try it|app)\b/i.test(l)).flatMap((l) => l.match(/https?:\/\/[^\s<>"'`)\]]+/g) || [])
-  .map((u) => u.replace(/[.,;:!?*]+$/, '')).find((u) => !/youtu\.?be|vimeo|loom\.com|github\.com|devpost\.com/.test(u));
+// The live link: the one given, or the first one on a README line that says live, demo or try. Badges are pictures, not links to
+// the app, and a localhost address only counts when there's nothing else.
+const links = text.replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1').split('\n').filter((l) => /\b(live|demo|try it|app)\b/i.test(l)).flatMap((l) => l.match(/https?:\/\/[^\s<>"'`)\]]+/g) || [])
+  .map((u) => u.replace(/[.,;:!?*]+$/, '')).filter((u) => !/youtu\.?be|vimeo|loom\.com|\/\/(www\.)?github\.com|devpost\.com|shields\.io|badge/.test(u));
+const url = process.argv[2] || links.find((u) => !/\/\/(localhost|127\.|0\.0\.0\.0)/.test(u)) || links[0];
 let page = 'There is no live link in the README.';
 if (url) {
   try {

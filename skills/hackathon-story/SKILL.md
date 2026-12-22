@@ -75,12 +75,14 @@ Use the form's own headings, one `## ` section for each box, in the form's order
 
 How to write it:
 - The first sentence says what it does and for whom, in words a stranger understands.
-- Use the rubric's own words where they're true. If a criterion asks "would a real person use this tomorrow?", answer that. [seen: ORION]
+- Answer each criterion somewhere, once, in the rubric's own words where they're true. If one asks "Would a real person use this
+  tomorrow?", say who would use it tomorrow and what for. Start with the heaviest. [seen: ORION]
 - **Challenges are real ones**, from `docs/progress.md` and the commits: what broke, what was tried, what's still wrong. Say so if it isn't fixed.
 - Unbuilt things go only under What's next.
 - **AI use:** add a section only if the rules ask for one, under the heading they give, or "How we used AI". Say what the AI did and
   what people did, from the README, `docs/progress.md` and the commits. If that isn't written down, use `NEEDS YOU:`.
-  [seen: NASA Space Apps and Codex x TwitchCon required it]
+  If they ask for a session ID, write `NEEDS YOU: the session ID`.
+  [seen: NASA Space Apps asked for a "Use of AI" section, Kiro for a write-up of its use, Codex x TwitchCon for the session ID]
 - List bonus items from `RUBRIC.md` that the project really meets. [seen: SalesShortcut's Bonuses section]
 
 End the file with this section. It covers every number in both files:

@@ -85,7 +85,7 @@ Put the switch in one place: the function that makes the outside call.
 
 **Test login:** one account that exists only in demo data and only works in demo mode, or on a separate judging copy. Never
 reuse a real password. If the submission form has a private field for judges, put the login there and not in the README.
-[seen: Olva, one-click demo with accounts reset every night]
+[inferred; Olva used one-click demo accounts that reset every night]
 
 **`/health`:** answers 200 with `{ "ok": true, "demo": true or false }`. No keys, settings or versions.
 [seen: Seedubator, separate judging deployment with health checks]
@@ -124,7 +124,7 @@ fast anything is unless you measured it.
 Run all three and read what each page says:
 
 ```
-node <skill folder>/scripts/try-app.mjs "<demo command>" http://localhost:<port>/ http://localhost:<port>/<other input> http://localhost:<port>/health --fresh --offline --days-later 10
+node <skill folder>/scripts/try-app.mjs "<demo command>" http://localhost:<port>/ http://localhost:<port>/<other input> http://localhost:<port>/health --fresh --offline --days-later 10 [--install "<install command>"]
 node <skill folder>/scripts/try-app.mjs "<real command>" http://localhost:<port>/
 node <skill folder>/scripts/try-app.mjs "<real command>" http://localhost:<port>/ --offline
 ```
@@ -133,7 +133,11 @@ node <skill folder>/scripts/try-app.mjs "<real command>" http://localhost:<port>
 2. **Real:** the real result with no demo label. Skip it if there's no key, and say so.
 3. **Real with the network blocked:** an error. A result here means a hidden fallback. Fix it.
 
-`--offline` blocks the network fully only for Node apps, and `--days-later` only works for them. For others, turn the wifi off and
+**Try the action, not just the page.** If the wow needs a form or a button, add `--post <url> '<json>'` to all three runs, or click it
+yourself. A fallback can hide behind a page that loads fine.
+
+If the outside service runs on this computer, use `--offline-all` in run 3, because `--offline` lets localhost through. It blocks the
+internet fully only for Node apps, and `--days-later` only works for them. For others, turn the wifi off and
 check by hand. The page text is what the server sent, so for an app that draws its page in the browser, open it and look.
 
 Then:

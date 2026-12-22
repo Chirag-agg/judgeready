@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Writes scripts/phase0-<sponsor> with the key handling done, and gets .gitignore and .env.example ready.
-// Usage: node start-phase0.mjs <sponsor> [--key NAME] [--python]
+// Usage: node start-phase0.mjs <sponsor> [--key NAME]... [--python]
 // Never reads or writes .env.
 import fs from 'node:fs';
 
@@ -9,21 +9,21 @@ const stop = (msg) => { throw Object.assign(new Error(msg), { stop: true }); };
 const args = process.argv.slice(2);
 const sponsor = args[0];
 const python = args.includes('--python');
-const key = args.includes('--key') ? args[args.indexOf('--key') + 1] : '';
-if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(sponsor || '')) stop('usage: start-phase0.mjs <sponsor, lowercase-with-dashes> [--key NAME] [--python]');
-if (args.includes('--key') && !/^[A-Z][A-Z0-9_]*$/.test(key || '')) stop('--key takes the NAME of the variable, such as ACME_API_KEY, never the key itself');
+const keys = args.flatMap((a, i) => (a === '--key' ? [args[i + 1] || ''] : []));
+if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(sponsor || '')) stop('usage: start-phase0.mjs <sponsor, lowercase-with-dashes> [--key NAME]... [--python]');
+if (keys.some((k) => !/^[A-Z][A-Z0-9_]*$/.test(k))) stop('--key takes the NAME of the variable, such as ACME_API_KEY, never the key itself');
 
 const js = `// Phase 0: makes one real call to the ${sponsor} API and checks the answer.
 // Run: node scripts/phase0-${sponsor}.mjs   No mocks here: PASS must mean the real API answered.
 import fs from 'node:fs';
 
-const KEY_NAME = '${key}'; // the name in .env, or '' if the API needs no key
+const KEY_NAMES = [${keys.map((k) => `'${k}'`).join(', ')}]; // the names in .env, or [] if the API needs no key
 
 // ---- The call, from the docs in docs/sponsor/${sponsor}/ ----
-const request = (key) => ({
+const request = (keys) => ({
   url: 'FILL_IN',
   method: 'GET',
-  headers: {}, // send \`key\` here, the way the docs say
+  headers: {}, // send ${keys.length ? keys.map((k) => `keys.${k}`).join(' and ') : 'keys.NAME'} the way the docs say
   body: undefined,
 });
 // Returns what the project needs from the answer, or undefined if it isn't there.
@@ -31,23 +31,28 @@ const needed = (answer) => undefined; // FILL IN
 // ---- End of the call ----
 
 const envFile = new URL('../.env', import.meta.url);
-function readKey() {
-  if (!KEY_NAME) return '';
-  if (process.env[KEY_NAME]) return process.env[KEY_NAME];
+function readKey(name) {
+  if (process.env[name]) return process.env[name];
   if (!fs.existsSync(envFile)) return '';
   const line = fs.readFileSync(envFile, 'utf8').replace(/^\\uFEFF/, '').split(/\\r?\\n/).map((l) => l.replace(/^\\s*export\\s+/, '').trim())
-    .find((l) => l.split('=')[0].trim() === KEY_NAME);
-  return line ? line.slice(line.indexOf('=') + 1).trim().replace(/^(["'])(.*)\\1$/, '$2') : '';
+    .find((l) => l.split('=')[0].trim() === name);
+  if (!line) return '';
+  const value = line.slice(line.indexOf('=') + 1).trim();
+  const quoted = value.match(/^(["'])(.*?)\\1/);
+  return quoted ? quoted[2] : value.replace(/\\s+#.*$/, ''); // a comment after the value isn't part of it
 }
 
-const key = readKey();
-// Everything printed goes through here, so the key can't show up in an error or a link.
-const hide = (s) => (key ? [key, encodeURIComponent(key), Buffer.from(key).toString('base64')].reduce((t, k) => t.split(k).join('[key hidden]'), String(s)) : String(s));
+const keys = Object.fromEntries(KEY_NAMES.map((n) => [n, readKey(n)]));
+// Everything printed goes through here, so no key can show up in an error or a link. Tokens the API hands out are hidden too.
+const hide = (s) => Object.values(keys).filter(Boolean).flatMap((k) => [k, encodeURIComponent(k), Buffer.from(k).toString('base64')])
+  .reduce((t, k) => t.split(k).join('[key hidden]'), String(s))
+  .replace(/("[\\w-]*(?:token|secret|password|api_?key|jwt|credential)[\\w-]*"\\s*:\\s*)"[^"]*"/gi, '$1"[hidden]"');
 const fail = (why) => { console.log(hide(\`FAIL  \${why}\`)); process.exitCode = 1; };
 
 async function main() {
-  if (KEY_NAME && !key) return fail(\`\${KEY_NAME} is missing. Put it in .env, then run this again\`);
-  const { url, ...options } = request(key);
+  const missing = KEY_NAMES.filter((n) => !keys[n]);
+  if (missing.length) return fail(\`\${missing.join(' and ')} is missing. Put it in .env, then run this again\`);
+  const { url, ...options } = request(keys);
   let res, body;
   try {
     // Redirects are not followed: that could hand the key to another address.
@@ -57,7 +62,7 @@ async function main() {
     return fail(\`couldn't reach the server: \${e.cause?.code || e.message}\`);
   }
   const start = hide(body).slice(0, 300); // hidden before cutting, so half a key can't slip through
-  if (res.status === 401 || res.status === 403) return fail(\`the server refused the request (\${res.status}). \${KEY_NAME ? \`Check \${KEY_NAME}\` : 'It may need a key'}. It said: \${start}\`);
+  if (res.status === 401 || res.status === 403) return fail(\`the server refused the request (\${res.status}). \${KEY_NAMES.length ? \`Check \${KEY_NAMES.join(' and ')}\` : 'It may need a key'}. It said: \${start}\`);
   if (res.status === 429) return fail(\`rate limited (429). Retry after: \${res.headers.get('retry-after') || 'not given'}\`);
   if (res.status >= 300 && res.status < 400) return fail(\`the address has moved to \${res.headers.get('location')} (\${res.status})\`);
   if (!res.ok) return fail(\`unexpected answer \${res.status}: \${start}\`);
@@ -75,20 +80,21 @@ const py = `# Phase 0: makes one real call to the ${sponsor} API and checks the 
 import base64
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.parse
 import urllib.request
 
-KEY_NAME = '${key}'  # the name in .env, or '' if the API needs no key
+KEY_NAMES = [${keys.map((k) => `'${k}'`).join(', ')}]  # the names in .env, or [] if the API needs no key
 
 
 # ---- The call, from the docs in docs/sponsor/${sponsor}/ ----
-def request(key):
+def request(keys):
     return {
         'url': 'FILL_IN',
         'method': 'GET',
-        'headers': {},  # send key here, the way the docs say
+        'headers': {},  # send ${keys.length ? keys.map((k) => `keys['${k}']`).join(' and ') : "keys['NAME']"} the way the docs say
         'data': None,  # bytes, or None
     }
 
@@ -99,11 +105,9 @@ def needed(answer):
 # ---- End of the call ----
 
 
-def read_key():
-    if not KEY_NAME:
-        return ''
-    if os.environ.get(KEY_NAME):
-        return os.environ[KEY_NAME]
+def read_key(wanted):
+    if os.environ.get(wanted):
+        return os.environ[wanted]
     env_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '.env')
     if not os.path.exists(env_file):
         return ''
@@ -113,21 +117,22 @@ def read_key():
             if line.startswith('export '):
                 line = line[7:].strip()
             name, _, value = line.partition('=')
-            if name.strip() == KEY_NAME:
+            if name.strip() == wanted:
                 value = value.strip()
-                return value[1:-1] if len(value) > 1 and value[0] == value[-1] and value[0] in '"\\'' else value
+                quoted = re.match(r'(["\\'])(.*?)\\1', value)
+                return quoted.group(2) if quoted else re.sub(r'\\s+#.*$', '', value)  # a comment after the value isn't part of it
     return ''
 
 
-KEY = read_key()
+KEYS = {name: read_key(name) for name in KEY_NAMES}
 
 
 def hide(text):
-    # Everything printed goes through here, so the key can't show up in an error or a link.
-    if KEY:
-        for k in (KEY, urllib.parse.quote(KEY, safe=''), base64.b64encode(KEY.encode()).decode()):
+    # Everything printed goes through here, so no key can show up in an error or a link. Tokens the API hands out are hidden too.
+    for key in filter(None, KEYS.values()):
+        for k in (key, urllib.parse.quote(key, safe=''), base64.b64encode(key.encode()).decode()):
             text = text.replace(k, '[key hidden]')
-    return text
+    return re.sub(r'("[\\w-]*(?:token|secret|password|api_?key|jwt|credential)[\\w-]*"\\s*:\\s*)"[^"]*"', r'\\1"[hidden]"', text, flags=re.I)
 
 
 def show(text):
@@ -141,16 +146,17 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def main():
-    if KEY_NAME and not KEY:
-        return f'{KEY_NAME} is missing. Put it in .env, then run this again'
+    missing = [name for name in KEY_NAMES if not KEYS[name]]
+    if missing:
+        return f"{' and '.join(missing)} is missing. Put it in .env, then run this again"
     try:
-        req = urllib.request.Request(**request(KEY))
+        req = urllib.request.Request(**request(KEYS))
         with urllib.request.build_opener(NoRedirect).open(req, timeout=30) as res:
             status, body = res.status, res.read().decode('utf-8', 'replace')
     except urllib.error.HTTPError as e:
         start = hide(e.read().decode('utf-8', 'replace'))[:300]  # hidden before cutting, so half a key can't slip through
         if e.code in (401, 403):
-            hint = f'Check {KEY_NAME}' if KEY_NAME else 'It may need a key'
+            hint = f"Check {' and '.join(KEY_NAMES)}" if KEY_NAMES else 'It may need a key'
             return f'the server refused the request ({e.code}). {hint}. It said: {start}'
         if e.code == 429:
             return f"rate limited (429). Retry after: {e.headers.get('Retry-After', 'not given')}"
@@ -194,4 +200,4 @@ addLines('.gitignore', [
   ...(has('.gitignore', /^\/?\.env\*?\s*$/m) ? [] : ['.env']),
   ...(has('.gitignore', /^\/?docs\/sponsor\/?\s*$/m) ? [] : ['docs/sponsor/']),
 ]);
-if (key) addLines('.env.example', has('.env.example', new RegExp(`^\\s*(export\\s+)?${key}\\s*=`, 'm')) ? [] : [`${key}=`]);
+addLines('.env.example', keys.filter((k) => !has('.env.example', new RegExp(`^\\s*(export\\s+)?${k}\\s*=`, 'm'))).map((k) => `${k}=`));

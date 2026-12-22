@@ -91,15 +91,16 @@ else {
     if (text === undefined || !core || !(digits(text).match(/\d+(\.\d+)?/g) || []).concat(text.match(/\d[\d,]*(\.\d+)?/g)?.map(digits) || []).includes(core)) fix(`${number} isn't on ${source}`);
   }
   const have = new Set(listed.map((l) => digits(l.number).match(/\d+(\.\d+)?/)?.[0]));
-  const units = '%|x\\b|ms\\b|s\\b|sec|min|hour|day|week|month|year|user|people|rider|customer|team|k\\b|m\\b|million|thousand|gb|mb|kb';
+  const units = '%|clinic|store|shop|school|request|record|row|x\\b|ms\\b|s\\b|sec|min|hour|day|week|month|year|user|people|rider|customer|team|k\\b|m\\b|million|thousand|gb|mb|kb';
   const text = `${form}\n${spoken}`.replace(/^```[\s\S]*?^```/gm, '').replace(/`[^`\n]*`/g, '').replace(/https?:\/\/\S+/g, '')
     .replace(/^\s*\d+[.)] /gm, '').replace(/\b\d+:\d\d\b/g, '').replace(/\b(Node|Python|Windows|Node\.js|version|v|Opus|Sonnet|GPT|Claude)[ -]?\d+(\.\d+)*\b/gi, '');
   const missing = new Set();
-  for (const m of text.matchAll(/(?<![\w.])\d[\d,]*(\.\d+)?(?![\w]*[A-Z])/g)) {
+  for (const m of text.matchAll(/(?<![\w.])\d[\d,]*(\.\d+)?/g)) {
     const after = text.slice(m.index + m[0].length, m.index + m[0].length + 12);
-    const value = digits(m[0]);
+    if (/^[A-Z]\b/.test(after) && !/^[KMBX]\b/.test(after)) continue; // a name, such as route 7A
+    const value = digits(m[0].replace(/,$/, ''));
     if (Number(value) <= 12 && !new RegExp(`^[ -]?(${units})`, 'i').test(after)) continue; // "two routes", "route 12"
-    if (/^20\d\d$/.test(value)) continue;
+    if (/^20[1-3]\d$/.test(m[0]) && !new RegExp(`^[ -]?(${units})`, 'i').test(after)) continue; // a year
     if (!have.has(value)) missing.add(m[0]);
   }
   for (const n of missing) fix(`${n} has no source in "${SOURCES}"`);

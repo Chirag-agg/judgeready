@@ -21,6 +21,7 @@ else {
     const row = scores.find((r) => plain(r[0]) === plain(name));
     if (!row) { fix(`no score for "${name}"`); continue; }
     if (plain(row[1] || '') !== plain(weight)) fix(`the weight of ${name} should be ${weight}, not ${row[1]}`);
+    if (/^can[’']?t tell$/i.test(row[2] || '')) { if (!(row[3] || '').trim()) fix(`"Can't tell" for ${name} needs a reason`); continue; }
     const score = Number((row[2] || '').replace(/\s*\/\s*5$/, ''));
     if (!(score >= 1 && score <= 5)) fix(`the score for ${name} must be 1 to 5, not "${row[2]}"`);
     if (!(row[3] || '').trim()) fix(`the score for ${name} has no reason`);
@@ -28,9 +29,9 @@ else {
     if (w) { sum += Number(w) * score; weights += Number(w); }
   }
   for (const r of scores) if (!criteria.some((c) => plain(c[0]) === plain(r[0]))) fix(`"${r[0]}" isn't a criterion in RUBRIC.md`);
-  if (weights === 100) {
+  if (weights) {
     const said = Number(text.match(/^\**Weighted score:\**\s*(\d(?:\.\d+)?)/m)?.[1]);
-    if (!(Math.abs(said - sum / 100) <= 0.06)) fix(`the weighted score should be ${(sum / 100).toFixed(1)}, not ${said}`);
+    if (!(Math.abs(said - sum / weights) <= 0.06)) fix(`the weighted score should be ${(sum / weights).toFixed(1)}, not ${said}`);
   }
   const fixes = section(text, 'Top 3 fixes').split('\n').filter((l) => /^\d+\. /.test(l)).length;
   if (fixes !== 3) fix(`"## Top 3 fixes" has ${fixes} fixes`);

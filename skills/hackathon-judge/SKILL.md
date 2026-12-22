@@ -17,7 +17,8 @@ node <skill folder>/scripts/packet.mjs [live link]
 ```
 
 It makes a temporary folder with only the README, its pictures, `RUBRIC.md`, and what the live page says. Give the link if the user
-told you one. Otherwise it looks in the README. On `STOP`, tell the user what's missing.
+told you one. Otherwise it looks in the README. Check that the `Live link:` it prints is the app itself, and run it again with the right
+link if it isn't. On `STOP`, tell the user what's missing.
 
 Don't add anything to that folder: no plan, notes, code or explanation. If something isn't clear without them, that's what
 we want to find out.

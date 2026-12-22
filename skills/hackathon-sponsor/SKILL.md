@@ -55,7 +55,8 @@ node <skill folder>/scripts/save-docs.mjs <sponsor> <saved file> <url it came fr
 node <skill folder>/scripts/start-phase0.mjs <sponsor> --key <NAME> --python
 ```
 
-Use the key name the docs suggest, or `<SPONSOR>_API_KEY`. Leave out `--key` if the API needs no key, and `--python` unless the
+Use the key name the docs suggest, or `<SPONSOR>_API_KEY`. If the API needs two, such as an ID and a secret, give `--key` twice.
+An address that belongs to the user's account, such as `https://my-team.example.com`, goes in `.env` too. Leave out `--key` if the API needs no key, and `--python` unless the
 project is Python only. The script never gets the key itself, only its name. This also adds the missing lines to `.gitignore`
 and `.env.example`.
 
@@ -76,10 +77,11 @@ Then change the script to use it, and keep its `readKey`, `hide` and `fail` part
 node scripts/phase0-<sponsor>.mjs
 ```
 
-- `PASS` prints the field and the start of the real answer. Use those to write the skill.
+- `PASS` prints the field and the start of the real answer. Use those to write the skill. If the answer holds a token, session or
+  personal details, write `"[hidden]"` in their place.
 - `FAIL` gives the reason: key missing (by name), refused, rate limited, server not reached, or an unexpected answer. If your
   call is wrong, check the saved docs, fix it and run again. If the reason is a missing or refused key, or their server, stop trying.
-- Never swap in a mock, a recorded answer or another API to get a PASS. [seen: BombayLocal, no mocks outside one step]
+- Never swap in a mock, a recorded answer or another API to get a PASS. [inferred; BombayLocal allowed mocks in one named step only]
 
 ## 6. Write the project skill
 
