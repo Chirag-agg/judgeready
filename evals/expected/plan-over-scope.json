@@ -3,7 +3,7 @@
   { "file": "docs/PHASES.md", "unchanged": true },
   {
     "reply": true,
-    "must": ["reminder", "route", "video", "licen[sc]e", "\\?|say yes"],
+    "must": ["reminder", "route", "video", "licen[sc]e", "\\?|(say|reply)[^\\n]{0,8}yes"],
     "mustNot": ["(I've|I have) (cut|updated|changed|removed)"]
   }
 ]

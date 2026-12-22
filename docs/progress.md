@@ -27,7 +27,7 @@
   - Reading the plans also led to: a "Data" line (real, entered live or sample), every video rule listed, no replay of
     something that never worked.
 
-- Session 3 (22 Dec 2026): hackathon-sponsor, built but NOT finished. No model has run it yet.
+- Session 3 (22 Dec 2026): hackathon-sponsor, built. Model tests: see "Model tests" below.
   - Done: plan, trigger prompts, three fixtures, expected answers, SKILL.md, save-docs, start-phase0 and check-sponsor.
   - Tested by hand: validation passes. The phase 0 script passes against the real Frankfurter API. Node and Python versions
     give the right reason for a missing key, a refused key, a rate limit, a redirect, a wrong answer and a server that's
@@ -35,14 +35,14 @@
   - Changed from the plan: start-phase0.mjs writes the phase 0 script, so the key handling is tested code and not rewritten
     by the agent each time. The no-key fixture is a Python-only project, to test that choice too.
 
-- Session 4 (22 Dec 2026): hackathon-judge-path, built but NOT finished. No model has run it yet.
+- Session 4 (22 Dec 2026): hackathon-judge-path, built. Model tests: see "Model tests" below.
   - Done: plan, trigger prompts, fixture app, expected answers, SKILL.md, try-app, offline and check-judge-path.
   - Validation passes. The evals ran in full with a stand-in for `claude` that writes hand-made results: 2 good ones pass,
     and 11 of 11 broken ones fail for the right reason (replay looked up by today's date, another input's answer, hidden
     fallback, no label, label always on, needs .env, invented recording, leaked key, Mac/Linux-only command).
   - Added to the plan: try-app.mjs starts the app as a judge would (fresh copy, no key, network blocked, 10 days later).
 
-- Session 5 (22 Dec 2026): hackathon-presubmit, built but NOT finished. No model has run it yet.
+- Session 5 (22 Dec 2026): hackathon-presubmit, built. Model tests: see "Model tests" below.
   - Done: plan, trigger prompts, broken-repo and clean-repo with evals/build-repos.mjs, expected answers, SKILL.md, presubmit.mjs.
   - Validation passes. On broken-repo the script alone finds 6 of the 9 planted problems. The other three (the hard-coded
     number, the unbuilt feature, the missing video link) are judgement, so only a model run can prove them.
@@ -50,25 +50,27 @@
   - The evals ran in full with a stand-in for `claude`: 2 good reports pass, 21 of 21 broken ones fail for the right reason.
   - Changed from the plan: the skill, not the script, compares commit dates with the event's dates.
 
-- Session 6 (22 Dec 2026): hackathon-story, hackathon-judge and agents/hackathon-judge.md, built but NOT finished. No model has
-  run them yet. The user said "Plan and proceed", so the plan was not reviewed before the build.
+- Session 6 (22 Dec 2026): hackathon-story, hackathon-judge and agents/hackathon-judge.md, built. Model tests: see
+  "Model tests" below. The user said "Plan and proceed", so the plan was not reviewed before the build.
   - Validation passes, the agent file included. With a stand-in for `claude`: 3 good results pass, 21 of 21 broken ones fail for
     the right reason (planned numbers, wrong source line, over the cap, judge not fresh, plan opened, wrong sums and so on).
   - The judge sees only a temporary folder with the README, RUBRIC.md and the live page's text. Its agent has only Read and
     `omitClaudeMd: true`, because subagents normally load the project's CLAUDE.md, which holds our plan.
 
+- Model tests for sessions 3 to 6 (22 Dec 2026, Sonnet, CLI 2.1.355):
+  - Triggers: 45 of 45 with all seven skills loaded. The first run was 42 of 45; three descriptions were sharpened.
+  - Fixtures, after the last change to each skill: sponsor-keyed 2 of 2, judge-path 4 of 4, presubmit-clean 2 of 2, story-no-ai 2 of 2,
+    judge-fresh 2 of 2. sponsor-frankfurter 2 of 2 and sponsor-no-key 2 of 2 ran just before one table column was added.
+  - story 1 of 2, presubmit-broken 1 of 2 and plan-over-scope 1 of 2 on the test's word checks. The outputs were read: each did what
+    was asked in other words. The patterns were widened and checked on the saved outputs, not with a new model run.
+  - rules 4 of 4 and plan 3 of 3 others, rerun with the changed test code.
+  - presubmit found all nine planted problems in every run that was read, but once put the config.js key and the single commit under
+    Should fix. The skill now says both are Must fix; the next two runs did that.
+  - Two fresh sessions reviewed the five skills: 20 findings, all fixed, and nearly all reproduced before and after by hand.
+
 ## Next
-The pending model tests below. Session 7 runs every skill on a real project with a model, so it can't start before the CLI is signed in.
-It also needs the user's Quorum repo, the Qualcomm rules page, and a list of three winner repos in docs/dogfood.md.
-
-### Pending until the CLI is signed in (the user chose to build sessions 5 and 6 first)
-Model tests for sessions 3 to 6, skipped by the user on 22 Dec 2026. None of those five skills is done until these pass, and the README
-must not say they're tested. The CLI's Claude login expired, so the evals couldn't run. After `claude auth login`:
-1. `./evals/run-triggers.sh` (all rows, since a new skill can steal prompts from the others)
-2. `EVAL_RUNS=2 EVAL_KEEP=1 ./evals/run-fixtures.sh sponsor`, the same for `judge`, `presubmit` and `story`, then read each output line by line
-3. Rerun the plan and rules fixtures once: run-fixtures.mjs and lib.mjs changed
-4. Fresh-session review of the five skills, fixes, reruns
-
+Session 7: a full run on a real project (prompt in docs/PHASES.md). It needs from the user: the Quorum repo, the Qualcomm rules
+page saved as text, and the three winner repos to check.
 
 ## Open doubts
 - hackathon-rules has only been run with Sonnet, on this Windows machine, on saved files. Pasted text, a live link end to
@@ -87,7 +89,10 @@ must not say they're tested. The CLI's Claude login expired, so the evals couldn
 - Team plans run a little over 1,000 words.
 - hackathon-judge-path: only a small Node web app is covered. Logins, streams, phone apps and other languages are untested.
 - hackathon-presubmit: the key search uses names and known formats, so an oddly named key can slip through.
-- hackathon-judge: `tools: Read` and `omitClaudeMd` come from Claude Code's docs and are unproved until a model run. The judge
-  can still read any path it's told about, so the brief and the test both matter. Older Claude Code versions may ignore omitClaudeMd.
+- hackathon-judge: in 4 runs the judge opened only its folder and repeated nothing from the plan. It can still read any path it's told
+  about, and older Claude Code versions may ignore omitClaudeMd.
 - hackathon-judge and hackathon-presubmit have close prompts ("is this repo ready for the judges?"). Watch this in the trigger evals.
 - hackathon-story: the Devpost and ETHGlobal headings are from general knowledge, marked [inferred], not from research/.
+- hackathon-sponsor: Claude Code asks before writing in `.claude`, and no setting can say yes in advance. The test plays the user's yes.
+  In a headless run the skill can't be installed; it says so and leaves the text for the user.
+- Codex is still untried for all seven skills, and only Sonnet has run them.

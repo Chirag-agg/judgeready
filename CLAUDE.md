@@ -76,3 +76,6 @@ A skill is done only when all of these pass, and the session ends with an eviden
 - YouTube answers 200 for a video that doesn't exist. Ask its oembed address instead.
 - Subagents load the project's CLAUDE.md unless their frontmatter has `omitClaudeMd: true`. A judge that has read the plan isn't fresh.
 - agents/hackathon-judge.md is skills/hackathon-judge/references/judge-brief.md with frontmatter on top. Change both; the judge eval fails if they differ.
+- Writes to `.claude/` are always asked about, whatever the allow rules say. Headless runs get refused.
+- Read the kept outputs before calling a fixture run a failure: more than half of the first failures were faults in the fixtures or word checks, not the skills.
+- Fixtures must be true to themselves. Models notice a file dated after its own commit, a remote that's only a folder, and leftovers in the git history.

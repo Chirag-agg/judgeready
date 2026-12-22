@@ -152,7 +152,7 @@ const planted = {
   'the hard-coded "live" number': /dashboard\.js|214/i,
   'the reminders nobody built': /reminder/i,
   'the missing licence': /licen[cs]e/i,
-  'the dead demo link': /\.invalid|dead (demo )?link/i,
+  'the dead demo link': /\.invalid|dead[^\n]{0,20}link|link[^\n]{0,30}(dead|doesn't (work|exist|open|resolve))/i,
   'the missing video link': /video/i,
   'the one-commit history': /(one|single|1|only)[ -]commit/i,
 };
