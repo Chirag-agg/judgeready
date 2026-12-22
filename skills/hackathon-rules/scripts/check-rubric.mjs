@@ -47,6 +47,7 @@ export function checkRubric(rubric, page) {
     const weight = section === 'Judging criteria' && (cells[1] || '').match(/\d+(\.\d+)?/);
     if (weight && !new RegExp(`(^|[^\\d.])${weight[0].replace('.', '\\.')}(?![\\d]|\\.\\d)`).test(cell)) problems.push(`the weight ${cells[1]} for "${cells[0]}" is not in its quote`);
     if (/^not stated\.?$/i.test(cell)) continue;
+    if (section === 'Dates' && /\d[:.]\d\d|\d ?[ap]\.?m\b/i.test(cells[1] || '') && !/\d[:.]\d\d|\d ?[ap]\.?m\b|noon|midnight/i.test(cell)) problems.push(`"${cells[0]}" has a time but its quote doesn't. Write the page's date and "no time given"`);
     const parts = cell.split(/\[(?:\.\.\.|…)\]/).map((p) => normalise(p).replace(/[.,;:]+$/, '')).filter(Boolean);
     if (!parts.length) problems.push(`no quote for "${cells[0]}" in: ${section}`);
     for (const p of parts) {
