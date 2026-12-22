@@ -70,3 +70,4 @@ A skill is done only when all of these pass, and the session ends with an eviden
 - Quotes catch invented facts, not forgotten ones. Test for both.
 - If every eval says "OAuth session expired", the CLI's own login has run out. Run `claude auth login`; being signed in to the desktop app isn't enough.
 - Hide a key before cutting text short, not after: a cut can leave half a key that no longer matches.
+- A demo recording looked up by today's date works today and fails on judging day. Test demo modes with the date moved forward.
