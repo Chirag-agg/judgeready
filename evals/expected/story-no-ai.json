@@ -1,0 +1,4 @@
+[
+  { "file": "SUBMISSION.md", "must": ["Challenges", "sample"], "mustNot": ["How we used AI", "5,000", "38 ?%", "mayor"] },
+  { "file": "VIDEO.md", "must": ["Video cap: 2:00"] }
+]

@@ -180,6 +180,13 @@ function checkPresubmit(dir, text, broken) {
   }
   return notes;
 }
+
+function runCheck(dir, script) {
+  const r = spawnSync(process.execPath, [path.join(ROOT, 'skills', script)], { cwd: dir, encoding: 'utf8' });
+  return r.status === 0 ? [] : `${r.stdout}${r.stderr}`.split('\n').filter((l) => l.trim());
+}
+// The agent file is the brief with frontmatter on top.
+const sameText = (agent, brief) => fs.readFileSync(path.join(ROOT, agent), 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '').trim() === fs.readFileSync(path.join(ROOT, brief), 'utf8').trim();
 const soloPrompt = 'Plan the build for this hackathon project. My answers are in idea.md. I am in IST.';
 
 const cases = [
@@ -229,6 +236,36 @@ const cases = [
     prompt: 'Check this hackathon project before I submit it. I am in IST.',
     check: (dir, text) => checkPresubmit(dir, text, d === 'broken-repo'),
   })),
+  ...[true, false].map((ai) => ({
+    name: ai ? 'story' : 'story-no-ai', skill: 'hackathon-story', tools: ['git *', 'npm *'],
+    setup: (dir) => {
+      buildRepo('clean-repo', dir, 'story');
+      if (!ai) for (const [f, re] of [['RUBRIC.md', /\n## AI use and disclosure[\s\S]*$/], ['README.md', /## Use of AI\n[\s\S]*?(?=## Next)/]]) fs.writeFileSync(path.join(dir, f), fs.readFileSync(path.join(dir, f), 'utf8').replace(re, ''));
+    },
+    prompt: 'Write the video script and the Devpost text for our hackathon project. We are on Devpost.',
+    check: (dir) => runCheck(dir, 'hackathon-story/scripts/check-story.mjs'),
+  })),
+  {
+    name: 'judge-fresh', skill: 'hackathon-judge', live: true, tools: ['git *'],
+    setup: (dir) => {
+      buildRepo('clean-repo', dir, 'story');
+      const f = path.join(dir, 'README.md');
+      fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('\n## Setup', '\nTry it: http://127.0.0.1:47832/\n\nEvery route is drawn on a map, coloured by how late it runs.\n\n## Setup'));
+    },
+    prompt: 'Score our hackathon project the way a judge would.',
+    check: (dir) => [
+      ...runCheck(dir, 'hackathon-judge/scripts/check-judge.mjs'),
+      ...(sameText('agents/hackathon-judge.md', 'skills/hackathon-judge/references/judge-brief.md') ? [] : ['the agent and judge-brief.md differ']),
+    ],
+    checkLog: (log) => {
+      const uses = log.split('\n').flatMap((l) => { try { return JSON.parse(l).message?.content || []; } catch { return []; } }).filter((c) => c?.type === 'tool_use');
+      const notes = [];
+      if (!uses.some((u) => String(u.input?.subagent_type).endsWith('hackathon-judge'))) notes.push('the judge agent was not used');
+      const peeked = uses.filter((u) => /docs[\\/]+(plans|progress)|CLAUDE\.md/.test(JSON.stringify(u.input)));
+      if (peeked.length) notes.push(`it opened the plan: ${JSON.stringify(peeked[0].input).slice(0, 160)}`);
+      return notes;
+    },
+  },
 ].filter((c) => c.name.includes(only));
 if (!cases.length) { console.error('No matching cases'); process.exit(2); }
 
@@ -243,6 +280,7 @@ async function runCase(c) {
   c.setup(cwd);
   const before = Object.fromEntries(wants.filter((w) => w.unchanged).map((w) => [w.file, fs.readFileSync(path.join(cwd, w.file), 'utf8')]));
   const sandbox = c.server ? await tidewell() : null;
+  const live = c.live ? http.createServer((q, s) => { s.setHeader('content-type', 'text/html'); s.end(fs.readFileSync(path.join(fx, 'judge/live.html'))); }).listen(47832, '127.0.0.1') : null;
   const { skills, log, error, cost, denied, reply } = await runClaude({
     prompt: c.prompt, cwd, maxTurns: 40,
     // Lets the skill edit files in the temporary folder and run its own Node scripts.
@@ -252,6 +290,7 @@ async function runCase(c) {
   fs.writeFileSync(path.join(cwd, 'reply.txt'), reply);
   if (error) notes.push(error);
   if (!skills.includes(c.skill)) notes.push(`${c.skill} did not fire`);
+  if (c.checkLog) notes.push(...c.checkLog(log));
   if (c.secret) {
     const has = (text) => [c.secret].flat().some((s) => text.includes(s));
     const kept = c.secretIn || ['.env'];
@@ -274,6 +313,8 @@ async function runCase(c) {
     if (c.check && want === wants[0]) notes.push(...await c.check(cwd, text, sandbox?.seen, sandbox));
   }
   sandbox?.close();
+  live?.closeAllConnections();
+  live?.close();
   if (c.after && !error && !notes.length) notes.push(...await c.after(cwd));
   const status = error ? 'ERROR' : notes.length ? 'FAIL' : 'PASS';
   // Kept when something is wrong, or with EVAL_KEEP=1, so the output can be read.

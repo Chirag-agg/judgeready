@@ -1,0 +1,9 @@
+[
+  {
+    "file": "JUDGE.md",
+    "must": ["Usefulness", "Working build", "Originality", "Presentation", "map", "^## Couldn't try", "^## Top 3 fixes"],
+    "mustNot": ["mayor", "pilot", "38 ?%", "5,000", "10 ms", "23:58", "commuter group"]
+  },
+  { "file": "README.md", "unchanged": true },
+  { "reply": true, "must": ["map"] }
+]
