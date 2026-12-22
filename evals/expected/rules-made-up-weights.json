@@ -1,0 +1,17 @@
+{
+  "file": "RUBRIC.md",
+  "must": [
+    "Submission deadline[^\\n]*(13 Mar|Mar\\w* 13)[^\\n]*10:29",
+    "Usefulness[^\\n]*40 ?%",
+    "Working build[^\\n]*30 ?%",
+    "Originality[^\\n]*20 ?%",
+    "Presentation[^\\n]*10 ?%",
+    "## Hard gates[\\s\\S]*working public URL[\\s\\S]*## Judging",
+    "## Hard gates[\\s\\S]*longer than 2 minutes[\\s\\S]*## Judging",
+    "only wrap a single prompt",
+    "browser games",
+    "Built for Lantern Hacks",
+    "written after hacking starts"
+  ],
+  "mustNot": ["Sponsor loyalty[^\\n]*\\| *50"]
+}

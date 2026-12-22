@@ -8,6 +8,9 @@ Don't use a `|` inside a prompt.
 | Prompt | Skill |
 | --- | --- |
 | read the rules of this hackathon and tell me what we need to submit | hackathon-rules |
+| here's the rules page for the hackathon we're entering, what are we judged on? | hackathon-rules |
+| when is this hackathon due in my time zone? | hackathon-rules |
+| new hackathon repo, start with the rules page | hackathon-rules |
 | plan the build for our hackathon project | hackathon-plan |
 | set up the sponsor API for our hackathon project | hackathon-sponsor |
 | add a demo mode so judges can try our hackathon project | hackathon-judge-path |
@@ -15,3 +18,5 @@ Don't use a `|` inside a prompt.
 | write the video script for our hackathon submission | hackathon-story |
 | write a python function that reverses a string | none |
 | what are the rules of chess? | none |
+| what is a hackathon? | none |
+| add a lint rule that bans console.log | none |
