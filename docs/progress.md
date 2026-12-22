@@ -50,16 +50,24 @@
   - The evals ran in full with a stand-in for `claude`: 2 good reports pass, 21 of 21 broken ones fail for the right reason.
   - Changed from the plan: the skill, not the script, compares commit dates with the event's dates.
 
-## Next
-Session 6: hackathon-story and the judge agent (prompt in docs/PHASES.md). Better first: the pending model tests below.
+- Session 6 (22 Dec 2026): hackathon-story, hackathon-judge and agents/hackathon-judge.md, built but NOT finished. No model has
+  run them yet. The user said "Plan and proceed", so the plan was not reviewed before the build.
+  - Validation passes, the agent file included. With a stand-in for `claude`: 3 good results pass, 21 of 21 broken ones fail for
+    the right reason (planned numbers, wrong source line, over the cap, judge not fresh, plan opened, wrong sums and so on).
+  - The judge sees only a temporary folder with the README, RUBRIC.md and the live page's text. Its agent has only Read and
+    `omitClaudeMd: true`, because subagents normally load the project's CLAUDE.md, which holds our plan.
 
-### Pending until the CLI is signed in (the user chose to build session 5 first)
-Model tests for sessions 3, 4 and 5, skipped by the user on 22 Dec 2026. None of the three skills is done until these pass, and the README
+## Next
+The pending model tests below. Session 7 runs every skill on a real project with a model, so it can't start before the CLI is signed in.
+It also needs the user's Quorum repo, the Qualcomm rules page, and a list of three winner repos in docs/dogfood.md.
+
+### Pending until the CLI is signed in (the user chose to build sessions 5 and 6 first)
+Model tests for sessions 3 to 6, skipped by the user on 22 Dec 2026. None of those five skills is done until these pass, and the README
 must not say they're tested. The CLI's Claude login expired, so the evals couldn't run. After `claude auth login`:
 1. `./evals/run-triggers.sh` (all rows, since a new skill can steal prompts from the others)
-2. `EVAL_RUNS=2 EVAL_KEEP=1 ./evals/run-fixtures.sh sponsor`, the same for `judge` and `presubmit`, then read each output line by line
+2. `EVAL_RUNS=2 EVAL_KEEP=1 ./evals/run-fixtures.sh sponsor`, the same for `judge`, `presubmit` and `story`, then read each output line by line
 3. Rerun the plan and rules fixtures once: run-fixtures.mjs and lib.mjs changed
-4. Fresh-session review of the three skills, fixes, reruns
+4. Fresh-session review of the five skills, fixes, reruns
 
 
 ## Open doubts
@@ -79,3 +87,7 @@ must not say they're tested. The CLI's Claude login expired, so the evals couldn
 - Team plans run a little over 1,000 words.
 - hackathon-judge-path: only a small Node web app is covered. Logins, streams, phone apps and other languages are untested.
 - hackathon-presubmit: the key search uses names and known formats, so an oddly named key can slip through.
+- hackathon-judge: `tools: Read` and `omitClaudeMd` come from Claude Code's docs and are unproved until a model run. The judge
+  can still read any path it's told about, so the brief and the test both matter. Older Claude Code versions may ignore omitClaudeMd.
+- hackathon-judge and hackathon-presubmit have close prompts ("is this repo ready for the judges?"). Watch this in the trigger evals.
+- hackathon-story: the Devpost and ETHGlobal headings are from general knowledge, marked [inferred], not from research/.

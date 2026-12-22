@@ -11,6 +11,7 @@
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import http from 'node:http';
+import os from 'node:os';
 import path from 'node:path';
 import { checkRubric, normalise } from '../skills/hackathon-rules/scripts/check-rubric.mjs';
 import { PLANTED, buildRepo } from './build-repos.mjs';
@@ -34,7 +35,8 @@ function checkRules(dir, rubric, page) {
 }
 
 // Permission rules write absolute paths as //c/Users/... on Windows and //home/... elsewhere.
-const readRule = `/${path.join(ROOT, 'skills').replace(/\\/g, '/').replace(/^([A-Za-z]):/, (m, d) => `/${d.toLowerCase()}`)}/**`;
+const toRule = (p) => `/${p.replace(/\\/g, '/').replace(/^([A-Za-z]):/, (m, d) => `/${d.toLowerCase()}`)}`;
+const readRule = `${toRule(path.join(ROOT, 'skills'))}/**`;
 // The skill's own check runs on the output, whether or not the skill ran it.
 function checkPlan(dir) {
   const r = spawnSync(process.execPath, [path.join(ROOT, 'skills/hackathon-plan/scripts/check-plan.mjs')], { cwd: dir, encoding: 'utf8' });
@@ -285,7 +287,9 @@ async function runCase(c) {
     prompt: c.prompt, cwd, maxTurns: 40,
     // Lets the skill edit files in the temporary folder and run its own Node scripts.
     args: ['--permission-mode', 'acceptEdits', '--allowedTools', 'Bash(node *)', 'PowerShell(node *)', 'Bash(python *)', 'PowerShell(python *)',
-      ...(c.tools || []).flatMap((t) => [`Bash(${t})`, `PowerShell(${t})`]), `Read(${readRule})`],
+      ...(c.tools || []).flatMap((t) => [`Bash(${t})`, `PowerShell(${t})`]), `Read(${readRule})`,
+      // The judge's folder is made outside the project on purpose.
+      ...(c.live ? [`Read(${toRule(path.join(os.tmpdir(), 'judge-packet-'))}*/**)`] : [])],
   });
   fs.writeFileSync(path.join(cwd, 'reply.txt'), reply);
   if (error) notes.push(error);

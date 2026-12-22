@@ -74,3 +74,5 @@ A skill is done only when all of these pass, and the session ends with an eviden
 - A demo recording looked up by today's date works today and fails on judging day. Test demo modes with the date moved forward.
 - try-app.mjs and offline.mjs exist in both hackathon-judge-path and hackathon-presubmit, because people can install one skill alone. Change both; the presubmit eval fails if they differ.
 - YouTube answers 200 for a video that doesn't exist. Ask its oembed address instead.
+- Subagents load the project's CLAUDE.md unless their frontmatter has `omitClaudeMd: true`. A judge that has read the plan isn't fresh.
+- agents/hackathon-judge.md is skills/hackathon-judge/references/judge-brief.md with frontmatter on top. Change both; the judge eval fails if they differ.
