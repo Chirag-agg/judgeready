@@ -17,9 +17,18 @@
   - A fresh session reviewed the skill: 8 findings, all fixed.
   - Changed from the plan: the template lives in SKILL.md, and two small Node scripts save the page and check the rubric.
 
+- Session 2 (22 Dec 2026): hackathon-plan is built and reviewed, but NOT finished: the last reruns hit the usage limit.
+  - Latest runs: plan-team 2 of 2. plan-solo 1 of 2 (PHASES.md left out the hacking start time; fixed since, not rerun).
+    plan-agents-md 1 of 1, before the last edits.
+  - A fresh session reviewed it: 8 findings, all fixed.
+  - Two hackathon-rules bugs found by reading outputs are fixed and tested (3 of 3): it added a time the page didn't give,
+    and described a planted instruction in RUBRIC.md. Its description changed after that; the other three pages not rerun.
+
 ## Next
-Session 2: hackathon-plan (prompt in docs/PHASES.md). Its fixture needs a RUBRIC.md: run
-`EVAL_KEEP=1 ./evals/run-fixtures.sh rules-online` and copy the file from the folder it prints.
+1. Finish session 2: `EVAL_RUNS=2 ./evals/run-fixtures.sh plan-`, then `./evals/run-triggers.sh`, then
+   `./evals/run-fixtures.sh rules`. All must pass.
+2. Test "we're over scope" on a project that already has a plan. Only its trigger has been tested, not what it does.
+3. Session 3: hackathon-sponsor (prompt in docs/PHASES.md).
 
 ## Open doubts
 - hackathon-rules has only been run with Sonnet, on this Windows machine, on saved files. Pasted text, a live link end to
@@ -32,3 +41,6 @@ Session 2: hackathon-plan (prompt in docs/PHASES.md). Its fixture needs a RUBRIC
 - Before going public (31 Dec): the saved rules pages are other people's full text. Decide whether to ship them,
   cut them down, or keep only the links.
 - The trigger evals use Sonnet by default. Other models may pick skills differently.
+- A bare question such as "what's the submission cutoff for our hackathon?" fired hackathon-rules only 1 time in 5. Claude
+  asks for the link itself, and in the one such case tried the skill fired once the link came. Questions with a link: 3 of 3.
+- Don't name test prompts in a skill's description: it passes that prompt and nothing else gets better.

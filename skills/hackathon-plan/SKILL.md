@@ -40,10 +40,17 @@ If they have no number, write "to measure in phase 1" and don't make one up.
 Compare the idea and every feature with the hard gates, banned types and new-work rules in `RUBRIC.md`. If something breaks
 a rule, leave it out of the plan and say so first in your report. [seen: ORCA, banned project types in the agent file]
 
+Then ask where each piece of data in the wow comes from. It's one of: a real source you can name, something a person enters
+during the demo, or sample data we make up. Seeded data is sample data. So is anything a team member types while playing
+someone else, such as a shop owner updating stock. Say which in the plan's "Data" line, using the word "sample". If the wow only works on sample data,
+that's the biggest risk in the project: put it first in Doubts, tell the user, label it "sample" on screen in the demo
+script, and never call it real or live in the plan. [seen: one winner has a public "hard coded project" comment]
+
 ## 4. Cut the scope
 
 - **P0** is the wow, working end to end, plus whatever the hard gates need. Nothing else.
-- **P1** raises the score on the criterion with the most weight. **P2** waits until P0 and P1 work.
+- **P1** raises the score on the criterion with the most weight. If weights are equal or not stated, pick the criterion the
+  wow proves least, and say which in the report. **P2** waits until P0 and P1 work.
 - **Out of scope** names every other feature the user mentioned, so nobody builds it "while we're there".
 
 [seen: SpideyIRL, Hack the North 2026]
@@ -61,15 +68,17 @@ Skip this step if there are no sponsor prizes or tracks. General placings and bo
 
 - Find the video limit in `RUBRIC.md`. End about 10 seconds before it, and after the minimum if there is one.
   If no limit is stated, plan for 3:00 and say "not stated".
+- If judges see it live instead of on video, time the script to that slot. If there's no video, write "Video cap: not stated"
+  and "Video rules: no video asked for".
 - Problem in one line, then the product on screen by 0:20. [seen: Shepherd at 0:09, FaceTimeOS at 0:19]
 - Every step has a fallback, such as a recorded replay with a visible label. Build the fallback first.
   [seen: Re-collection, Cal Hacks 13]
-- Follow the page's own video rules. If it bans something, such as AI voiceover, the fallback can't use it either.
+- Search all of `RUBRIC.md` for "video", not only the gates, and list every rule. If the page bans something, such as AI voiceover, the fallback can't use it either.
 
 ## 7. Write the plan
 
-Put this in the file chosen in step 1, with these headings in this order. Aim for 500 to 1,000 words, because long
-files stop being followed. [data: median 705 words in 346 hand-written agent files]
+Put this in the file chosen in step 1, with these headings in this order. Aim for 500 to 1,000 words. Don't pad a
+short one, and stay under 1,400. [data: 346 hand-written agent files, median 705 words, middle half 406 to 1,417]
 
 ````markdown
 # Hackathon plan: <hackathon name>
@@ -78,6 +87,7 @@ files stop being followed. [data: median 705 words in 346 hand-written agent fil
 - <Project>: <one-line pitch, also the first line of the README and the video>
 - For: <who, and what hurts, with the number or "to measure in phase 1">
 - The wow: <what judges see in 30 seconds>
+- Data: <each piece of data the wow needs, and whether it's real (name the source), entered live, or sample>
 
 ## Rules that limit us
 - Submission deadline: <copied exactly from the "When" column in RUBRIC.md>
@@ -93,7 +103,9 @@ files stop being followed. [data: median 705 words in 346 hand-written agent fil
 Bonus points: <each bonus and its exact wording, or leave this line out>
 
 ## Demo script
-Video cap: <m:ss, or "not stated">
+Video cap: <the page's own limit as m:ss, or "not stated">. Target end: <m:ss>
+Video rules: <every other rule in RUBRIC.md about the video: length, sound, voiceover, hosting, what it must show>
+Live slot: <length and format of any pitch or judging visit in RUBRIC.md, or "none stated">
 
 | Time | Judges see and hear | Fallback |
 |---|---|---|
@@ -133,6 +145,7 @@ Video cap: <m:ss, or "not stated">
   stated, write "Not stated".
 - Leave no blanks and no `<...>`. If something isn't known yet, say when it will be: "Set in phase 0".
 - Never write a command you haven't seen in the repo. If the user hasn't picked a stack, suggest one in your report only.
+- Call each sponsor and its feature by its exact name everywhere, in the phases too. [seen: round 1 online winners]
 - Leave out sections marked "only" when they don't apply.
 
 ## 8. Team only
@@ -147,15 +160,24 @@ Under `## Team`, write:
 ## 9. Write the phases
 
 `docs/PHASES.md` has one `## Phase N: name` heading per phase. Under each: what to build, `Done when:` a check someone can
-see, and `By:` a time in the user's zone. Work out times with a command, not in your head.
+see, and `By:` a time in the user's zone. Work out times with a command, not in your head:
 
-- **Phase 0:** the riskiest outside part (the sponsor's API or the main data source) works end to end, and a hello world
+```
+node -e "const end = new Date('DEADLINE_ISO'); for (const h of [0, 3, 24, 48, 96]) console.log(h + 'h before', new Date(end - h * 36e5).toLocaleString('en-GB', {timeZone: 'USER_ZONE', dateStyle: 'full', timeStyle: 'short'}))"
+```
+
+`DEADLINE_ISO` looks like `2027-03-12T23:59:00-05:00`: the time and zone in the rubric's "Page's words". The `0h before` line must
+match the "When" column. If it doesn't, your offset is wrong.
+
+- **Phase 0:** the riskiest outside part (the sponsor's API or the main data source) works end to end with real data, and a hello world
   is deployed. No feature work before that. [seen: drone-copilot, whose first commit tested the API]
 - **Phase 1:** P0, with its fallback first. Then a phase for P1, and one for P2 if there's time.
-- **Code freeze:** 24 hours before the deadline, or 3 hours for events of 3 days or less. [seen: FirstHour, 3 hours]
+- **Code freeze:** 3 hours before the deadline for events of 3 days or less [seen: FirstHour, LA Hacks 2026], and 24 hours
+  for longer ones [inferred]. If the start isn't stated, use 24 hours and add it to Doubts.
 - **Last phase:** README, video, every required item in `RUBRIC.md`, then submit with time to spare.
-- If the rules say work starts at a set time, no code before it. Reading docs and planning are fine unless the rules say not.
-- If the start isn't stated or the deadline has passed, give times as "hours before the deadline".
+- If the rules say work starts at a set time, begin the file with the line "No code before: <time>", and plan none. Reading docs and planning are fine unless the rules say not.
+- If the deadline has passed, isn't stated or has no time, or the start isn't stated, give times as "hours before the
+  deadline". A deadline that isn't clear goes first in Doubts.
 
 `docs/BOUNTIES.md`, if needed: `| Prize | Requirements | What meets them | Sponsor test | Status |`. Keep dropped prizes
 in the table with status "dropped" and the reason, so nobody picks them up again.

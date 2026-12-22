@@ -1,6 +1,6 @@
 ---
 name: hackathon-rules
-description: Reads a hackathon's rules and saves what they require. Use whenever the user wants hackathon rules read, or asks what a specific hackathon requires, how it is judged or when it is due. If no link, file or text has been shared yet, use this skill first; it says what to ask for. Not for planning the build or checking a finished project.
+description: Reads a hackathon's rules and saves what they require. Use whenever the user wants hackathon rules read, or asks anything about a specific hackathon's requirements, judging or deadline, such as when it is due in their time zone. If no link, file or text has been shared yet, use this skill first; it says what to ask for. Not for planning the build or checking a finished project.
 ---
 
 # Read a hackathon's rules

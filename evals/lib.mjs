@@ -12,6 +12,10 @@ const TIMEOUT_MS = Number(process.env.EVAL_TIMEOUT_MS || 600000);
 
 export const isBuilt = (skill) => fs.existsSync(path.join(ROOT, 'skills', skill, 'SKILL.md'));
 export const tempDir = () => fs.mkdtempSync(path.join(os.tmpdir(), 'judgeready-'));
+// Windows can hold a folder for a moment after its process ends. A leftover temp folder must not stop the evals.
+export function removeTemp(dir) {
+  try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 }); } catch { /* left for the system to clean */ }
+}
 
 // Evals must not depend on one person's settings, so user settings are not loaded and
 // endpoint/model overrides are dropped. The CLI then uses its own Claude login.

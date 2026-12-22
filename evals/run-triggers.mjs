@@ -2,7 +2,7 @@
 // Usage: run-triggers.sh [text]   only runs rows whose prompt or skill contains the text
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, isBuilt, tempDir, runClaude, report } from './lib.mjs';
+import { ROOT, isBuilt, tempDir, removeTemp, runClaude, report } from './lib.mjs';
 
 const only = (process.argv[2] || '').toLowerCase();
 const rows = fs.readFileSync(path.join(ROOT, 'evals/triggers.md'), 'utf8').split(/\r?\n/)
@@ -22,7 +22,7 @@ for (const { prompt, skill } of rows) {
     // An empty folder, so this repo's own CLAUDE.md can't hint at the answer.
     const cwd = tempDir();
     const { skills, error } = await runClaude({ prompt, cwd, maxTurns: 3, stopOnSkill: true });
-    fs.rmSync(cwd, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 });
+    removeTemp(cwd);
     const fired = skills[0] || 'none';
     status = error ? 'ERROR' : fired === skill ? 'PASS' : 'FAIL';
     note = error || `fired ${fired}`;

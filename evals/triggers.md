@@ -10,6 +10,7 @@ Don't use a `|` inside a prompt.
 | read the rules of this hackathon and tell me what we need to submit | hackathon-rules |
 | https://lantern-hacks.example/rules is the hackathon we're entering, what are we judged on? | hackathon-rules |
 | when is this hackathon due in my time zone? | hackathon-rules |
+| what's the submission cutoff for https://lantern-hacks.example/rules, and is a video needed? | hackathon-rules |
 | we just joined this hackathon, start with the rules page: https://lantern-hacks.example/rules | hackathon-rules |
 | plan the build for our hackathon project | hackathon-plan |
 | set up CLAUDE.md for this hackathon project | hackathon-plan |

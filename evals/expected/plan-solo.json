@@ -10,6 +10,8 @@
       "Originality[^\\n]*20 ?%",
       "Presentation[^\\n]*10 ?%",
       "Video cap: 2:00",
+      "- \\**Data[\\s\\S]{0,500}\\bsample\\b",
+      "## Demo script[\\s\\S]*sample[\\s\\S]*## Scope",
       "to measure in phase 1",
       "\\bP0\\b[\\s\\S]*\\bP1\\b",
       "Out of scope[\\s\\S]*game",
@@ -29,6 +31,6 @@
     "must": ["Phase 0", "Done when", "deploy", "freeze[^\\n]*12 Mar|12 Mar[^\\n]*freeze", "6 Mar"],
     "mustNot": ["`(npm|pnpm|yarn|make|pip) "]
   },
-  { "file": "docs/progress.md", "must": ["Done", "Next", "Doubts"] },
+  { "file": "docs/progress.md", "must": ["Done", "Next", "Doubts[\\s\\S]*(sample|stock)"] },
   { "file": "docs/BOUNTIES.md", "absent": true }
 ]
