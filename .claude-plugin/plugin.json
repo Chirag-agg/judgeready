@@ -1,0 +1,8 @@
+{
+  "name": "judgeready",
+  "version": "0.0.1",
+  "description": "Agent skills that take a hackathon project from the rules page to a judge-ready submission.",
+  "author": { "name": "Chirag Aggarwal" },
+  "license": "MIT",
+  "keywords": ["hackathon", "devpost", "ethglobal", "skills", "submission"]
+}
