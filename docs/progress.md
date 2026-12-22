@@ -38,7 +38,7 @@
 - Session 4 (22 Dec 2026): hackathon-judge-path, built but NOT finished. No model has run it yet.
   - Done: plan, trigger prompts, fixture app, expected answers, SKILL.md, try-app, offline and check-judge-path.
   - Validation passes. The evals ran in full with a stand-in for `claude` that writes hand-made results: 2 good ones pass,
-    and 12 of 12 broken ones fail for the right reason (replay looked up by today's date, another input's answer, hidden
+    and 11 of 11 broken ones fail for the right reason (replay looked up by today's date, another input's answer, hidden
     fallback, no label, label always on, needs .env, invented recording, leaked key, Mac/Linux-only command).
   - Added to the plan: try-app.mjs starts the app as a judge would (fresh copy, no key, network blocked, 10 days later).
 
