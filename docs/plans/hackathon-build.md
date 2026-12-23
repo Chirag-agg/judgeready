@@ -1,6 +1,6 @@
 # Plan: hackathon-build, from an empty folder to a judged project
 
-Status: waiting for approval. Asked for by the user on 23 December 2026: "start a project from 0 to 100 and judge it itself".
+Status: shelved on 23 December 2026. The user decided not to add anything: the pack already does more than the README said.
 
 ## The gap
 The seven skills cover the rules, the plan, sponsor setup, the demo path, the last check, the judge and the write-up. Two things are missing:

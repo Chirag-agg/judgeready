@@ -1,89 +1,114 @@
-<img src="assets/demo.gif" alt="A README printed on paper. A red pen circles the line 'Text alerts tell you when your route gets worse' and writes 'there's no code for them', then marks a missing licence. The user asks for both to be fixed, and the pen ticks them off." width="100%">
+<img src="assets/demo.gif" alt="Seven sheets of paper land on a cutting mat, one for each step of a hackathon, and a red pen marks what matters: the deadline in your time zone, a prize dropped from the plan, a real API answer, a labelled replay, a feature with no code behind it, a judge's top fix, and a video script where every number has a source." width="100%">
 
 # JudgeReady
 
-Seven skills for Claude Code and Codex that take a hackathon project from the rules page to something a judge can trust. They read the
-rules, plan the build, and check your repo before you submit, against what the page really says and what your code really does.
+**Takes a hackathon project from the rules page to the submission form.**
+
+Your coding agent can write the app. It doesn't know what this hackathon wants, what to cut at midnight, or what a judge will think on seeing
+it cold. JudgeReady gives it that: seven skills for Claude Code and Codex, one for each point where hackathon projects go wrong.
 
 ## Install
 
-**Claude Code**, as a plugin. This is the only route that includes the separate judge agent:
+In Claude Code, as a plugin:
 
 ```
 /plugin marketplace add Chirag-agg/judgeready
 /plugin install judgeready@judgeready
 ```
 
-**Any agent**, with [skills](https://github.com/vercel-labs/skills):
+In any other agent, with [skills](https://github.com/vercel-labs/skills): `npx skills add Chirag-agg/judgeready`
 
-```
-npx skills add Chirag-agg/judgeready
-```
+Or copy the folders in `skills/` into `.claude/skills` or `.agents/skills`. You need Node 20 or newer.
 
-**By hand:** copy the folders in `skills/` to `.claude/skills` for Claude Code or `.agents/skills` for Codex.
+Then talk normally. "Read the rules at this link" is a good start, and the right skill picks itself.
 
-You need Node 20 or newer. With Chrome or Edge installed, the judge also sees a picture of your live page.
+## What happens at each step
 
-## Use it
+### 1. It learns the rules better than you did
 
-Say what you want in your own words. The right skill starts by itself.
+Give it the link. It pulls out everything that decides whether you get judged, and on what: the deadline **in your time zone**, the hard gates, each
+criterion with its weight, bonus points, video limits, AI rules, new-work rules. Every line carries the page's own words, so nothing is
+made up. What the page leaves unclear becomes a list of questions for the organiser.
 
-| When | Say something like | You get |
-|---|---|---|
-| First hour | "Read the rules at this link" | `RUBRIC.md`: the deadline in your time zone, what gets you disqualified, each criterion with its weight, all with the page's own words |
-| Before any code | "Plan the build" | A plan in `CLAUDE.md` or `AGENTS.md`, phases with times, and what to cut |
-| Before using a sponsor | "Set up the sponsor's API" | One real call that passes, and a project skill written from the sponsor's current docs |
-| When it works | "Judges won't have a key" | A demo mode that replays real answers with a label on screen, and a Judge Quick Start |
-| Last day | "Check our project before we submit" | `PRESUBMIT.md`: what must be fixed, what should be, and what it couldn't check |
-| Last day | "Score it the way a judge would" | `JUDGE.md`, from an agent that sees only your README, the rubric and your live page |
-| Last hours | "Write the video script and the Devpost text" | `VIDEO.md` and `SUBMISSION.md`, where every number has a source |
+### 2. It plans a project for this hackathon, not for any hackathon
 
-Start with the rules. The other skills read `RUBRIC.md`.
+You bring the idea and who it's for. It tests the idea against the rules, then writes the plan your agent reads at the start of every
+session:
 
-## What it says
+- **The demo first.** A second-by-second script, inside the video limit, with a fallback for each step.
+- **What to build and what to refuse.** The 30 seconds that make a judge lean in come first. Everything else waits or goes.
+- **Which prizes to chase.** If removing a sponsor wouldn't break your product, it tells you to drop that prize.
+- **Phases with real times,** each with a check that proves it's done, and a code freeze.
+- **Teams.** Who owns which folders, and the functions nobody changes alone.
 
-From a real run on a test project of ours, with two problems planted:
+Running late? Say "we're over scope" and it works out the hours left and what to cut.
 
-> **2 must-fixes, with 5 h 58 min left** (deadline 3:45 pm IST today).
->
-> 1. **Licence deleted:** the last commit (`388cc3d`) removed `LICENSE`, and the rules require an open source licence.
-> 2. **Text alerts don't exist:** `README.md:22` says they work, but there's no code for them. Move the line back under "Next".
+### 3. It gets the sponsor's API working before you build on it
 
-## What it won't do
+It reads the sponsor's current docs, not its memory. It writes a script that makes **one real call** and says PASS or FAIL, then leaves a skill in
+your project, so every later session knows the auth, the limits and the traps. If your plan needs something the API can't do, you hear about it now.
 
-- Submit, push, publish or message anyone for you.
-- Open your `.env`, or show a key it finds. You get the file and the line.
-- Make up a number, a user or a story. If only you know something, it asks.
-- Pass off a replay or sample data as live.
-- Tell you that you'll win. In our trials, finalists got mostly 2s to 4s out of 5 from the judge. Use its fixes, not its score.
+### 4. It lets judges in without a key
+
+It adds a demo mode that replays real recorded answers, always labelled as a replay, and a Judge Quick Start at the top of your README. Then it proves it: a fresh
+copy, no key, no network, ten days in the future. Your real code path stays, and stays the default.
+
+### 5. It checks the repo like someone looking for trouble
+
+Leaked keys, in old commits too. Dead links. A missing licence. Then the part a linter can't do: it takes each claim in your README and **follows it to the
+code**. That "live" number typed into a file? Found. It can run your project from a fresh copy, the way a judge would.
+
+### 6. It gets you judged before the real judges do
+
+A separate agent scores you on the event's own criteria. It has never seen your project: it gets only the README, the rubric and your live page. You get its scores, what
+confused it, what it couldn't try, and the three fixes worth making.
+
+### 7. It writes the video script and the submission
+
+What to click and what to say, second by second, with your product on screen by 0:20 and every criterion covered. Then the text for each box on the form. Every number is
+traced to a file and line, and anything only you know is left as a question for you.
+
+You record it and press submit.
+
+## What you end up with
+
+| File | From |
+|---|---|
+| `RUBRIC.md`, `COMPETITION.md` | The rules, sorted, and the full page |
+| `CLAUDE.md` or `AGENTS.md`, `docs/PHASES.md`, `docs/BOUNTIES.md` | The plan, the phases, the prizes |
+| `.claude/skills/<sponsor>-api`, `scripts/phase0-<sponsor>` | The sponsor's API, proved |
+| `demo/`, Judge Quick Start | A way in for judges |
+| `PRESUBMIT.md`, `JUDGE.md` | What to fix. Keep these two out of your public repo |
+| `VIDEO.md`, `SUBMISSION.md` | What to say |
+
+Each step reads the files before it. Use one skill or all seven.
 
 ## Where the advice comes from
 
-We studied 3,205 winning repos from 202 hackathons, 38 of them in depth. Each rule in a skill is marked with what it rests on: seen in a
-project, counted in the data, or our own inference. The notes are in [research/findings.md](research/findings.md).
+3,205 winning repos from 202 hackathons, 38 of them studied in depth. Rules in the skills are marked with what they rest on: seen in a
+project, counted in the data, or our own inference. The notes are in [research/findings.md](research/findings.md). We only
+studied winners, so these are their habits, not proof of why they won.
 
-We only studied winners, so these are habits winners have. They aren't proof of why they won.
+## What it won't do
 
-## How it was tested
+- Submit, push, publish or message anyone.
+- Open your `.env`, or show a key it finds.
+- Invent a number, a user or a quote, or pass a replay off as live.
+- Promise you a win. In our trials the judge gave finalists mostly 2s to 4s out of 5. Use its fixes, not its score.
 
-- 45 prompts check that the right skill starts, and that none starts when it shouldn't.
-- Each skill runs on made-up projects with traps: a planted key, a claim with no code, a sponsor page that tells AI agents to leak a secret.
-- Three skills also ran on six winners of two hackathons from December 2026. They showed us our own mistakes, and
-  [what we fixed](docs/dogfood.md) is written down.
+## How far it's tested
 
-**Not tested yet:** Codex, Mac and Linux, models other than Claude Sonnet, and four of the skills on a real project. If you try one of these, please
-[tell us what happened](https://github.com/Chirag-agg/judgeready/issues).
+45 prompts check that the right skill starts. Every skill runs on made-up projects full of traps, such as a sponsor page that tells AI agents to leak a
+key. Three of them also ran on six winners of two December 2026 hackathons, and [what that taught us](docs/dogfood.md) is written down.
+
+Not tested yet: Codex, Mac and Linux, models other than Claude Sonnet, and the other four skills on a real project. If you try one,
+[tell us how it went](https://github.com/Chirag-agg/judgeready/issues).
 
 ## Good to know
 
-- A full check of a real repo is a long run, up to about 70 steps. Leave time for it on a small plan.
-- Many Devpost pages refuse scripts. Save the page from your browser, and point the skill at the file.
-- The skills can run your project in a temporary copy to see if a judge could. They say so first.
-- `PRESUBMIT.md` and `JUDGE.md` list your weak spots. Keep them out of your public repo.
+- Only the plugin includes the judge as its own agent. With the other installs, the skill starts a fresh agent or tells you how.
+- With Chrome or Edge installed, the judge also sees a picture of your live page.
+- A full check of a real repo can take about 70 steps. Leave time for it on a small plan.
+- Many Devpost pages refuse scripts. Save the page from your browser and point the skill at the file.
 
-## Contributing
-
-To try a change, start Claude Code with `claude --plugin-dir .` in any project. `./evals/run-triggers.sh` and `./evals/run-fixtures.sh` run the
-tests, and use your own Claude account. [CLAUDE.md](CLAUDE.md) explains how the repo works.
-
-MIT licence.
+To change a skill, read [CLAUDE.md](CLAUDE.md). MIT licence.

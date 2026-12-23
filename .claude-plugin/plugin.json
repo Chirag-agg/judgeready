@@ -1,7 +1,7 @@
 {
   "name": "judgeready",
   "version": "0.1.0",
-  "description": "Agent skills that take a hackathon project from the rules page to a judge-ready submission.",
+  "description": "Takes a hackathon project from the rules page to the submission form: rubric, plan, sponsor API, judge demo, final check, a fresh judge's score, video script and submission text.",
   "author": {
     "name": "Chirag Aggarwal"
   },

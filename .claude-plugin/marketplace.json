@@ -1,12 +1,14 @@
 {
   "name": "judgeready",
-  "description": "Hackathon skills: from the rules page to a judge-ready submission.",
-  "owner": { "name": "Chirag Aggarwal" },
+  "description": "Takes a hackathon project from the rules page to the submission form: rubric, plan, sponsor API, judge demo, final check, a fresh judge's score, video script and submission text.",
+  "owner": {
+    "name": "Chirag Aggarwal"
+  },
   "plugins": [
     {
       "name": "judgeready",
       "source": "./",
-      "description": "Agent skills that take a hackathon project from the rules page to a judge-ready submission."
+      "description": "Takes a hackathon project from the rules page to the submission form: rubric, plan, sponsor API, judge demo, final check, a fresh judge's score, video script and submission text."
     }
   ]
 }

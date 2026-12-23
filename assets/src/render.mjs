@@ -31,9 +31,9 @@ async function open(file, query, width, height, scale) {
 const shot = async (out) => fs.writeFileSync(out, Buffer.from((await send('Page.captureScreenshot', { format: 'png' })).data, 'base64'));
 
 const [moment, out] = process.argv.slice(2);
-if (moment) { await open('demo.html', `?t=${moment}`, 1280, 640, 1); await shot(out); } else {
+if (moment) { await open('demo.html', moment === 'still' ? '?still' : `?t=${moment}`, 1280, 640, 1); await shot(out); } else {
   await open('icon.html', '', 1024, 1024, 1); await shot(path.join(here, '../icon.png'));
-  await open('demo.html', '?t=5.8&still', 1280, 640, 2); await shot(path.join(here, '../header.png'));
+  await open('demo.html', '?still', 1280, 640, 2); await shot(path.join(here, '../header.png'));
   await open('demo.html', '', 1280, 640, 1);
   const fps = 15, frames = Math.round((await run('DURATION')) * fps);
   for (let i = 0; i < frames; i++) { await run(`draw(${i / fps})`); await shot(path.join(tmp, `f${String(i).padStart(4, '0')}.png`)); }

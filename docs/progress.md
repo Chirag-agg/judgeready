@@ -81,8 +81,8 @@ wasn't ours. The originals are kept outside the repo.)
   fires, and the judge's fallback works without the plugin's agent. New icon, header, GIF and README.
 
 ## Next
-hackathon-build: one skill that goes from an empty folder to a judged project. Plan in docs/plans/hackathon-build.md, waiting for approval. The v0.1.0
-tag waits for the user's answer on this.
+The user looked at the first README and said it undersold the pack: it led with presubmit, one skill of seven. The README, demo and descriptions
+now show the whole journey. hackathon-build was planned and shelved: the user doesn't want anything added.
 
 Session 8, what's left: a stranger reads the README and tries it, the full tests run once more, then tag v0.1.0. Don't push.
 Session 7, part 2: the whole chain on one project of the user's own, such as Quorum.

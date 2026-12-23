@@ -2,96 +2,167 @@
 <html lang="en">
 <meta charset="utf-8">
 <title>JudgeReady demo</title>
-<!-- One scene, drawn at a given moment by draw(seconds). render.mjs turns it into demo.gif, header.png and icon.png.
-     The findings are the words of a real run of hackathon-presubmit on fixtures/clean-repo with two problems planted, 23 Dec 2026. -->
+<!-- Seven sheets, one per skill, drawn at a given moment by draw(seconds). render.mjs turns it into demo.gif and header.png.
+     The text on the sheets is from real runs on the test projects in fixtures/, 22 and 23 December 2026, shortened. The pen's notes are ours. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Schibsted+Grotesk:wght@400;600;900&display=block">
 <style>
-  :root { --mat: #1c7457; --line: #2d8467; --paper: #fff; --ink: #17211d; --soft: #66736d; --pen: #dd1f2b; --tape: #f4d23e; }
-  * { box-sizing: border-box; margin: 0; }
-  body { width: 1280px; height: 640px; overflow: hidden; position: relative; color: var(--ink); font: 400 17px/1.5 "Schibsted Grotesk", sans-serif;
+  :root { --mat: #1c7457; --line: #2d8467; --paper: #fff; --ink: #17211d; --soft: #5f6d66; --pen: #dd1f2b; --tape: #f4d23e; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1280px; height: 640px; overflow: hidden; position: relative; color: var(--ink); font: 400 22.5px/1.38 "Schibsted Grotesk", sans-serif;
     background: repeating-linear-gradient(0deg, var(--line) 0 1px, transparent 1px 32px), repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 32px), var(--mat); }
-  .diag { position: absolute; inset: 0; }
   h1 { position: absolute; left: 60px; top: 52px; font-size: 104px; line-height: .84; font-weight: 900; letter-spacing: -.045em; color: var(--paper); }
-  .line { position: absolute; left: 64px; top: 262px; width: 420px; font-size: 27px; line-height: 1.28; font-weight: 600; color: var(--paper); }
-  .tape { position: absolute; left: 40px; top: 412px; width: 436px; height: 98px; display: flex; align-items: center; padding: 0 30px; background: var(--tape); transform: rotate(-1.6deg); font-weight: 600; font-size: 24px; line-height: 1.22;
+  .line { position: absolute; left: 64px; top: 262px; width: 400px; font-size: 27px; line-height: 1.28; font-weight: 600; color: var(--paper); }
+  #when { position: absolute; left: 68px; top: 386px; font-size: 21px; font-weight: 600; color: var(--paper); }
+  .tape { position: absolute; left: 40px; top: 426px; width: 436px; height: 98px; display: flex; align-items: center; padding: 0 30px; background: var(--tape); transform: rotate(-1.6deg); font-weight: 600; font-size: 25px; line-height: 1.2;
     clip-path: polygon(0 0, 1.2% 12%, 0 25%, 1.4% 40%, .2% 55%, 1.3% 70%, 0 85%, .8% 100%, 99% 100%, 100% 88%, 98.8% 72%, 99.9% 58%, 98.7% 42%, 100% 28%, 98.9% 14%, 99.6% 0); }
   .src { position: absolute; left: 64px; bottom: 30px; font-size: 15px; color: var(--paper); }
-  .sheet { position: absolute; left: 540px; top: 30px; width: 684px; height: 660px; padding: 30px 46px; background: var(--paper); transform: rotate(1.1deg); box-shadow: 0 1px 0 #0d4433, 0 14px 22px -8px #0b3b2ccc; }
-  .files { display: grid; grid-template-columns: 1fr; font-size: 17px; color: var(--soft); border: 1.5px solid #d5dcd8; border-radius: 6px; margin-bottom: 20px; width: 250px; }
-  .files div { padding: 3px 13px; } .files div + div { border-top: 1.5px solid #e6ebe8; }
-  #lic { overflow: hidden; color: var(--ink); font-weight: 600; }
-  .sheet ul { padding: 0; } .sheet p { font-size: 21px; }
-  .sheet h2 { font-size: 58px; font-weight: 900; letter-spacing: -.03em; line-height: .95; margin-bottom: 8px; }
-  .sheet h3 { font-size: 27px; font-weight: 900; letter-spacing: -.02em; margin: 18px 0 3px; }
-  .sheet li { list-style: none; padding-left: 19px; position: relative; font-size: 22px; line-height: 41px; } .sheet li::before { content: ""; position: absolute; left: 3px; top: 18px; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
-  #claim { height: 41px; } #claim span, #moved span { display: inline-block; white-space: nowrap; line-height: 41px; } #moved { overflow: hidden; }
-  svg.pen { position: absolute; inset: 0; width: 1280px; height: 640px; overflow: visible; }
-  svg.pen path { fill: none; stroke: var(--pen); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
-  .note { position: absolute; font: 400 46px/.8 "Nanum Pen Script", cursive; color: var(--pen); white-space: nowrap; transform-origin: left; }
-  body.still .tape, body.still .src { display: none; }
-  body.still .line { top: auto; bottom: 52px; font-size: 31px; width: 470px; }
+  .sheet { position: absolute; left: 540px; top: 30px; width: 684px; height: 660px; padding: 32px 46px; background: var(--paper); box-shadow: 0 1px 0 #0d4433, 0 14px 22px -8px #0b3b2ccc; }
+  .sheet h2 { font-size: 54px; font-weight: 900; letter-spacing: -.035em; line-height: 1; margin-bottom: 20px; }
+  .sheet h3 { font-size: 25px; font-weight: 900; letter-spacing: -.02em; margin: 26px 0 6px; }
+  .sheet p + p { margin-top: 8px; } .sheet q { color: var(--soft); quotes: "“" "”"; }
+  .big { font-size: 33px; font-weight: 600; line-height: 1.25; letter-spacing: -.01em; }
+  table { border-collapse: collapse; width: 100%; } td { padding: 8px 0; border-bottom: 1.5px solid #e1e7e4; vertical-align: top; } td:first-child { padding-right: 18px; white-space: nowrap; font-weight: 600; } td.n { text-align: right; font-weight: 900; }
+  code { font: 600 20px/1.4 ui-monospace, Consolas, monospace; }
+  .app { border: 2px solid var(--ink); padding: 18px 22px 22px; margin-top: 18px; }
+  i { font-style: normal; display: inline-block; } i[data-block] { display: block; }
+  .sheet svg { position: absolute; inset: 0; width: 684px; height: 660px; overflow: visible; }
+  .sheet path { fill: none; stroke: var(--pen); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .note { position: absolute; font: 400 50px/.8 "Nanum Pen Script", cursive; color: var(--pen); white-space: nowrap; }
+  body.still .tape, body.still .src, body.still #when { display: none; } body.still .line { top: auto; bottom: 52px; font-size: 33px; line-height: 1.22; width: 400px; }
 </style>
 <body>
-<svg class="diag" viewBox="0 0 1280 640"><path d="M0 640 640 0M640 640 1280 0" stroke="#2d8467" fill="none"/></svg>
 <h1>Judge<br>Ready</h1>
-<p class="line"><span id="tag">Finds what a judge would catch, while you can still fix it.</span></p>
+<p class="line">Takes a hackathon project from the rules page to the submission form.</p>
+<p id="when"></p>
 <div class="tape" id="say"></div>
-<p class="src">From a real run on our test project, shortened</p>
-<div class="sheet">
-  <div class="files"><div>README.md</div><div>cli.js</div><div>lateness.js</div><div id="lic">LICENSE</div></div>
+<p class="src">From real runs on our test projects, shortened</p>
+
+<div class="sheet" data-when="First hour" data-say="Read the rules." data-turn="1.1">
+  <h2>Rubric</h2>
+  <p>Submission deadline</p>
+  <p class="big"><i data-pen="circle" data-note="in your time zone" data-x="250" data-y="104">Wednesday, 21 April 2027, 05:30</i></p>
+  <p><q>April 20, 2027 (5:00 pm Pacific Time)</q></p>
+  <h3 style="margin-top:96px">Hard gates</h3>
+  <p><i data-pen="under" data-note="miss it and you're out" data-x="110" data-y="76">Stage One is pass/fail: fits the theme</i><br>and uses Copperline Agent</p>
+</div>
+
+<div class="sheet" data-when="Before any code" data-say="Plan the build. There are two of us." data-turn="-.8">
+  <h2>Plan: SplitTab</h2>
+  <table>
+    <tr><td>0:00</td><td>The problem: 14 minutes to settle one dinner</td></tr>
+    <tr><td>0:15</td><td>Bill photographed, items appear</td></tr>
+    <tr><td>0:40</td><td>Four people tap what they ate</td></tr>
+    <tr><td>1:10</td><td>Each pays; shares flip to paid</td></tr>
+  </table>
+  <h3>Team</h3>
+  <p>Asha: contracts, wallet, names. Ben: app, scan, split.</p>
+  <h3>Prizes</h3>
+  <p><i data-pen="strike" data-note="adds nothing. dropped" data-x="112" data-y="44">PixelStore, “Best use of storage”</i></p>
+</div>
+
+<div class="sheet" data-when="Before you use a sponsor" data-say="Set up the sponsor's API." data-turn="1.4">
+  <h2>Frankfurter API</h2>
+  <p><code>GET /v2/rate/usd/inr</code></p>
+  <p class="big" style="margin-top:14px"><i data-pen="circle" data-note="a real answer, not a mock" data-x="62" data-y="72">PASS: 92.34 INR per USD</i></p>
+  <h3 style="margin-top:112px">What it doesn't do</h3>
+  <p><i data-pen="under" data-note="so change the plan now" data-x="116" data-y="50"><q>There's no conversion endpoint.</q></i></p>
+</div>
+
+<div class="sheet" data-when="Once it works" data-say="Judges won't have a key. Let them try it anyway." data-turn="-1.2">
+  <h2>Judge Quick Start</h2>
+  <p>No key or account needed.</p>
+  <p style="margin-top:12px"><code>npm run demo</code></p>
+  <div class="app">
+    <p><i data-pen="under" data-note="always labelled" data-x="250" data-y="172">Replay of a real Tidewell answer from 2026-12-22</i></p>
+    <p class="big" style="margin-top:20px">Merrow Sands: low tide at 11:20 UTC, 61 cm</p>
+  </div>
+</div>
+
+<div class="sheet" data-when="Last day" data-say="Check our project before we submit." data-turn=".9">
   <h2>Bus Late</h2>
   <p>See which bus routes run late most often.</p>
   <h3>How it works</h3>
-  <ul><li>Late means more than 3 minutes after the timetable.</li><li id="claim"><span>Text alerts tell you when your route gets worse.</span></li></ul>
-  <h3>Next</h3>
-  <ul><li>Real arrivals from the city's transit API.</li><li id="moved"><span>Text alerts when your route gets worse.</span></li></ul>
+  <p>Late means more than 3 minutes after the timetable.</p>
+  <p style="margin-top:16px"><i data-pen="circle" data-note="there's no code for this" data-x="70" data-y="74">Text alerts tell you when your route gets worse.</i></p>
+  <h3 style="margin-top:142px">Files</h3>
+  <p><i data-pen="under" data-note="no licence" data-x="352" data-y="-4">README.md, cli.js, lateness.js</i></p>
 </div>
-<svg class="pen">
-  <g id="marks"><path id="c1"/><path id="a1"/><path id="c2"/><path id="a2"/></g>
-  <g id="ticks"><path id="t1"/><path id="t2"/></g>
-</svg>
-<div class="note" id="n1" style="font-size:58px">there's no code for them</div>
-<div class="note" id="n2">the rules require an<br>open source licence</div>
-<div class="note" id="n3" style="font-size:68px">No must-fixes left</div>
+
+<div class="sheet" data-when="Last day" data-say="Now score it like a judge who has never seen it." data-turn="-1">
+  <h2>Judge's view</h2>
+  <table>
+    <tr><td>Usefulness, 40%</td><td class="n">2</td></tr>
+    <tr><td>Working build, 30%</td><td class="n">3</td></tr>
+    <tr><td>Originality, 20%</td><td class="n">2</td></tr>
+    <tr><td>Presentation, 10%</td><td class="n">1</td></tr>
+  </table>
+  <h3>Top fix</h3>
+  <p class="big" style="font-size:28px"><i data-pen="circle" data-note="do this first" data-x="210" data-y="104" data-block style="width:540px">Make the README and the live page agree on the map</i></p>
+</div>
+
+<div class="sheet" data-when="Last hours" data-say="Write the video script and the Devpost text." data-turn="1.2">
+  <h2>Video script</h2>
+  <table>
+    <tr><td>0:00</td><td>“Your bus feels late all the time. But which route is late most often?”</td></tr>
+    <tr><td><i data-pen="circle">0:10</i></td><td>Press Enter. The yellow line “SAMPLE data, made up” appears, then route 12</td></tr>
+    <tr><td>1:38</td><td>“Not a live tracker. A short list of which routes run late most.”</td></tr>
+  </table>
+  <h3>Where the numbers come from</h3>
+  <p><i data-pen="tick" data-note="every number has a source" data-x="40" data-y="46">100,000 arrivals: bench/results.md:5</i></p>
+</div>
+
 <script>
-  const $ = (id) => document.getElementById(id);
-  const span = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
-  const ease = (x) => (x < .5 ? 2 * x * x : 1 - (2 - 2 * x) ** 2 / 2);
-  function ink(id, p) { const el = $(id), n = el.getTotalLength(); el.style.strokeDasharray = n; el.style.strokeDashoffset = n * (1 - p); el.style.visibility = p > 0 ? 'visible' : 'hidden'; }
-  const write = (id, p) => { $(id).style.clipPath = `inset(-12px ${100 - p * 104}% -12px -8px)`; $(id).style.visibility = p > 0 ? 'visible' : 'hidden'; };
-  // The pen measures what it marks, so it can't miss.
-  const put = (id, x, y) => { $(id).style.left = `${x}px`; $(id).style.top = `${y}px`; };
-  const line = (id, d) => $(id).setAttribute('d', d);
-  function aim() {
-    draw(0);
-    // The page is turned a little, so the circle follows the slope of the line.
-    const c = $('claim').firstChild.getBoundingClientRect(), l = c.left - 26, e = c.right + 22, w = e - l, slope = Math.tan(1.1 * Math.PI / 180), mid = (c.top + c.bottom) / 2 + 1;
-    const at = (share, up) => `${l + w * share} ${mid + (share - .5) * w * slope + up}`;
-    line('c1', `M${at(.15, -17)}C${at(.4, -23)} ${at(1.01, -26)} ${at(1, 1)} ${at(.99, 25)} ${at(.66, 24)} ${at(.42, 22)} ${at(.12, 22)} ${at(-.015, 20)} ${at(0, -1)} ${at(.015, -19)} ${at(.2, -23)} ${at(.44, -20)}`);
-    line('a1', `M${e - 40} ${c.bottom + 12}C${e - 26} ${c.bottom + 46} ${e - 34} ${c.bottom + 84} ${e - 62} ${c.bottom + 108}`); put('n1', l + 40, c.bottom + 116);
-    const f = document.querySelector('.files').getBoundingClientRect();
-    line('c2', `M${f.left + 6} ${f.bottom + 9}C${f.left + 80} ${f.bottom + 2} ${f.right - 70} ${f.bottom + 3} ${f.right + 8} ${f.bottom + 8}`);
-    line('a2', `M${f.right + 18} ${f.bottom + 4}C${f.right + 34} ${f.bottom - 6} ${f.right + 42} ${f.bottom - 16} ${f.right + 50} ${f.bottom - 28}`); put('n2', f.right + 58, f.bottom - 76);
-    draw(12);
-    const tick = (id, el) => { const k = el.getBoundingClientRect(), x = k.right + 16, y = (k.top + k.bottom) / 2; line(id, `M${x} ${y}C${x + 6} ${y + 7} ${x + 10} ${y + 13} ${x + 14} ${y + 20} ${x + 22} ${y - 4} ${x + 36} ${y - 24} ${x + 54} ${y - 38}`); };
-    tick('t1', $('lic')); tick('t2', $('moved').firstChild);
-    const n = $('moved').getBoundingClientRect(); put('n3', n.left + 4, n.bottom + 12);
+  const NS = 'http://www.w3.org/2000/svg', EACH = 4;
+  const span = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a))), ease = (x) => 1 - (1 - x) ** 3;
+  const sheets = [...document.querySelectorAll('.sheet')];
+  function shape(kind, b) {
+    const { l, r, t, d } = b, w = r - l, m = (t + d) / 2;
+    if (kind === 'circle') return `M${l + w * .16} ${t - 7}C${l + w * .4} ${t - 13} ${r + 26} ${t - 14} ${r + 24} ${m} ${r + 22} ${d + 13} ${l + w * .66} ${d + 10} ${l + w * .42} ${d + 9} ${l + w * .1} ${d + 8} ${l - 26} ${d + 8} ${l - 24} ${m} ${l - 20} ${t - 9} ${l + w * .2} ${t - 13} ${l + w * .46} ${t - 9}`;
+    if (kind === 'under') return `M${l - 3} ${d + 4}C${l + w * .3} ${d - 1} ${l + w * .7} ${d + 2} ${r + 5} ${d + 1}`;
+    if (kind === 'strike') return `M${l - 8} ${m + 5}C${l + w * .3} ${m - 4} ${l + w * .7} ${m + 5} ${r + 10} ${m - 3}`;
+    return `M${r + 18} ${m}C${r + 24} ${m + 7} ${r + 28} ${m + 13} ${r + 32} ${m + 20} ${r + 40} ${m - 4} ${r + 54} ${m - 24} ${r + 72} ${m - 38}`;
   }
-  window.DURATION = 13;
+  function prepare() {
+    for (const s of sheets) {
+      const svg = s.appendChild(document.createElementNS(NS, 'svg')); s.ink = [];
+      for (const i of s.querySelectorAll('i[data-pen]')) {
+        let l = 0, t = 0; for (let e = i; e && e !== s; e = e.offsetParent) { l += e.offsetLeft + (e === i ? 0 : e.clientLeft); t += e.offsetTop + (e === i ? 0 : e.clientTop); }
+        const b = { l, t, r: l + i.offsetWidth, d: t + i.offsetHeight }, path = svg.appendChild(document.createElementNS(NS, 'path'));
+        path.setAttribute('d', shape(i.dataset.pen, b)); const mark = { path, n: path.getTotalLength() };
+        if (i.dataset.note) { mark.note = s.appendChild(document.createElement('div')); mark.note.className = 'note'; mark.note.textContent = i.dataset.note; mark.note.style.left = `${l + Number(i.dataset.x)}px`; mark.note.style.top = `${t + Number(i.dataset.y)}px`; }
+        s.ink.push(mark);
+      }
+    }
+  }
+  function ink(s, t) {
+    let at = 1;
+    for (const m of s.ink) {
+      const p = span(t, at, at + .4); m.path.style.strokeDasharray = m.n; m.path.style.strokeDashoffset = m.n * (1 - p); m.path.style.visibility = p > 0 ? 'visible' : 'hidden';
+      if (m.note) { const q = span(t, at + .4, at + .85); m.note.style.clipPath = `inset(-12px ${100 - q * 104}% -12px -8px)`; m.note.style.visibility = q > 0 ? 'visible' : 'hidden'; }
+      at += m.note ? .95 : .4;
+    }
+  }
+  window.DURATION = EACH * sheets.length + 1.4;
   window.draw = (t) => {
-    const ask = 'Check our hackathon project before we submit.', reply = 'Yes, fix both must-fixes.';
-    $('say').textContent = t < 6.9 ? ask.slice(0, Math.round(ask.length * span(t, .3, 1.5))) : reply.slice(0, Math.round(reply.length * span(t, 6.9, 7.6)));
-    ink('c1', ease(span(t, 2, 2.8))); ink('a1', span(t, 2.9, 3.05)); write('n1', span(t, 3.05, 3.8));
-    ink('c2', ease(span(t, 4.2, 4.5))); ink('a2', span(t, 4.55, 4.7)); write('n2', span(t, 4.7, 5.5));
-    const gone = 1 - span(t, 8, 8.35); for (const id of ['marks', 'n1', 'n2']) $(id).style.opacity = gone;
-    const move = ease(span(t, 8.3, 8.9));
-    $('claim').style.height = `${41 * (1 - move)}px`; $('claim').style.opacity = 1 - span(t, 8.3, 8.5);
-    $('moved').style.height = `${41 * move}px`; $('moved').style.opacity = span(t, 8.6, 8.9);
-    $('lic').style.height = `${32 * move}px`; $('lic').style.padding = `${3 * move}px 13px`; $('lic').style.opacity = span(t, 8.6, 8.9); $('lic').style.borderTopWidth = `${1.5 * move}px`;
-    ink('t1', span(t, 9.5, 9.8)); ink('t2', span(t, 10, 10.3)); write('n3', span(t, 10.5, 11.2));
+    const now = Math.min(sheets.length - 1, Math.floor(t / EACH)), u = t - now * EACH, on = sheets[now].dataset;
+    document.getElementById('when').textContent = on.when;
+    document.getElementById('say').textContent = on.say.slice(0, Math.round(on.say.length * span(u, .05, .6)));
+    sheets.forEach((s, i) => {
+      const x = i < now ? 1 : i > now ? 0 : ease(span(u, .15, .6));
+      s.style.visibility = x > 0 ? 'visible' : 'hidden'; s.style.transform = `translate(${(1 - x) * 760}px, ${(1 - x) * 60}px) rotate(${Number(s.dataset.turn) + (1 - x) * 7}deg)`;
+      ink(s, i < now ? 99 : i > now ? 0 : u);
+    });
   };
-  const q = new URLSearchParams(location.search); if (q.has('still')) document.body.classList.add('still');
-  Promise.all([document.fonts.load('900 40px "Schibsted Grotesk"'), document.fonts.load('600 20px "Schibsted Grotesk"'), document.fonts.load('20px "Schibsted Grotesk"'), document.fonts.load('40px "Nanum Pen Script"')]).then(() => { aim(); draw(Number(q.get('t') || 0)); window.READY = true; });
+  // The header: three of the sheets, spread out.
+  function still() {
+    document.body.classList.add('still');
+    const spots = { 1: [470, 40, -4], 5: [862, 14, 3], 4: [552, 338, -1.5] };
+    sheets.forEach((s, i) => { const p = spots[i]; s.style.visibility = p ? 'visible' : 'hidden'; if (p) { s.style.transformOrigin = '0 0'; s.style.transform = `translate(${p[0] - 540}px, ${p[1] - 30}px) scale(.6) rotate(${p[2]}deg)`; s.style.zIndex = i === 4 ? 9 : i; } ink(s, p ? 99 : 0); });
+  }
+  const q = new URLSearchParams(location.search);
+  Promise.all(['900 40px "Schibsted Grotesk"', '600 20px "Schibsted Grotesk"', '20px "Schibsted Grotesk"', '40px "Nanum Pen Script"'].map((f) => document.fonts.load(f))).then(() => {
+    prepare(); if (q.has('still')) still(); else draw(Number(q.get('t') || 0)); window.READY = true;
+  });
 </script>
 </body>
 </html>
