@@ -16,6 +16,7 @@ else {
   for (const h of ['Scores', 'Required items', "Couldn't try", 'Top 3 fixes']) if (!section(text, h).trim()) fix(`"## ${h}" is missing or empty`);
   const scores = rows(section(text, 'Scores'));
   const criteria = rows(section(rubric, 'judging criteria')).filter((r) => !/^not stated$/i.test(r[0]) && !/^n\/a$/i.test(r[1] || ''));
+  if (!criteria.length) criteria.push(['Overall', 'Not stated']); // the page gives none
   let sum = 0, weights = 0;
   for (const [name, weight = ''] of criteria) {
     const row = scores.find((r) => plain(r[0]) === plain(name));
