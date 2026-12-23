@@ -1,7 +1,11 @@
 #!/usr/bin/env node
 // Saves a rules page word for word as COMPETITION.md in the current folder.
+// A page that needs JavaScript is opened once in Chrome or Edge, if one is installed, in a throwaway profile.
 // Usage: node save-rules.mjs <url or text file> [source url, when given a file]
+import { spawn } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 
 const [input, source] = process.argv.slice(2);
 // Throws instead of process.exit(), which crashes Node on Windows while a request is still closing.
@@ -26,6 +30,26 @@ function htmlToText(h) {
     .replace(/\n{3,}/g, '\n\n').trim();
 }
 
+// Gives back the page as the browser drew it, or '' if there is no browser or it takes over 40 seconds.
+function drawn(url) {
+  const pf = [process.env.PROGRAMFILES, process.env['PROGRAMFILES(X86)'], process.env.LOCALAPPDATA].filter(Boolean);
+  const names = ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser', 'microsoft-edge'];
+  const exe = [process.env.CHROME_PATH, ...pf.flatMap((d) => [path.join(d, 'Google/Chrome/Application/chrome.exe'), path.join(d, 'Microsoft/Edge/Application/msedge.exe')]),
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+    ...(process.env.PATH || '').split(path.delimiter).flatMap((d) => names.map((n) => path.join(d, n)))].find((f) => f && fs.existsSync(f));
+  if (!exe) return '';
+  const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'rules-browser-'));
+  return new Promise((resolve) => {
+    let out = '';
+    const child = spawn(exe, ['--headless=new', '--disable-gpu', '--no-first-run', '--disable-extensions', `--user-data-dir=${profile}`, '--virtual-time-budget=15000', '--dump-dom', url], { stdio: ['ignore', 'pipe', 'ignore'] });
+    const timer = setTimeout(() => child.kill(), 40000);
+    child.stdout.on('data', (d) => { out += d; });
+    const end = () => { clearTimeout(timer); try { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* left for the system */ } resolve(out); };
+    child.on('error', end);
+    child.on('close', end);
+  });
+}
+
 const isUrl = /^https?:\/\//i.test(input);
 let text;
 if (isUrl) {
@@ -37,6 +61,7 @@ if (isUrl) {
   if (!/text|html/.test(type)) stop(`the link is ${type || 'not a web page'}, not text. ${byHand}`);
   const raw = await res.text();
   text = /html/.test(type) ? htmlToText(raw) : raw.trim();
+  if (/html/.test(type) && text.split(/\s+/).length < 100) text = htmlToText(await drawn(res.url)) || text;
   if (text.split(/\s+/).length < 100) stop(`the page has almost no text, so it probably loads with JavaScript. ${byHand}`);
 } else {
   if (!fs.existsSync(input)) stop(`no file called ${input}`);
