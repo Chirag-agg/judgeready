@@ -57,7 +57,15 @@ export function checkRubric(rubric, page) {
     }
   }
   const strong = /\b(must|do not|don['’]t|cannot|can['’]t|won['’]t|will not|required|disqualif\w*|reject\w*|not (allowed|eligible|accepted|permitted)|only)\b/i;
-  const uncovered = page.split(/\r?\n/).filter((l) => strong.test(l)).map((l) => [l.trim(), normalise(l)])
+  // A "don't" list often has no strong word in its items, only in the line above it or as a sign in front.
+  const warns = /\b(send\w* .*back|sent back|avoid|mistakes?|don['’]t|do not|never|not allowed|banned|disqualif\w*|reject\w*)\b.*:\s*$/i;
+  let listed = false;
+  const matters = page.split(/\r?\n/).filter((l) => {
+    const item = /^\s*([-*•]|\d+[.)]|🚫|❌|⛔|🚨|✗|✖)\s*\S/u.test(l);
+    if (warns.test(l)) listed = true; else if (l.trim() && !item) listed = false;
+    return strong.test(l) || /^\s*[-*•]?\s*(🚫|❌|⛔|🚨|✗|✖)/u.test(l) || (listed && item);
+  });
+  const uncovered = matters.map((l) => [l.trim(), normalise(l)])
     .filter(([, n]) => !quotes.some((q) => n.includes(q) || q.includes(n))).map(([l]) => l);
   return { checked, problems, uncovered };
 }

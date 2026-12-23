@@ -137,7 +137,8 @@ Rules for filling it in:
   If a gate is also something to hand in, such as a video or a live URL, list it in both tables.
 - **Judging extras:** put a tie-break rule in the criteria table as "Tie-break" with weight "n/a". Put a sponsor prize's own
   criteria under prizes, not with the main criteria. Put a live pitch or demo slot under required items.
-- **Unclear:** contradictions and gaps that would change what the team builds. Write "None" if there are none.
+- **Unclear:** contradictions and gaps that would change what the team builds. Write "None" if there are none. A rule never lives only here:
+  if you don't know how strict it is, give it its own row with its quote, and ask here how strict it is.
 
 ## 5. Check it
 
