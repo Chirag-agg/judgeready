@@ -74,6 +74,8 @@
   - presubmit-broken, presubmit-clean and judge-fresh pass once each after the changes. Triggers weren't rerun: no description changed.
 
 ## Next
+Session 8: README, icon, GIF, install tests. Plan in docs/plans/readme.md, waiting for approval. The user chose this before part 2 below.
+
 Session 7, part 2: the whole chain (rules, plan, presubmit, judge, story) on one project of the user's own, such as Quorum. Its outputs
 go in examples/. Then session 8: README, GIF, icon and install tests.
 
