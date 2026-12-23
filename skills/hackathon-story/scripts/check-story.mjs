@@ -50,7 +50,7 @@ else {
   const limit = cap.match(/^\d+:\d\d/)?.[0];
   if (limit && last > secs(limit) - 5) fix(`the script ends at ${Math.floor(last / 60)}:${String(last % 60).padStart(2, '0')}. Leave at least 5 seconds before the ${limit} cap`);
   for (const c of criteria) if (!seen.some((s) => s.includes(plain(c)))) fix(`no row in VIDEO.md proves "${c}"`);
-  const voice = /voice[- ]?over/i;
+  const voice = /voice[- ]?over|text[- ]to[- ]speech|\btts\b|\bAI[- ]voices?\b/i;
   if (voice.test(rubric) && !voice.test(line('Video rules'))) fix('RUBRIC.md has a voiceover rule that "Video rules" leaves out');
 }
 

@@ -64,7 +64,7 @@ else {
   const cap = demo.match(/^Video cap: (.+)$/m)?.[1];
   if (!/^(\d+:\d\d|not stated)/.test(cap || '')) fix('"Demo script" needs a line that starts "Video cap: 4:00" (the page\'s limit as m:ss) or "Video cap: not stated"');
   if (!/^Video rules: \S/m.test(demo)) fix('"Demo script" needs a "Video rules:" line');
-  const voice = /voice[- ]?over|text[- ]to[- ]speech|\btts\b/i;
+  const voice = /voice[- ]?over|text[- ]to[- ]speech|\btts\b|\bAI[- ]voices?\b/i;
   if (voice.test(rubric) && !voice.test(demo)) fix('RUBRIC.md has a voiceover rule that "Video rules" leaves out');
   const times = rows(demo).flatMap((r) => r[0].match(/\d+:\d\d/g) || []).map(secs);
   if (!times.length) fix('the demo script needs times such as 0:20 in its first column');
