@@ -76,11 +76,13 @@ wasn't ours. The originals are kept outside the repo.)
     The judge now gets a picture of the live page. New quick test without a model: `node evals/test-presubmit-script.mjs` (12 of 12).
   - presubmit-broken, presubmit-clean and judge-fresh pass once each after the changes. Triggers weren't rerun: no description changed.
 
-## Next
-Session 8: README, icon, GIF, install tests. Plan in docs/plans/readme.md, waiting for approval. The user chose this before part 2 below.
+- Session 8 (23 Dec 2026), in progress: history cleaned (old rules pages, personal email and names next to mistakes are out; a backup is kept
+  outside the repo). Four invented rules pages pass. All three install routes deliver seven skills in clean folders, one installed skill
+  fires, and the judge's fallback works without the plugin's agent. New icon, header, GIF and README.
 
-Session 7, part 2: the whole chain (rules, plan, presubmit, judge, story) on one project of the user's own, such as Quorum. Its outputs
-go in examples/. Then session 8: README, GIF, icon and install tests.
+## Next
+Session 8, what's left: a stranger reads the README and tries it, the full tests run once more, then tag v0.1.0. Don't push.
+Session 7, part 2: the whole chain on one project of the user's own, such as Quorum.
 
 ## Open doubts
 - hackathon-rules has only been run with Sonnet, on this Windows machine, on saved files. Pasted text, a live link end to

@@ -45,6 +45,10 @@ Story, about 25 seconds: ask for a check, presubmit finds two problems, they're 
 - Recorded with VHS in Docker, since VHS isn't installed here. The tape file is kept, so anyone can remake it.
 - Checked frame by frame for names, paths and account details.
 
+**Changed on 23 December:** the user rejected the first look (a navy icon and a terminal recording). After studying ten well-designed sites, the
+pictures became one scene: a README printed on a cutting mat, marked with a judge's red pen. It uses the words of the real run. Source and
+renderer are in assets/src/, so VHS and Docker aren't needed.
+
 ## 5. Install tests, each in a clean folder
 | Route | How it's proved |
 |---|---|

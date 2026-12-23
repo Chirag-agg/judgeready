@@ -1,8 +1,19 @@
 {
   "name": "judgeready",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Agent skills that take a hackathon project from the rules page to a judge-ready submission.",
-  "author": { "name": "Chirag Aggarwal" },
+  "author": {
+    "name": "Chirag Aggarwal"
+  },
   "license": "MIT",
-  "keywords": ["hackathon", "devpost", "ethglobal", "skills", "submission"]
+  "keywords": [
+    "hackathon",
+    "devpost",
+    "ethglobal",
+    "skills",
+    "submission"
+  ],
+  "homepage": "https://github.com/Chirag-agg/judgeready",
+  "repository": "https://github.com/Chirag-agg/judgeready",
+  "icon": "./assets/icon.png"
 }
