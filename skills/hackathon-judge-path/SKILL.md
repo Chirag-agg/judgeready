@@ -68,6 +68,9 @@ If the user already said to go ahead, show the table and carry on.
 - **If the call fails or has never worked, there is nothing to replay.** Don't write a recording by hand, not even from the docs'
   example. Tell the user why it failed, and use sample data if they agree.
 
+**Never make up a measurement.** Latency, speed, accuracy, cost and counts of real use stay blank in sample mode, everywhere they show:
+cards, charts, logs and timelines. Search the screen for units such as ms, % and "per second" before you call it done.
+
 Sample data goes in `demo/seed/`, with the word SAMPLE inside the data itself, such as a `"note": "SAMPLE, made up for the demo"` field.
 
 ## 5. Add demo mode
@@ -161,5 +164,5 @@ rules ask for a live link and there isn't one, put that first.
 - [ ] The Quick Start command was run word for word from a fresh copy, with no key and no network
 - [ ] The label is on every demo page, and never in normal mode
 - [ ] Normal mode still calls the real service, and shows an error when it fails
-- [ ] Every recording came from a real call
+- [ ] Every recording came from a real call, and sample mode shows no measurement anywhere
 - [ ] The check finds no problems
