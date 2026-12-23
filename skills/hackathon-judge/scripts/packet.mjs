@@ -32,8 +32,8 @@ for (const p of new Set(pictures)) {
 
 // The live link: the one given, or the first one on a README line that says live, demo or try. Badges are pictures, not links to
 // the app, and a localhost address only counts when there's nothing else.
-const links = text.replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1').split('\n').filter((l) => /\b(live|demo|try it|app|website|playground)\b/i.test(l)).flatMap((l) => l.match(/https?:\/\/[^\s<>"'`)\]]+/g) || [])
-  .map((u) => u.replace(/[.,;:!?*]+$/, '')).filter((u) => !/youtu\.?be|vimeo|loom\.com|\/\/(www\.)?github\.com|devpost\.com|shields\.io|badge/.test(u));
+const links = text.replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/<img\b[^>]*>/gi, ' ').split('\n').filter((l) => /\b(live|demo|try it|app|website|playground)\b/i.test(l)).flatMap((l) => l.match(/https?:\/\/[^\s<>"'`)\]]+/g) || [])
+  .map((u) => u.replace(/[.,;:!?*]+$/, '')).filter((u) => !/youtu\.?be|vimeo|loom\.com|\/\/(www\.)?github\.com|devpost\.com|shields\.io|badge|pypi\.org|npmjs\.com|githubusercontent|\.(png|jpe?g|gif|webp|svg|webm|mp4)([?#]|$)/i.test(u));
 const url = process.argv[2] || links.find((u) => !/\/\/(localhost|127\.|0\.0\.0\.0)/.test(u)) || links[0];
 const visible = (html) => html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|head|noscript)\b[\s\S]*?<\/\1>/gi, '')
   .replace(/<\/(p|div|h\d|li|tr|section|button|a|td|th)>/gi, '\n').replace(/<(img|canvas|svg|video|iframe|map)\b[^>]*>/gi, ' [$1] ').replace(/<(input|select|button|textarea)\b[^>]*>/gi, ' [$1] ')
