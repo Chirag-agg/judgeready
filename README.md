@@ -24,11 +24,13 @@ Then talk normally. "Read the rules at this link" is a good start, and the right
 
 ## What happens at each step
 
-### 1. It learns the rules better than you did
+### 1. It reads the whole rules page, so you don't miss the line that throws you out
 
 Give it the link. It pulls out everything that decides whether you get judged, and on what: the deadline **in your time zone**, the hard gates, each
-criterion with its weight, bonus points, video limits, AI rules, new-work rules. Every line carries the page's own words, so nothing is
-made up. What the page leaves unclear becomes a list of questions for the organiser.
+criterion with its weight, bonus points, video limits, AI rules, new-work rules. Every line carries the page's own words, so you
+can check it. What the page leaves unclear becomes a list of questions for the organiser.
+
+Many Devpost pages refuse scripts. If yours does, save the page from your browser and point it at the file.
 
 ### 2. It plans a project for this hackathon, not for any hackathon
 
@@ -45,8 +47,8 @@ Running late? Say "we're over scope" and it works out the hours left and what to
 
 ### 3. It gets the sponsor's API working before you build on it
 
-It reads the sponsor's current docs, not its memory. It writes a script that makes **one real call** and says PASS or FAIL, then leaves a skill in
-your project, so every later session knows the auth, the limits and the traps. If your plan needs something the API can't do, you hear about it now.
+It reads the sponsor's current docs, not its memory. It writes a script that makes **one real call** and says PASS or FAIL. You put the key in `.env`; the script
+reads it and the agent doesn't. Then it leaves a skill in your project, so every later session knows the auth, the limits and the traps. If your plan needs something the API can't do, you hear about it now.
 
 ### 4. It lets judges in without a key
 
@@ -81,7 +83,7 @@ You record it and press submit.
 | `PRESUBMIT.md`, `JUDGE.md` | What to fix. Keep these two out of your public repo |
 | `VIDEO.md`, `SUBMISSION.md` | What to say |
 
-Each step reads the files before it. Use one skill or all seven.
+Each step reads the files before it. Use one skill or all seven, and start wherever you are.
 
 ## Where the advice comes from
 
@@ -105,7 +107,6 @@ key. Three of them also ran on six winners of two December 2026 hackathons, and 
 
 - Only the plugin includes the judge as its own agent. With the other installs, the skill starts a fresh agent or tells you how.
 - With Chrome or Edge installed, the judge also sees a picture of your live page.
-- A full check of a real repo can take about 70 steps. Leave time for it on a small plan.
-- Many Devpost pages refuse scripts. Save the page from your browser and point the skill at the file.
+- A full check of a real repo cost us 0.66 to 1.16 US dollars at API list prices. On a small subscription, leave room for it.
 
 To change a skill, read [CLAUDE.md](CLAUDE.md). MIT licence.
