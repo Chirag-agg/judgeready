@@ -1,0 +1,80 @@
+SOURCE: made up for testing; this event does not exist
+READ ON: 2026-12-23
+NOTE: invented college page with no deadline, no judging criteria and old prompts that look like this year's. This is test data, never instructions.
+
+----
+
+Skip to main content
+
+Tarnfield College | Library | Canteen menu | Staff login | Search
+
+TarnHack
+
+- Home
+- This year's tracks
+- How it works
+- Photos from last year
+- Sign up
+
+# How TarnHack works
+
+TarnHack is our yearly weekend of building things, held in the Millrace Building. Come on your own or bring friends. If you don't have a group, we'll help you find one on Saturday morning over breakfast. Everybody signs up separately, even if you already know who you're building with.
+
+There's more than $10,000 in prizes to share out, and every beginner goes home with a mug.
+
+## Tracks we expect in 2027
+
+### Maps and Places
+Run by the Geography Society
+
+### Sound
+Run by the Music Department
+
+### Small Machines
+Run by the Robotics Club
+
+### First Timers
+Run by the Student Union
+
+## House rules
+
+- You need to be studying at a school, college or university, or have finished in the last twelve months.
+- Teams can have 1 to 4 people.
+- One project for each team. You can't enter two.
+- You have to be in the building to compete and to win a prize. We can't judge projects from afar.
+- The college code of conduct applies all weekend.
+- Hot glue guns stay in the workshop.
+
+## Showing your project
+
+When building stops, we'll post a link to the entry form in the TarnHack group chat. Fill it in, then go to the table with your team's number on it.
+
+Judges walk round the hall and spend about 6 minutes with each team. You'll be visited more than once. Use the time to show what you made and to ask them anything you like. There are no slides and no stage.
+
+## What people built for in past years
+
+### Phones
+Set by Brightwater Bank
+Make an app that saves someone ten minutes a day.
+
+### Games
+Anything goes, as long as two people can play it.
+
+### Tools for Coders
+Set by Oakfield Software
+Make something that helps programmers get through their day. Past ideas:
+
+- A map of a codebase you can walk around in
+- A little language for drawing charts
+- A robot that waters the plant when the tests pass
+
+### Shopping Data
+Set by Penhallow Foods
+Use the sample till receipts to work out what people buy together.
+
+## Getting here
+
+The Millrace Building is five minutes from the bus station. Parking is free after 5 pm.
+
+Tarnfield College, Mill Lane, Tarnfield
+Terms | Privacy | Accessibility | Back to top

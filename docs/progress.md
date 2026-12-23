@@ -1,6 +1,9 @@
 # Progress
 
 ## Done
+(Up to session 7 the rules tests used three real rules pages. They were replaced with invented ones before publishing, since the text
+wasn't ours. The originals are kept outside the repo.)
+
 - Session 0 (22 Dec 2026): plugin and marketplace files, folder tree, licence, build phases, both eval scripts.
   - Validation passes for marketplace.json and plugin.json (one expected warning, see CLAUDE.md gotchas).
   - Real repo: trigger evals 2 passed, 6 skipped (skills not built). Fixture runs: 4 skipped.

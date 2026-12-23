@@ -1,6 +1,6 @@
 # Plan: README, icon, GIF, install tests and v0.1.0 (Session 8)
 
-Status: waiting for approval.
+Status: approved 23 Dec 2026, with all four recommendations.
 
 ## Goal
 Someone finds the repo, understands it in 30 seconds, installs it and gets a useful result. Nothing in the README is untrue.

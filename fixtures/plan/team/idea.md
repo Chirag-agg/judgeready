@@ -9,7 +9,7 @@ average.
 **The wow:** a photo of a bill turns into four paid shares in under a minute, live.
 
 **Who's building:** two of us. Asha does the contracts and wallet side. Ben does the app and the bill scanning.
-We're entering the Classic "From Scratch" track.
+We're entering the Fresh Start track.
 
 **Prizes we're looking at** (made-up partners, for this test):
 - NameLayer, "Best use of names": the page says "names must be resolved in the app, not hard-coded".

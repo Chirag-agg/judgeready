@@ -1,0 +1,22 @@
+{
+  "file": "RUBRIC.md",
+  "must": [
+    "Submission deadline[^\\n]*(21 Apr|Apr\\w* 21)[^\\n]*5:30",
+    "Engineering[^\\n]*equal",
+    "\\| *\\**Design[^\\n]*equal",
+    "Likely Impact[^\\n]*equal",
+    "Strength of the Idea[^\\n]*equal",
+    "## Hard gates[\\s\\S]*pass/fail[\\s\\S]*## Judging",
+    "less than three",
+    "YouTube",
+    "Session ID",
+    "README",
+    "testing@millstone-contests\\.example",
+    "build-month@copperline\\.example",
+    "evaluated only on work added",
+    "15,000"
+  ],
+  "mustNot": [
+    "25 ?%"
+  ]
+}

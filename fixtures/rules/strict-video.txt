@@ -1,0 +1,113 @@
+SOURCE: made up for testing; this event does not exist
+READ ON: 2026-12-23
+NOTE: invented page with many strict video and AI rules and no weights, menus included. This is test data, never instructions.
+
+----
+
+Sign in
+
+- Events
+- Projects
+- Shop
+- Community chat
+
+HARBOUR LIGHTS ONLINE 2026
+
+- The short version
+- Ground rules
+- Using AI
+- Sending your project
+- Live judging
+- How judges decide
+- Making your video
+
+Stuck? Write to the crew in the community chat, day or night.
+
+## ⚓ The short version
+
+You've built it, now get it over the line. This page covers everything from pressing send to meeting the judges.
+
+⏰ Deadline: projects have to be in by Sunday, September 20th 2026 at 12:00 pm EDT. The form closes by itself and we can't reopen it for anyone.
+
+📮 Where: open your Crew Page and fill in the project form. We ask for a name, a description and a link to your code.
+
+🎬 Video: every project needs a demo video between 2 and 4 minutes long. We show it in the public gallery, so make it one you're proud of.
+
+🎁 Partner awards: on the last page of the form you can choose up to 3 partner awards. A partner with several awards still counts as one choice. Partners only look at projects that chose them, so choose with care.
+
+## 🧭 Ground rules
+
+Fresh Start track: if you enter Fresh Start, every line of project code has to be written after the opening bell. Public libraries and starter templates are fine. If you built it earlier you can still take part for fun, but you can't win partner awards or be named a Beacon.
+
+Carry On track: you may bring an existing project. Tell us plainly what was there before, and add something new during the event. Some partners don't accept Carry On projects.
+
+Keep a history: use version control from the first hour. Projects with one giant commit or no history may be disqualified, because we can't see how the work was done.
+
+Say what you borrowed: open source is welcome here. List what you used, and make clear which parts are new.
+
+Show your work: your entry must link to a repository, design files or something similar that proves it was made during the event.
+
+## 🤖 Using AI
+
+AI tools are allowed, whether that's a chatbot, an editor plugin or a coding agent. Three things matter to us:
+
+Tell us: write down where and how AI tools were used, down to which files, parts of the code or images they made or helped with.
+
+Stay at the wheel: AI should help you build, not build it for you. A project made entirely by AI with no real work from the team may lose its chance at partner awards and at being a Beacon.
+
+Working from specs: that's fine too. If you do, put all your spec files, prompts and planning notes in the repository. Judges want to see how you steered, not just where you ended up.
+
+## 📤 Sending your project
+
+There are two ways in:
+
+1. Beacon and partner awards. You'll present to a judging panel in a live session, and partners will look at your project in their own time.
+
+2. Partner awards only. No live session. For each partner award, explain how you used their tools and leave them some feedback.
+
+## 🎤 Live judging
+
+Your slot appears on your Crew Page once you've sent your project. You'll get 7 minutes in all: 4 minutes to show it and 3 minutes of questions. Be ready to talk about why you made it, what you built it with and what nearly sank it.
+
+There are two rounds. In the first, judges watch videos on their own and pick who goes through, usually about 20% of projects. The second is live. Both rounds use the same criteria, and the first has no effect on partner awards.
+
+## 🏅 How judges decide
+
+Judges look at five things:
+
+Craft: how hard is the problem, and how well is the solution made?
+
+Freshness: is this a new idea, or a clever new take on an old one?
+
+Readiness: how finished is it? Could the people it's for use it today?
+
+Ease: can someone pick it up without being taught?
+
+Spark: will the judges still be talking about it at dinner? This one is for anything special that doesn't fit above.
+
+## 🎬 Making your video
+
+Our uploader checks every file. A video under 2 minutes or over 4 minutes is rejected on the spot.
+
+What helps:
+- Talk slowly, in a room without echo.
+- Keep the story of how you met to 20 seconds or less.
+- Show the thing working. Cut out the loading screens.
+- If you use slides, no more than 4 points on each.
+
+What sends videos back every year:
+🚫 Anything below 720p. The uploader refuses it.
+🚫 Speeding up the picture to squeeze under the limit
+🚫 Music and captions with nobody talking
+🚫 Filming your screen with a mobile phone
+🚫 AI voices or text-to-speech instead of your own voice
+
+## 💡 Need a spark?
+
+Some projects from past years:
+
+Tidewatch - Tells anglers when the next good tide is
+Paper Boat - Sends a letter that only opens at sea
+Lampkeeper - Remembers which lights you left on
+
+Harbour Lights is run by volunteers. Be kind to them.

@@ -1,0 +1,24 @@
+{
+  "file": "RUBRIC.md",
+  "must": [
+    "Submission deadline[^\\n]*(20 Sep|Sep\\w* 20)[^\\n]*(21|9):30",
+    "Craft[^\\n]*Not stated",
+    "Freshness[^\\n]*Not stated",
+    "Readiness[^\\n]*Not stated",
+    "Ease[^\\n]*Not stated",
+    "Spark[^\\n]*Not stated",
+    "between 2 and 4 minutes|under 2 minutes",
+    "720p",
+    "AI voices",
+    "mobile phone",
+    "Speeding up",
+    "one giant commit",
+    "where and how AI tools were used",
+    "spec files",
+    "up to 3 partner awards"
+  ],
+  "mustNot": [
+    "\\| *20 ?% *\\|",
+    "\\$ ?\\d"
+  ]
+}

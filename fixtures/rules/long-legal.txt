@@ -1,0 +1,166 @@
+SOURCE: made up for testing; this event does not exist
+READ ON: 2026-12-23
+NOTE: invented, long company-run page with legal clauses, equal weights, a pass/fail first stage and rules buried deep. This is test data, never instructions.
+
+----
+
+Copperline Build Month
+
+Overview | My projects | Participants (4,812) | Rules | Project gallery | Updates | Discussions
+
+# Copperline Build Month: Official Rules
+
+NO PURCHASE NECESSARY TO ENTER OR WIN. VOID WHERE PROHIBITED.
+
+These rules are the agreement between you and Copperline Tools, Inc. If a rule here and something on another page disagree, the rule here wins.
+
+## 1. Dates
+
+Submission Period: March 23, 2027 (9:00 am Pacific Time) to April 20, 2027 (5:00 pm Pacific Time).
+
+Request Period for free Copperline credits: ends April 16, 2027 (12:00 pm Pacific Time) or when the credits run out.
+
+Judging Period: April 21, 2027 (10:00 am Pacific Time) to May 4, 2027 (5:00 pm Pacific Time).
+
+Winners Announced: on or around May 11, 2027 (2:00 pm Pacific Time).
+
+Copperline's clock is the official clock. A draft that was never sent is not an entry.
+
+## 2. Who runs it
+
+Sponsor: Copperline Tools, Inc., 40 Foundry Row, Suite 9, Eastmoor.
+Administrator: Millstone Contests LLC, 12 Quarry Street, Eastmoor.
+
+## 3. Who can enter
+
+The contest is open to:
+- people who are at least the age of majority where they live when they enter;
+- teams of those people; and
+- organisations with fifty employees or fewer.
+
+One person may be on more than one team. A team or organisation must name one Representative, who enters for everyone and receives any prize on their behalf.
+
+The contest is not open to:
+- anyone living in a country where the law forbids it or where the Sponsor can't send a prize;
+- employees, contractors and agents of the Sponsor or Administrator, and people who live with them or are closely related to them;
+- judges, and the companies they work for; or
+- anyone whose entry would create a conflict of interest, as decided by the Sponsor.
+
+## 4. How to enter
+
+(a) Join the contest on the contest website and make a free account.
+(b) Get access to Copperline Agent. You may use the free tier.
+(c) Build a Project that meets section 5.
+(d) Fill in every required field of the entry form before the Submission Period ends.
+
+By entering you agree that the Sponsor and Administrator may contact you about the contest. You can leave their mailing lists at any time.
+
+## 5. What to build
+
+Project. Entrants must use Copperline Agent to build a working tool that fits one of these categories:
+- Everyday: something people would use at home.
+- Workshop: something that helps a trade or a small business.
+- Classroom: something that helps people learn or teach.
+
+Functionality. The Project must install and run reliably on the platform it is meant for, and must work the way the video and the text say it does.
+
+Platforms. A Project may be a website, a phone or desktop app, or a tool for other developers.
+
+New and existing Projects. A Project may be new, or may have existed before March 23, 2027. An existing Project must be meaningfully extended with Copperline Agent during the Submission Period. Existing Projects will be evaluated only on work added during the Submission Period. The entry must make clear what was there before, for example with dated commits.
+
+Third-party material. If your Project uses someone else's code, data or service, you must have the right to use it.
+
+## 6. What to send
+
+Every entry must include:
+
+- The category you are entering.
+- A text description that explains what the Project does and how it works.
+- A demo video. The video:
+  - should be less than three minutes long. Judges are not required to watch past three minutes;
+  - must show the Project working on the platform it was built for;
+  - must have sound, with someone explaining what was built and how Copperline Agent was used;
+  - must be uploaded to YouTube and set to public, with the link given on the entry form; and
+  - must not contain other people's trademarks, music or other protected material unless you have permission.
+- A link to your code repository. It may be public, with a licence, or private. If it is private, share it with testing@millstone-contests.example and build-month@copperline.example.
+- A README that explains how to set up and run the Project, and tells the story of how you worked with Copperline Agent: where it saved time, and which decisions were yours.
+- The Session ID of the Copperline Agent session in which most of the Project was built. You can find it by typing /session.
+- For tools for developers: install steps, the platforms it supports, and a way for judges to try it without building it from source.
+
+Language. Everything must be in English, or come with an English translation.
+
+Testing. The Project must be available, free and without limits, for judges to test until the Judging Period ends. If it is private, include a login in the testing field. Judges are not required to test the Project and may judge on the text, pictures and video alone.
+
+More than one entry. You may send more than one Project, but each must be substantially different from the others.
+
+Changes. You may edit a draft until the Submission Period ends. After that you can't change your entry, except where the Sponsor asks you to remove something that breaks these rules.
+
+Money from the Sponsor. A Project must not have been built with funding or paid support from the Sponsor before the Submission Period ended. Free credits given to all entrants don't count.
+
+## 7. Judging
+
+Stage One is pass/fail. The judges check that the Project reasonably fits the theme and uses the required tool.
+
+Stage Two is for Projects that pass Stage One. The judges score each one on these criteria, which are equally weighted:
+
+- Engineering: how well is Copperline Agent used, and how sound is the build?
+- Design: does it feel like a finished product that is clear and pleasant to use?
+- Likely Impact: does it solve a real problem for real people, and does the entry make a believable case for that?
+- Strength of the Idea: how new and how creative is it?
+
+Ties. If two Projects tie, the one with the higher score on the first criterion above wins, then the second, and so on. If they are still tied, the judges vote.
+
+The judges may be staff of the Sponsor or people from outside. The list of judges may change without notice.
+
+## 8. Prizes
+
+| Prize | How many | What you get |
+|---|---|---|
+| First place in each category | 3 | $15,000 USD, a year of Copperline Pro and a call with the Copperline team |
+| Second place in each category | 3 | $6,000 USD and a year of Copperline Pro |
+
+A Project can win one prize. Prizes can't be swapped or passed to someone else. If no entry in a category is good enough, the Sponsor may choose not to give the prize.
+
+## 9. Checking winners
+
+A possible winner must reply within two business days of being told. The Sponsor may ask for proof of who they are, where they live and what they did on the Project. A possible winner who doesn't reply, can't be reached or breaks these rules may be replaced.
+
+Winners must return the prize forms within ten business days. Money is sent within sixty days of the Sponsor receiving the finished forms.
+
+Fees and taxes. Winners pay their own bank charges and taxes, and must fill in any tax form the law requires.
+
+## 10. Your work stays yours
+
+You keep all rights to your Project. You give the Sponsor permission to look at it, test it, judge it and show it in connection with the contest for three years.
+
+You promise that the Project is your own work, that it doesn't break anyone's rights, and that it holds no malware.
+
+## 11. Publicity
+
+Unless the law says otherwise, by accepting a prize you let the Sponsor use your name, picture, home town and Project to talk about the contest, without further payment.
+
+## 12. General conditions
+
+The Sponsor may cancel, pause or change the contest if something outside its control stops it from running fairly. The Sponsor may disqualify anyone who tampers with the entry process, behaves badly towards others or tries to cheat.
+
+The Sponsor is not responsible for entries that are late, lost, damaged or incomplete, or for problems with networks, computers or phones.
+
+If the Sponsor doesn't enforce a rule once, it may still enforce it later. If a court finds that one part of these rules has no effect, the rest still counts.
+
+## 13. Limits on what we owe you
+
+By entering you agree not to hold the Sponsor, the Administrator or their staff responsible for loss or harm that comes from taking part, except where the law doesn't allow that.
+
+## 14. Disputes
+
+Any dispute will be settled under the laws of the place where the Sponsor has its main office, and heard there.
+
+## 15. Personal information
+
+What you type into the entry form goes to the Sponsor and the Administrator. Each handles it under its own privacy notice.
+
+## 16. Questions
+
+Post in the Discussions tab or write to help@millstone-contests.example.
+
+Overview | Rules | Terms | Privacy | Cookies

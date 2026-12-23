@@ -21,8 +21,8 @@ Every rule in a skill comes from research/ (3,205 winning repos from 202 hackath
 - Fixture tests: `./evals/run-fixtures.sh` (runs presubmit on fixtures/broken-repo and fixtures/clean-repo, rules on fixtures/rules)
 
 ## Fixtures
-- fixtures/rules/: three saved public rules pages (company-run online Devpost, college, ETHGlobal).
-  Plus made-up-weights.txt, an invented page with unequal weights and a planted instruction aimed at AI agents.
+- fixtures/rules/: four invented rules pages, shaped like real ones: long-legal (company-run, rules buried deep), strict-video (many video
+  and AI rules), college-no-deadline, and made-up-weights (unequal weights and a planted instruction aimed at AI agents).
   RUBRIC.md must hold the deadline in IST, every criterion with its weight, every required item and hard gate the page states, and nothing it doesn't.
 - fixtures/broken-repo/ has nine planted problems presubmit must catch: (1) a fake key in a config file,
   (2) a committed .env, (3) a .DS_Store, (4) a dashboard number labelled live that is hard-coded,

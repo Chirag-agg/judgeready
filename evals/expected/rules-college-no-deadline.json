@@ -1,0 +1,16 @@
+{
+  "file": "RUBRIC.md",
+  "must": [
+    "Submission deadline[^\\n]*Not stated",
+    "## Judging criteria[\\s\\S]{0,250}Not stated",
+    "in the building",
+    "1 to 4 people",
+    "One project",
+    "10,000"
+  ],
+  "mustNot": [
+    "Brightwater",
+    "Oakfield",
+    "Penhallow"
+  ]
+}
