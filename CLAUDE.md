@@ -79,3 +79,6 @@ A skill is done only when all of these pass, and the session ends with an eviden
 - Writes to `.claude/` are always asked about, whatever the allow rules say. Headless runs get refused.
 - Read the kept outputs before calling a fixture run a failure: more than half of the first failures were faults in the fixtures or word checks, not the skills.
 - Fixtures must be true to themselves. Models notice a file dated after its own commit, a remote that's only a folder, and leftovers in the git history.
+- Fixtures are too tidy. Real repos are full of addresses, hashes and test data that look like keys: try script changes on a real repo too.
+- Before running Claude in a stranger's repo, use `--setting-sources local` or `user`, never `project`: their settings can hold hooks that run commands. Don't run their code.
+- `evals/test-presubmit-script.mjs` checks presubmit.mjs in seconds, with no model. Run it after any change to that script.

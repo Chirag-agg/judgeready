@@ -68,9 +68,14 @@
     Should fix. The skill now says both are Must fix; the next two runs did that.
   - Two fresh sessions reviewed the five skills: 20 findings, all fixed. Most of their examples were run against the fixed scripts; none were run before the fix.
 
+- Session 7, part 1 (22 and 23 Dec 2026): tried on six winners of two hackathons from December 2026. See docs/dogfood.md.
+  - rules read both live pages correctly. presubmit's findings held up; its script had many false alarms on crypto repos, now fixed.
+    The judge now gets a picture of the live page. New quick test without a model: `node evals/test-presubmit-script.mjs` (12 of 12).
+  - presubmit-broken, presubmit-clean and judge-fresh pass once each after the changes. Triggers weren't rerun: no description changed.
+
 ## Next
-Session 7: a full run on a real project (prompt in docs/PHASES.md). It needs from the user: the Quorum repo, the Qualcomm rules
-page saved as text, and the three winner repos to check.
+Session 7, part 2: the whole chain (rules, plan, presubmit, judge, story) on one project of the user's own, such as Quorum. Its outputs
+go in examples/. Then session 8: README, GIF, icon and install tests.
 
 ## Open doubts
 - hackathon-rules has only been run with Sonnet, on this Windows machine, on saved files. Pasted text, a live link end to
@@ -96,3 +101,5 @@ page saved as text, and the three winner repos to check.
 - hackathon-sponsor: Claude Code asks before writing in `.claude`, and no setting can say yes in advance. The test plays the user's yes.
   In a headless run the skill can't be installed; it says so and leaves the text for the user.
 - Codex is still untried for all seven skills, and only Sonnet has run them.
+- The judge's scores don't predict winners: finalists got mostly 2s to 4s. The README must not suggest they do.
+- presubmit on a real repo takes up to 73 turns. Someone on a small plan will notice.
