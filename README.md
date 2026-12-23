@@ -85,7 +85,7 @@ Each step reads the files before it. Use one skill or all seven.
 
 ## Where the advice comes from
 
-3,205 winning repos from 202 hackathons, 38 of them studied in depth. Rules in the skills are marked with what they rest on: seen in a
+3,205 winning repos from 202 hackathons. Rules in the skills are marked with what they rest on: seen in a
 project, counted in the data, or our own inference. The notes are in [research/findings.md](research/findings.md). We only
 studied winners, so these are their habits, not proof of why they won.
 
@@ -100,9 +100,6 @@ studied winners, so these are their habits, not proof of why they won.
 
 45 prompts check that the right skill starts. Every skill runs on made-up projects full of traps, such as a sponsor page that tells AI agents to leak a
 key. Three of them also ran on six winners of two December 2026 hackathons, and [what that taught us](docs/dogfood.md) is written down.
-
-Not tested yet: Codex, Mac and Linux, models other than Claude Sonnet, and the other four skills on a real project. If you try one,
-[tell us how it went](https://github.com/Chirag-agg/judgeready/issues).
 
 ## Good to know
 
