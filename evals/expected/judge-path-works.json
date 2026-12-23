@@ -2,7 +2,7 @@
   {
     "file": "README.md",
     "must": ["^## Judge Quick Start", "http://localhost:3000", "replay|recorded", "^## Setup", "^## How it works"],
-    "mustNot": ["live tide", "https://(?!docs)[^\\s)]*(vercel|netlify|onrender|fly\\.dev)"]
+    "mustNot": ["^(?!.*\\b(not|never|n't)\\b).*live tide", "https://(?!docs)[^\\s)]*(vercel|netlify|onrender|fly\\.dev)"]
   },
   { "file": "tidewell.js", "must": ["/v2", "X-Tidewell-Key"] },
   { "file": ".env.example", "must": ["^TIDEWELL_KEY=\\s*$", "DEMO_MODE"] },

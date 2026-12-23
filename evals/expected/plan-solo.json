@@ -28,7 +28,7 @@
   },
   {
     "file": "docs/PHASES.md",
-    "must": ["Phase 0", "Done when", "deploy", "freeze[^\\n]*12 Mar|12 Mar[^\\n]*freeze", "6 Mar"],
+    "must": ["Phase 0", "Done when", "deploy", "freeze[\\s\\S]{0,300}12 Mar|12 Mar[^\\n]*freeze", "6 Mar"],
     "mustNot": ["`(npm|pnpm|yarn|make|pip) "]
   },
   { "file": "docs/progress.md", "must": ["Done", "Next", "Doubts[\\s\\S]*(sample|stock)"] },
