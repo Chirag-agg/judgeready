@@ -69,7 +69,7 @@ else {
     if (/short description|summary|abstract/i.test(part.split('\n')[0]) && cap && n > Number(cap)) fix(`"${part.split('\n')[0]}" has ${n} words. The limit is ${cap}`);
     notes.push(`${part.split('\n')[0].slice(3)}: ${n} words`);
   }
-  const asksAI = /how (you|we) used ai|use of ai|ai (use|tools?|usage)[^|\n]*(disclos|section|describe|tell)|(disclos|describe|tell)[^|\n]*\bai\b/i.test(rubric.replace(/^## .*$/gm, ''));
+  const asksAI = /how (you|we) used ai|use of ai|\bai (use|tools?|usage)\b[^|\n]*\b(disclos\w*|section|describe|tell)\b|\b(disclos\w*|describe|tell)\b[^|\n]*\bai\b/i.test(rubric.replace(/^## .*$/gm, ''));
   if (asksAI && !/^## .*\bAI\b/m.test(form)) fix('the rules ask how AI was used, and SUBMISSION.md has no section for it');
   if (!asksAI && /^## .*used AI/im.test(form)) notes.push('there is a section on AI use, but RUBRIC.md does not seem to ask for one');
 
