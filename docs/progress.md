@@ -90,7 +90,7 @@ wasn't ours. The originals are kept outside the repo.)
 
 ## Next
 The user publishes: create the GitHub repo, push with the tag, then test the three install routes from the real address.
-Session 7, part 2: the whole chain on one project of the user's own, such as Quorum.
+Session 7, part 2 is done: the whole chain ran on two of the user's own finished projects. Five skill fixes came out of it. See docs/dogfood.md.
 
 ## Open doubts
 - hackathon-rules has only been run with Sonnet, on this Windows machine, on saved files. Pasted text, a live link end to

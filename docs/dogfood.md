@@ -32,3 +32,26 @@ After the fixes, broken-repo, clean-repo and judge-fresh each pass once.
 judge-path skills, which need to write in a project. Running anyone's app.
 
 **Cost for one project:** presubmit 0.66 to 1.16 USD at list price and up to 73 turns, the judge 0.20 to 0.48 USD.
+
+## Round 2: the whole chain on two finished projects of our own
+Run on 23 December 2026 with Sonnet, on copies. Both had won at real hackathons. All seven skills ran in order, one session each, with presubmit
+and the judge both before and after the demo and plan steps. The demos it built were then installed and clicked through by hand, and both worked.
+
+| | Project A | Project B |
+|---|---|---|
+| Must-fixes found first | 9 | 3 |
+| Judge, before | 2.2 of 5 | No score: the rules list no criteria |
+| Judge, after | 2.6 of 5 | 3 of 5 overall |
+| Time and list price | 20 minutes, 5.14 USD | 23 minutes, 5.23 USD |
+
+The score rose where a judge could now run the app. It didn't rise for technical work, because no new measurements were made.
+
+| What went wrong | Fix |
+|---|---|
+| The rules page needed JavaScript, so the rules skill gave up | It opens the page once in Chrome or Edge |
+| The sample demo left a made-up "1204 ms" in a timeline. presubmit caught it | Sample mode must show no measurements anywhere |
+| The judge took a demo GIF for the live link | Pictures and videos are skipped |
+| With no criteria in the rules, the score table didn't pass its own check | One "Overall" score |
+| "tell" inside "intelligent" looked like a rule about AI use | Whole words only |
+
+Still weak: without permission to install packages, four steps could only read the code and say so.
