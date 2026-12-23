@@ -84,4 +84,4 @@ A skill is done only when all of these pass, and the session ends with an eviden
 - `evals/test-presubmit-script.mjs` checks presubmit.mjs in seconds, with no model. Run it after any change to that script.
 - Rules pages often put rules in a "what goes wrong" list with no "must" in it. The rubric checker looks for those lists; keep it that way.
 - The README sells the whole journey, all seven skills. Don't let it shrink back to presubmit.
-- `node assets/src/render.mjs` redraws the GIF, header and icon. The text on the sheets must come from real runs.
+- `node assets/src/render.mjs` redraws the main GIF, the seven step GIFs, the header and the icon. Set GIFSICLE or the GIFs come out about a third bigger. Each GIF must open on a finished picture, because some people see it paused. The text on the sheets must come from real runs.

@@ -1,6 +1,8 @@
 // Draws the README pictures. Needs Node 22 or newer, Edge or Chrome, ffmpeg and internet for the fonts.
+// Set GIFSICLE to the path of gifsicle to make the GIFs about a third smaller, as in the repo.
 // Usage: node assets/src/render.mjs            makes ../demo.gif, ../header.png and ../icon.png
-//        node assets/src/render.mjs 5.8 out.png   draws one moment of the demo, to look at
+//        node assets/src/render.mjs demo|steps|stills   makes only those
+//        node assets/src/render.mjs look '?t=5.8' out.png   draws one moment, to look at
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -30,14 +32,20 @@ async function open(file, query, width, height, scale) {
 }
 const shot = async (out) => fs.writeFileSync(out, Buffer.from((await send('Page.captureScreenshot', { format: 'png' })).data, 'base64'));
 
-const [moment, out] = process.argv.slice(2);
-if (moment) { await open('demo.html', moment === 'still' ? '?still' : `?t=${moment}`, 1280, 640, 1); await shot(out); } else {
-  await open('icon.html', '', 1024, 1024, 1); await shot(path.join(here, '../icon.png'));
-  await open('demo.html', '?still', 1280, 640, 2); await shot(path.join(here, '../header.png'));
-  await open('demo.html', '', 1280, 640, 1);
-  const fps = 15, frames = Math.round((await run('DURATION')) * fps);
-  for (let i = 0; i < frames; i++) { await run(`draw(${i / fps})`); await shot(path.join(tmp, `f${String(i).padStart(4, '0')}.png`)); }
-  spawnSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(fps), '-i', path.join(tmp, 'f%04d.png'), '-vf', 'split[a][b];[a]palettegen=max_colors=96:stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=rectangle', path.join(here, '../demo.gif')], { stdio: 'inherit' });
+async function film(query, width, height, out, colours, wide) {
+  await open('demo.html', query, width, height, 1);
+  const name = path.basename(out, '.gif'), fps = 20, length = await run('DURATION'), first = (await run('window.FIRST')) || 0, frames = Math.round(length * fps);
+  for (let i = 0; i < frames; i++) { await run(`draw(${(first + i / fps) % length})`); await shot(path.join(tmp, `${name}-${String(i).padStart(4, '0')}.png`)); }
+  spawnSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(fps), '-i', path.join(tmp, `${name}-%04d.png`), '-vf', `scale=${wide}:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=${colours}:stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=rectangle`, out], { stdio: 'inherit' });
+  if (process.env.GIFSICLE) spawnSync(process.env.GIFSICLE, ['-O3', '--lossy=60', '-b', out], { stdio: 'inherit' });
 }
+const [what = 'all', query, out] = process.argv.slice(2), assets = path.join(here, '..'), want = (x) => what === 'all' || what === x;
+if (what === 'look') { const step = query.includes('step'); await open('demo.html', query, step ? 800 : 1280, step ? 600 : 640, 1); await shot(out); }
+if (want('stills')) {
+  await open('icon.html', '', 1024, 1024, 1); await shot(path.join(assets, 'icon.png'));
+  await open('demo.html', '?still', 1280, 640, 2); await shot(path.join(assets, 'header.png'));
+}
+if (want('demo')) await film('', 1280, 640, path.join(assets, 'demo.gif'), 48, 1040);
+if (want('steps')) for (let i = 0; i < 7; i++) await film(`?step=${i}`, 800, 600, path.join(assets, `step-${i + 1}.gif`), 32, 640);
 ws.close();
 browser.kill();
