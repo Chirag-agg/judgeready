@@ -76,15 +76,20 @@ wasn't ours. The originals are kept outside the repo.)
     The judge now gets a picture of the live page. New quick test without a model: `node evals/test-presubmit-script.mjs` (12 of 12).
   - presubmit-broken, presubmit-clean and judge-fresh pass once each after the changes. Triggers weren't rerun: no description changed.
 
-- Session 8 (23 Dec 2026), in progress: history cleaned (old rules pages, personal email and names next to mistakes are out; a backup is kept
+- Session 8 (23 Dec 2026): history cleaned (old rules pages, personal email and names next to mistakes are out; a backup is kept
   outside the repo). Four invented rules pages pass. All three install routes deliver seven skills in clean folders, one installed skill
   fires, and the judge's fallback works without the plugin's agent. New icon, header, GIF and README.
 
-## Next
-The user looked at the first README and said it undersold the pack: it led with presubmit, one skill of seven. The README, demo and descriptions
-now show the whole journey. hackathon-build was planned and shelved: the user doesn't want anything added.
+  - Final round: triggers 45 of 45. Fixtures 14 of 18 on the first run. Three misses were word checks (the outputs were read, and the widened
+    checks pass on them). One was real: hackathon-rules listed a page's "what gets videos sent back" rules only as a question. The checker
+    now catches "don't" lists, and that page then passed 3 of 3, the other rules pages 1 of 1 each.
+  - A fresh reader said they'd install it. Their points led to four README fixes.
+  - The README looked to the user like only the presubmit skill, so it now shows all seven. The user also had two lines taken out: the
+    list of what isn't tested, and "38 studied in depth". hackathon-build was planned and shelved.
+  - Tagged v0.1.0 locally. Nothing pushed.
 
-Session 8, what's left: a stranger reads the README and tries it, the full tests run once more, then tag v0.1.0. Don't push.
+## Next
+The user publishes: create the GitHub repo, push with the tag, then test the three install routes from the real address.
 Session 7, part 2: the whole chain on one project of the user's own, such as Quorum.
 
 ## Open doubts

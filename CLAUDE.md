@@ -82,3 +82,6 @@ A skill is done only when all of these pass, and the session ends with an eviden
 - Fixtures are too tidy. Real repos are full of addresses, hashes and test data that look like keys: try script changes on a real repo too.
 - Before running Claude in a stranger's repo, use `--setting-sources local` or `user`, never `project`: their settings can hold hooks that run commands. Don't run their code.
 - `evals/test-presubmit-script.mjs` checks presubmit.mjs in seconds, with no model. Run it after any change to that script.
+- Rules pages often put rules in a "what goes wrong" list with no "must" in it. The rubric checker looks for those lists; keep it that way.
+- The README sells the whole journey, all seven skills. Don't let it shrink back to presubmit.
+- `node assets/src/render.mjs` redraws the GIF, header and icon. The text on the sheets must come from real runs.
